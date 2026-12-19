@@ -136,6 +136,8 @@ input[type="date"].input { min-height: 46px; }
 .badge-neutral { background: #f3eee5; color: var(--muted); border: 1px solid var(--border); }
 .badge-grade { background: var(--blue-soft); color: #22528f; border: 1px solid #b9d2f5; }
 .badge-personal { background: var(--purple-soft); color: #54389a; border: 1px solid #d3c4f4; }
+.badge-done { background: #fff3d6; color: #8a5a00; border: 1px solid #f0c66b; }
+.req { color: var(--danger); font-weight: 800; }
 
 /* ───────── 로그인 화면 ───────── */
 .login-view {
@@ -231,13 +233,16 @@ input[type="date"].input { min-height: 46px; }
 .grid-2 > .card + .card { margin-top: 0; }
 @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
 
-.thermo-read { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-.thermo-temp { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 34px; color: var(--accent); line-height: 1; }
-.thermo-stage { font-size: 13px; font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); padding: 3px 10px; border-radius: 999px; }
-.thermo-bar { position: relative; height: 26px; border-radius: 999px; background: #f1e8d8; border: 1.5px solid var(--border-strong); overflow: hidden; }
-.thermo-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7fd6a1 0%, #f5c64f 55%, #ef6a4c 100%); transition: width .5s ease; min-width: 4px; }
-.thermo-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 3px; }
-.thermo-msg { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.month-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; }
+.mbar { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.mbar .mb-val { height: 17px; line-height: 17px; font-size: 11px; font-weight: 800; color: var(--primary-dark); }
+.mbar .mb-track { width: 100%; max-width: 28px; height: 92px; display: flex; align-items: flex-end; background: #f5eee1; border: 1px solid #eee2cf; border-radius: 8px; overflow: hidden; }
+.mbar .mb-fill { width: 100%; border-radius: 7px 7px 0 0; background: linear-gradient(180deg, #8fe0ae 0%, #2c8a56 100%); transition: height .4s ease; }
+.mbar .mb-lbl { margin-top: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.mbar.is-current .mb-lbl { color: var(--accent); font-weight: 800; }
+.mbar.is-current .mb-track { border-color: var(--accent); background: #fff1e6; }
+.mbar.is-current .mb-fill { background: linear-gradient(180deg, #ffc08f 0%, #e86f3a 100%); }
+.mbar.is-current .mb-val { color: var(--accent); }
 
 .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .stat-tile { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; }
@@ -248,13 +253,29 @@ input[type="date"].input { min-height: 46px; }
 .stat-tile.rejected .stat-num { color: #a52a2a; }
 .stat-tile.goal .stat-num { color: var(--blue); }
 
-.check-list { display: flex; flex-direction: column; gap: 10px; }
-.check-item { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; background: var(--surface-2); }
-.check-head { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
 .attr-dot { width: 30px; height: 30px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
-.check-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.check-tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f1eadd; color: #968a7a; display: inline-flex; align-items: center; gap: 3px; }
-.check-tag.done { background: var(--primary-soft); color: var(--primary-dark); }
+
+/* 목표별 실천 증거 그룹 */
+.ev-list { display: flex; flex-direction: column; gap: 12px; }
+.ev-goal-group, .ev-group { border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 12px; background: var(--surface-2); min-width: 0; }
+.ev-group + .ev-group { margin-top: 10px; }
+.ev-group-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.ev-group-head .ev-group-title { font-weight: 800; font-size: 14.5px; flex: 1 1 140px; min-width: 0; line-height: 1.35; }
+.ev-group-head .ev-group-count { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--muted); background: #f1eadd; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.ev-none { font-size: 13px; color: var(--muted); padding: 10px; text-align: center; background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: 12px; }
+.ev-mini-list { display: flex; flex-direction: column; gap: 6px; }
+.ev-mini { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid #efe5d4; border-radius: 11px; padding: 7px 9px; }
+.ev-mini .ev-mini-date { flex: none; }
+.ev-mini .ev-mini-name { font-weight: 700; font-size: 13.5px; flex: 1 1 120px; min-width: 0; }
+.ev-mini .ev-mini-status { margin-left: auto; text-align: right; }
+.ev-goal-sub { margin-top: 2px; font-weight: 600; line-height: 1.35; }
+.ri-goal { margin-top: 2px; font-weight: 600; }
+
+.apply-banner { display: flex; gap: 10px; align-items: flex-start; background: var(--gold-soft); border: 1.5px solid #f0d28c; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+.apply-banner .ab-ico { font-size: 22px; line-height: 1.2; flex: none; }
+.apply-banner .ab-title { font-weight: 800; font-size: 14.5px; color: #7c5300; }
+.apply-banner .ab-text { font-size: 13px; color: #6b4a08; margin-top: 2px; line-height: 1.5; }
+.attr-pick.is-dup { opacity: .6; background: #f7f2e8; }
 
 .attr-progress-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 640px) { .attr-progress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -296,6 +317,8 @@ input[type="date"].input { min-height: 46px; }
 
 .my-goal-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; background: var(--surface-2); }
 .my-goal-card + .my-goal-card { margin-top: 8px; }
+.my-goal-card.is-done { background: #fffdf5; border-color: #e8d19a; }
+.mg-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
 .mg-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
 .mg-period { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
 .mg-field { font-size: 13.5px; margin-top: 4px; }
@@ -444,6 +467,7 @@ input[type="date"].input { min-height: 46px; }
 .pf-chip { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1.5px solid var(--border); }
 .pf-chip.accepted { background: var(--primary-soft); border-color: #a9d8bd; color: var(--primary-dark); }
 .pf-chip.pending { background: var(--gold-soft); border-color: #f0d28c; color: #7c5300; }
+.pf-chip.done { background: #fff3d6; border-color: #f0c66b; color: #8a5a00; }
 .pf-section-title { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 19px; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
 .pf-q { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
 .pf-a { font-size: 14.5px; white-space: pre-wrap; word-break: break-word; }
@@ -552,6 +576,67 @@ input[type="date"].input { min-height: 46px; }
   .head-user { padding: 2px; }
 }
 
+/* ───────── 관리자 유형 · 학년 분리 ───────── */
+.adm-type-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.adm-type-seg button { min-height: 46px; padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface-2); font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.adm-type-seg button.sel { background: var(--accent-soft); border-color: var(--accent); color: #8a3d16; box-shadow: inset 0 0 0 1px var(--accent); }
+.adm-grade-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.adm-grade-chips .chip { min-height: 42px; padding: 4px 2px; justify-content: center; font-size: 12.5px; }
+@media (max-width: 420px) { .adm-grade-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.admin-role-badge { max-width: none; padding: 3px 11px; background: var(--gold-soft); border-color: #f0d28c; }
+.admin-role-badge span { color: #7c5300; font-weight: 800; font-size: 12.5px; }
+@media (max-width: 560px) { .admin-role-badge { padding: 2px 8px; } .admin-role-badge span { font-size: 11.5px; } }
+.role-scope-note { background: var(--blue-soft); border: 1.5px solid #b9d2f5; color: #22528f; border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+
+/* 학년 필터 · 1~6학년 카드 */
+.grade-filter-row { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 8px 10px; }
+.grade-filter-row .gf-lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+.grade-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 980px) { .grade-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grade-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.grade-card { text-align: left; border: 2px solid var(--border); background: var(--surface-2); border-radius: 16px; padding: 10px 11px; min-width: 0; display: flex; flex-direction: column; gap: 6px; min-height: 44px; transition: transform .06s ease, box-shadow .15s ease; }
+.grade-card:active { transform: scale(.98); }
+.grade-card.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(232,111,58,.18); }
+.grade-card.empty { opacity: .72; }
+.grade-card .gc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.grade-card .gc-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.1; color: var(--ink); }
+.grade-card .gc-students { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.grade-card .gc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.grade-card .gc-item b { color: var(--ink); font-size: 13px; }
+.grade-card .gc-item.ok b { color: var(--primary-dark); }
+.grade-card .gc-item.wait b { color: #a06b05; }
+.grade-card .gc-foot { font-size: 11.5px; font-weight: 800; color: var(--primary-dark); background: var(--primary-soft); border-radius: 999px; padding: 2px 8px; text-align: center; white-space: nowrap; }
+.grade-card .gc-foot.warn { color: #a2492a; background: var(--danger-soft); }
+
+/* 학습자상 설정: 학년 선택 바 */
+.grade-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 560px) { .grade-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grade-bar button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface-2); font-size: 14px; font-weight: 800; color: var(--muted); }
+.grade-bar button .gb-cnt { font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: #efe7d8; color: var(--muted); }
+.grade-bar button.sel { background: var(--primary-soft); border-color: #7fbd99; color: var(--primary-dark); box-shadow: inset 0 0 0 1px #7fbd99; }
+.grade-bar button.sel .gb-cnt { background: #fff; color: var(--primary-dark); }
+
+/* 설정: 학년 관리자 비밀번호 · 학교 공통 설정 안내 */
+.grade-pw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .grade-pw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.school-only-list { display: flex; flex-direction: column; gap: 6px; }
+.school-only-list > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; font-size: 13px; font-weight: 600; }
+.school-only-list b { font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+/* ───────── 학생: 도전 완료 학습자상 🏅 메달 ───────── */
+.attr-prog .ap-emoji { flex: none; font-size: 15px; line-height: 1; }
+.attr-prog .nm { flex: 1 1 auto; min-width: 0; }
+.attr-prog .tick { margin-left: auto; flex: none; white-space: nowrap; }
+.attr-prog.medal { flex-wrap: wrap; row-gap: 3px; border-style: solid; border-color: #f0b429; background: linear-gradient(135deg, #fff9e3 0%, #ffecb0 48%, #ffd45c 100%); color: #7a4c00; box-shadow: 0 0 0 2px rgba(255, 201, 60, .30), 0 5px 12px rgba(224, 160, 20, .22); position: relative; overflow: hidden; }
+.attr-prog.medal .medal-tag { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; background: #fff; color: #8a5a00; border: 1px solid #f0c66b; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.attr-prog.medal::after { content: ''; position: absolute; top: 0; left: -60%; width: 38%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.9), transparent); transform: skewX(-18deg); animation: medalShine 2.8s ease-in-out infinite; pointer-events: none; }
+@keyframes medalShine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .attr-prog.medal::after { animation: none; display: none; } }
+.medal-summary { display: inline-flex; align-items: center; gap: 4px; font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #f3eee5; color: var(--muted); border: 1px solid var(--border); white-space: nowrap; margin-left: auto; }
+.medal-summary.has { background: linear-gradient(135deg, #fff6d6, #ffd867); color: #7a4c00; border-color: #f0b429; box-shadow: 0 2px 6px rgba(224,160,20,.25); }
+.hero-medal { margin-top: 8px; display: flex; }
+.hero-medal .medal-summary { margin-left: 0; }
+
 </style>
 </head>
 <body>
@@ -605,13 +690,15 @@ let ui = {
   applyKind: 'grade',
   applyAttr: null,
   attrSel: 'inquirer',
+  attrGrade: '1',
+  gradeFilter: 'all',
   stuFilter: 'all',
   charTab: 'hair'
 };
 let forms = {
-  stuId: '', stuPw: '', admPw: '', cloudUrlLogin: '',
+  stuId: '', stuPw: '', admPw: '', admType: 'school', admGrade: '1', cloudUrlLogin: '',
   apply: { goalText: '', reason: '', methods: '', start: '', end: '' },
-  ev: { date: '', name: '', photo: '' },
+  ev: { date: '', name: '', photo: '', goalId: '' },
   ref: {},
   paste: '', pasteParsed: null,
   addStu: { grade: '', classNum: '', num: '', name: '', username: '', password: '' },
@@ -663,8 +750,82 @@ function loadDB() {
     const s = JSON.parse(localStorage.getItem(K.settings) || 'null');
     DB.settings = (s && typeof s === 'object') ? s : {};
   } catch (e) { DB.settings = {}; }
+  normalizeSettings();
+}
+/* 학교 전체 관리자 · 1~6학년 관리자 · 학년별 학습자상 설정 (기존 adminPw·attrs 와 호환) */
+const GRADES = ['1', '2', '3', '4', '5', '6'];
+function gradeOf(v) { const n = String(v == null ? '' : v).replace(/[^0-9]/g, ''); return /^[1-6]$/.test(n) ? n : ''; }
+function normalizeSettings() {
+  if (!DB.settings || typeof DB.settings !== 'object') DB.settings = {};
   if (!DB.settings.adminPw) DB.settings.adminPw = '1234';
+  if (!DB.settings.schoolAdminPw) DB.settings.schoolAdminPw = DB.settings.adminPw || '1234';
+  if (!DB.settings.gradeAdminPws || typeof DB.settings.gradeAdminPws !== 'object') DB.settings.gradeAdminPws = {};
+  GRADES.forEach(g => { if (!DB.settings.gradeAdminPws[g]) DB.settings.gradeAdminPws[g] = '1234'; });
   if (!DB.settings.attrs || typeof DB.settings.attrs !== 'object') DB.settings.attrs = {};
+  if (!DB.settings.attrByGrade || typeof DB.settings.attrByGrade !== 'object') DB.settings.attrByGrade = {};
+  return DB.settings;
+}
+function getSchoolAdminPw() { return String(DB.settings.schoolAdminPw || DB.settings.adminPw || '1234'); }
+function getGradeAdminPw(g) { const m = DB.settings.gradeAdminPws || {}; return String(m[String(g)] || '1234'); }
+/* 학년별 학습자상 설정. 그 학년 설정이 없으면 기존 공통(attrs) 설정으로 폴백 */
+function getAttrConf(grade, attrId) {
+  const g = gradeOf(grade);
+  const by = DB.settings.attrByGrade || {};
+  if (g && by[g] && by[g][attrId] && typeof by[g][attrId] === 'object') return by[g][attrId];
+  const legacy = (DB.settings.attrs || {})[attrId];
+  return (legacy && typeof legacy === 'object') ? legacy : null;
+}
+function setAttrConf(grade, attrId, conf) {
+  const g = gradeOf(grade) || '1';
+  if (!DB.settings.attrByGrade || typeof DB.settings.attrByGrade !== 'object') DB.settings.attrByGrade = {};
+  if (!DB.settings.attrByGrade[g] || typeof DB.settings.attrByGrade[g] !== 'object') DB.settings.attrByGrade[g] = {};
+  DB.settings.attrByGrade[g][attrId] = conf;
+}
+function attrConfCount(grade) {
+  let n = 0;
+  ATTRS.forEach(a => { const c = getAttrConf(grade, a.id); if (c && c.goal) n++; });
+  return n;
+}
+function isSchoolAdmin() { return !!(session && session.role === 'admin' && (session.adminType || 'school') === 'school'); }
+function adminGrade() { return (session && session.role === 'admin' && session.adminType === 'grade') ? String(session.grade || '') : ''; }
+function adminGradeLabel() { return isSchoolAdmin() ? '🏫 학교 전체 관리자' : '👩‍🏫 ' + adminGrade() + '학년 관리자'; }
+function curAttrGrade() { return isSchoolAdmin() ? (gradeOf(ui.attrGrade) || '1') : (adminGrade() || '1'); }
+/* 관리자 화면 범위: 학교 전체 관리자는 학년 필터(ui.gradeFilter), 학년 관리자는 자기 학년만 */
+function scopeStudents() {
+  const all = getStudents();
+  if (isSchoolAdmin()) {
+    const gf = ui.gradeFilter === 'all' ? '' : (gradeOf(ui.gradeFilter) || '');
+    return gf ? all.filter(s => String(s.grade) === gf) : all;
+  }
+  const g = adminGrade();
+  return g ? all.filter(s => String(s.grade) === g) : all;
+}
+function classesFrom(list) {
+  const m = {};
+  list.forEach(s => { const k = classKey(s); if (!m[k]) m[k] = { key: k, grade: String(s.grade || ''), classNum: String(s.classNum || ''), label: classLabel(s), count: 0 }; m[k].count++; });
+  return Object.values(m).sort((a, b) => (Number(a.grade) - Number(b.grade)) || (Number(a.classNum) - Number(b.classNum)));
+}
+function scopeClasses() { return classesFrom(scopeStudents()); }
+function scopeStudentIds() { const ids = {}; scopeStudents().forEach(s => { ids[s.id] = true; }); return ids; }
+function scopeEvidence() {
+  const all = getAllEvidence();
+  if (isSchoolAdmin()) {
+    const gf = ui.gradeFilter === 'all' ? '' : (gradeOf(ui.gradeFilter) || '');
+    if (!gf) return all;
+    return all.filter(e => { const s = DB.students[e.studentId]; return !!(s && String(s.grade) === gf); });
+  }
+  const g = adminGrade();
+  if (!g) return all;
+  return all.filter(e => { const s = DB.students[e.studentId]; return !!(s && String(s.grade) === g); });
+}
+function scopeGoals() {
+  const ids = scopeStudentIds();
+  return alive(Object.values(DB.goals)).filter(g => ids[g.studentId]);
+}
+function studentInAdminScope(s) {
+  if (!s) return false;
+  if (isSchoolAdmin()) return true;
+  return String(s.grade) === adminGrade();
 }
 function saveColl(c) {
   try { localStorage.setItem(K[c], JSON.stringify(DB[c])); return true; }
@@ -710,6 +871,25 @@ function getClasses() {
   return Object.values(m).sort((a, b) => (Number(a.grade) - Number(b.grade)) || (Number(a.classNum) - Number(b.classNum)));
 }
 function getGoalsOf(sid) { return alive(Object.values(DB.goals)).filter(g => g.studentId === sid).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
+function getGoalById(id) { const g = DB.goals[id]; return (g && !g.deleted) ? g : null; }
+function goalTypeLabelOf(kind) { return kind === 'grade' ? '학년' : '개인'; }
+function groupEvidenceByGoal(goals, evs) {
+  const byId = {}; goals.forEach(g => { byId[g.id] = []; });
+  const legacy = [];
+  evs.forEach(e => { if (e.goalId && byId[e.goalId]) byId[e.goalId].push(e); else legacy.push(e); });
+  return { groups: goals.map(g => ({ goal: g, evs: byId[g.id] })), legacy: legacy };
+}
+function acceptedEvidenceByMonth(sid, year) {
+  const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  getEvidenceOf(sid).forEach(e => {
+    if (e.status !== 'accepted' || !e.date) return;
+    const m = String(e.date).match(/^(\d{4})-(\d{2})/);
+    if (!m || Number(m[1]) !== Number(year)) return;
+    const mi = Number(m[2]) - 1;
+    if (mi >= 0 && mi < 12) counts[mi]++;
+  });
+  return counts;
+}
 function getEvidenceOf(sid) { return alive(Object.values(DB.evidence)).filter(e => e.studentId === sid).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)); }
 function getAllEvidence() { return alive(Object.values(DB.evidence)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
 function getReflection(sid) {
@@ -794,8 +974,7 @@ function applyRemote(data) {
     const r = data.settings.main;
     if ((Number(r.updatedAt) || 0) > (Number(DB.settings.updatedAt) || 0)) {
       DB.settings = r;
-      if (!DB.settings.adminPw) DB.settings.adminPw = '1234';
-      if (!DB.settings.attrs) DB.settings.attrs = {};
+      normalizeSettings();
       saveSettings(); changed = true;
     }
   }
@@ -914,7 +1093,12 @@ function saveSession() {
 function loadSession() {
   try {
     const s = JSON.parse(sessionStorage.getItem('ibp_session') || 'null');
-    if (s && (s.role === 'admin' || (s.role === 'student' && getStudent(s.studentId)))) return s;
+    if (s && s.role === 'admin') {
+      if (s.adminType === 'grade') { const g = gradeOf(s.grade); if (!g) return null; s.grade = g; }
+      else s.adminType = 'school';
+      return s;
+    }
+    if (s && s.role === 'student' && getStudent(s.studentId)) return s;
   } catch (e) {}
   return null;
 }
@@ -946,15 +1130,29 @@ function loginAdmin() {
   const p = pwEl ? pwEl.value : forms.admPw;
   forms.admPw = p;
   if (errEl) errEl.textContent = '';
-  if (String(p) !== String(DB.settings.adminPw || '1234')) {
-    if (errEl) errEl.textContent = '관리자 비밀번호가 맞지 않아요.';
-    return;
+  const type = forms.admType === 'grade' ? 'grade' : 'school';
+  const g = gradeOf(forms.admGrade) || '1';
+  if (type === 'grade') {
+    if (String(p) !== getGradeAdminPw(g)) {
+      if (errEl) errEl.textContent = g + '학년 관리자 비밀번호가 맞지 않아요.';
+      return;
+    }
+    session = { role: 'admin', adminType: 'grade', grade: g };
+  } else {
+    if (String(p) !== getSchoolAdminPw()) {
+      if (errEl) errEl.textContent = '학교 전체 관리자 비밀번호가 맞지 않아요.';
+      return;
+    }
+    session = { role: 'admin', adminType: 'school' };
   }
-  session = { role: 'admin' };
   saveSession();
   ui.tab = 'dashboard';
   ui.dash = 'overview';
+  ui.reviewFilter = 'pending';
+  ui.gradeFilter = 'all';
+  ui.pfClass = 'all'; ui.pfStu = null; ui.stuFilter = 'all';
   ui.attrSel = 'inquirer';
+  ui.attrGrade = isSchoolAdmin() ? '1' : adminGrade();
   loadAttrForm('inquirer');
   render();
 }
@@ -963,6 +1161,7 @@ function logout() {
   popupShowing = false;
   try { sessionStorage.removeItem('ibp_session'); } catch (e) {}
   closeModal();
+  const tr = document.getElementById('toastRoot'); if (tr) tr.innerHTML = '';
   forms.char = null;
   forms.stuPw = ''; forms.admPw = '';
   ui.tab = 'home';
@@ -970,7 +1169,7 @@ function logout() {
 }
 function initStudentForms() {
   forms.apply = { goalText: '', reason: '', methods: '', start: '', end: '' };
-  forms.ev = { date: todayStr(), name: '', photo: '' };
+  forms.ev = { date: todayStr(), name: '', photo: '', goalId: '' };
   forms.ref = {};
   ui.applyKind = 'grade';
   ui.applyAttr = null;
@@ -980,6 +1179,14 @@ function initStudentForms() {
 /* ───────────── 로그인 화면 ───────────── */
 function renderLogin() {
   const root = document.getElementById('root');
+  const admType = forms.admType === 'grade' ? 'grade' : 'school';
+  const admGrade = gradeOf(forms.admGrade) || '1';
+  const admGradeField = admType === 'grade' ? (
+    '<div class="field" id="admGradeField"><span class="lbl">담당 학년</span>' +
+    '<div class="adm-grade-chips" id="admGradeChips" role="radiogroup" aria-label="담당 학년">' +
+      GRADES.map(g => '<button type="button" class="chip' + (admGrade === g ? ' sel' : '') + '" id="admGradeBtn' + g + '" data-act="adm-grade-pick" data-grade="' + g + '" role="radio" aria-checked="' + (admGrade === g) + '">' + g + '학년</button>').join('') +
+    '</div></div>'
+  ) : '';
   const cloudBox = IS_WEB ? (
     '<details class="login-cloud" id="loginCloudBox"' + (getCloudUrl() ? '' : '') + '>' +
     '<summary>⚙️ 여러 기기 연결 (Firebase) 설정</summary>' +
@@ -1004,7 +1211,13 @@ function renderLogin() {
       '</section>' +
       '<section class="login-card login-card-teacher" id="adminLoginCard">' +
         '<h2>👩‍🏫 관리자(교사) 로그인</h2><p class="login-hint">선생님만 들어오는 곳이에요.</p>' +
-        '<div class="field"><label for="admLoginPw">관리자 비밀번호</label><input class="input" id="admLoginPw" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 비밀번호" value="' + esc(forms.admPw) + '"></div>' +
+        '<div class="field"><span class="lbl">관리자 유형</span>' +
+          '<div class="adm-type-seg" id="admTypeSeg" role="tablist" aria-label="관리자 유형">' +
+            '<button type="button" class="' + (admType === 'school' ? 'sel' : '') + '" id="btnAdmTypeSchool" data-act="adm-type" data-admtype="school" role="tab" aria-selected="' + (admType === 'school') + '">🏫 학교 전체 관리자</button>' +
+            '<button type="button" class="' + (admType === 'grade' ? 'sel' : '') + '" id="btnAdmTypeGrade" data-act="adm-type" data-admtype="grade" role="tab" aria-selected="' + (admType === 'grade') + '">👩‍🏫 학년 관리자</button>' +
+          '</div></div>' +
+        admGradeField +
+        '<div class="field"><label for="admLoginPw" id="admLoginPwLbl">' + (admType === 'grade' ? admGrade + '학년 관리자 비밀번호' : '학교 전체 관리자 비밀번호') + '</label><input class="input" id="admLoginPw" data-bind="admPw" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 비밀번호" value="' + esc(forms.admPw) + '"></div>' +
         '<div class="err-text" id="admLoginErr"></div>' +
         '<button type="button" class="btn btn-accent btn-block" id="btnAdmLogin" data-act="login-admin">교사로 들어가기</button>' +
       '</section>' +
@@ -1137,6 +1350,17 @@ ACTIONS['nav'] = function (el) {
 };
 ACTIONS['login-student'] = function () { loginStudent(); };
 ACTIONS['login-admin'] = function () { loginAdmin(); };
+ACTIONS['adm-type'] = function (el) {
+  const pw = document.getElementById('admLoginPw'); if (pw) forms.admPw = pw.value;
+  forms.admType = el.getAttribute('data-admtype') === 'grade' ? 'grade' : 'school';
+  if (!gradeOf(forms.admGrade)) forms.admGrade = '1';
+  render();
+};
+ACTIONS['adm-grade-pick'] = function (el) {
+  const pw = document.getElementById('admLoginPw'); if (pw) forms.admPw = pw.value;
+  forms.admGrade = gradeOf(el.getAttribute('data-grade')) || '1';
+  render();
+};
 ACTIONS['login-cloud-save'] = function () {
   const inp = document.getElementById('loginCloudUrl');
   const msg = document.getElementById('loginCloudMsg');
@@ -1154,7 +1378,7 @@ function boot() {
   session = loadSession();
   if (session) {
     if (session.role === 'student') { initStudentForms(); ui.tab = 'home'; }
-    else { ui.tab = 'dashboard'; loadAttrForm('inquirer'); }
+    else { ui.tab = 'dashboard'; ui.attrGrade = isSchoolAdmin() ? '1' : adminGrade(); loadAttrForm('inquirer'); }
   }
   render();
   if (IS_WEB && cloud.url) startCloud();
@@ -1849,17 +2073,46 @@ ACTIONS['zoom-photo'] = function (el) {
   if (src) openPhotoModal(src, '');
 };
 
-function goalCardHtml(g, extraCls) {
+function goalCardHtml(g, extraCls, opts) {
+  opts = opts || {};
   const a = getAttr(g.attrId);
-  return '<div class="my-goal-card ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '">' +
+  const done = !!g.completed;
+  return '<div class="my-goal-card' + (done ? ' is-done' : '') + ' ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '" data-completed="' + (done ? '1' : '0') + '">' +
     '<div class="mg-head"><span class="badge ' + (g.kind === 'grade' ? 'badge-grade' : 'badge-personal') + '">' + (g.kind === 'grade' ? '학년 목표' : '개인 목표') + '</span>' +
     '<span class="badge badge-neutral"><span>' + a.emoji + '</span> ' + esc(a.ko) + '</span>' +
-    '<span class="mg-period">신청한 날짜 ' + esc(fmtDot(fmtDateStr(g.createdAt))) + '</span></div>' +
+    (done ? '<span class="badge badge-done">🏁 완료됨</span>' : '') +
+    '<span class="mg-period">신청한 날짜 ' + esc(fmtDot(fmtDateStr(g.createdAt))) + (done && g.completedAt ? ' · 완료 ' + esc(fmtDot(fmtDateStr(g.completedAt))) : '') + '</span></div>' +
     '<div class="mg-field"><b>나의 목표</b> ' + esc(g.goalText) + '</div>' +
     '<div class="mg-field"><b>신청한 이유</b> ' + esc(g.reason) + '</div>' +
     (g.methods ? '<div class="mg-field"><b>실천 방법</b> ' + esc(g.methods).replace(/\n/g, '<br>') + '</div>' : '') +
     '<div class="mg-field"><b>실천 기간</b> ' + fmtDot(g.start) + ' ~ ' + fmtDot(g.end) + '</div>' +
+    (opts.teacher ? '<div class="mg-actions">' + (done
+      ? '<button type="button" class="btn btn-sm btn-soft" data-act="goal-reopen" data-id="' + esc(g.id) + '">↩️ 진행 중으로 되돌리기</button>'
+      : '<button type="button" class="btn btn-sm btn-green-soft" data-act="goal-complete" data-id="' + esc(g.id) + '">✅ 목표 완료</button>') + '</div>' : '') +
   '</div>';
+}
+
+function evidenceGroupHeadHtml(g, count) {
+  const a = getAttr(g.attrId);
+  const done = !!g.completed;
+  return '<div class="ev-group-head">' +
+    '<span class="badge ' + (g.kind === 'grade' ? 'badge-grade' : 'badge-personal') + '">' + (g.kind === 'grade' ? '학년 목표' : '개인 목표') + '</span>' +
+    '<span class="badge badge-neutral"><span>' + a.emoji + '</span> ' + esc(a.ko) + '</span>' +
+    (done ? '<span class="badge badge-done">🏁 완료됨</span>' : '') +
+    '<span class="ev-group-title">' + esc(g.goalText) + '</span>' +
+    '<span class="ev-group-count">' + count + '건</span></div>';
+}
+function miniEvRowHtml(e) {
+  return '<div class="ev-mini" data-ev-id="' + esc(e.id) + '">' +
+    '<span class="badge badge-neutral ev-mini-date">' + esc(fmtDot(e.date)) + '</span>' +
+    '<span class="ev-mini-name">' + esc(e.name) + '</span>' +
+    '<span class="ev-mini-status">' + evStatusHtml(e) + '</span></div>';
+}
+function evGoalSubHtml(e) {
+  if (!e || !e.goalTitle) return '';
+  const nm = e.attrName || getAttr(e.attrId).ko;
+  const ico = e.goalType === 'grade' ? '🏫' : (e.goalType === 'personal' ? '🌟' : '📌');
+  return '<div class="ev-goal-sub tiny muted">' + ico + ' ' + esc(nm) + ' · ' + esc(e.goalTitle) + '</div>';
 }
 
 function renderStudentApp(stu) {
@@ -1881,53 +2134,77 @@ function renderStudentApp(stu) {
 }
 
 /* ───────────── ② 나의 누적 포트폴리오 (홈) ───────────── */
+function monthlyChartHtml(stu) {
+  const now = new Date();
+  const year = now.getFullYear();
+  const curMonth = now.getMonth();
+  const counts = acceptedEvidenceByMonth(stu.id, year);
+  const maxCount = Math.max(1, Math.max.apply(null, counts));
+  const total = counts.reduce((a, b) => a + b, 0);
+  const cols = counts.map((c, i) => {
+    const h = c > 0 ? Math.max(12, Math.round(c / maxCount * 100)) : 0;
+    const mono = i + 1;
+    const isCur = i === curMonth;
+    return '<div class="mbar' + (isCur ? ' is-current' : '') + (c > 0 ? ' has-ev' : '') + '" data-month="' + mono + '" data-count="' + c + '"' + (isCur ? ' aria-current="date"' : '') + '>' +
+      '<span class="mb-val">' + (c > 0 ? c : '') + '</span>' +
+      '<div class="mb-track"><div class="mb-fill" style="height:' + h + '%"></div></div>' +
+      '<span class="mb-lbl">' + mono + '월</span></div>';
+  }).join('');
+  return '<section class="card" id="homeMonthlyChart"><h3 class="card-title">📊 월별 실천 그래프</h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">' + year + '년 · 선생님이 수락한 실천 증거 <b>' + total + '건</b>' + (counts[curMonth] ? ' · 이번 달 ' + counts[curMonth] + '건' : '') + '</p>' +
+    '<div class="month-bars" id="monthBars" role="img" aria-label="' + year + '년 월별 수락된 실천 증거 건수 막대 그래프">' + cols + '</div>' +
+    (total === 0 ? '<p class="tiny muted" style="margin-top:8px;">선생님이 증거를 수락하면 그 달의 막대가 올라가요 🌱</p>' : '') +
+  '</section>';
+}
+
 function studentHomeHtml(stu) {
   const goals = getGoalsOf(stu.id);
   const evs = getEvidenceOf(stu.id);
   const st = studentEvidenceStats(stu.id);
-  const temp = Math.min(100, st.accepted * 10);
-  const stage = temp === 0 ? '시작 전' : temp < 30 ? '씨앗' : temp < 60 ? '새싹' : temp < 100 ? '나무' : '열매';
-  const msg = st.accepted >= 10 ? '100°C 달성! 멋진 성장이에요 🏆' : '수락된 증거 ' + st.accepted + '개 · ' + (10 - st.accepted) + '개 더 모으면 100°C!';
 
-  // 내가 고른 학습자상 (목표에서)
-  const chosenIds = [];
-  goals.forEach(g => { if (!chosenIds.includes(g.attrId)) chosenIds.push(g.attrId); });
-  const checklist = chosenIds.length ? chosenIds.map(aid => {
-    const a = getAttr(aid);
-    const gs = goals.filter(g => g.attrId === aid);
-    const hasReason = gs.some(g => g.reason && g.reason.trim());
-    const hasMethods = gs.some(g => g.methods && g.methods.trim());
-    const hasPeriod = gs.some(g => g.start && g.end);
-    const tag = (done, txt) => '<span class="check-tag' + (done ? ' done' : '') + '">' + (done ? '✓ ' : '○ ') + txt + '</span>';
-    return '<div class="check-item" data-check-attr="' + aid + '"><div class="check-head"><span class="attr-dot" style="background:' + a.color + '22">' + a.emoji + '</span>' + esc(a.ko) + '</div>' +
-      '<div class="check-tags">' + tag(true, '목표 세우기') + tag(hasReason, '이유 쓰기') + tag(hasMethods, '실천 방법') + tag(hasPeriod, '실천 기간') +
-      tag(evs.length > 0, '증거 올리기 ' + evs.length + '개') + tag(st.accepted > 0, '선생님 수락 ' + st.accepted + '개') + '</div></div>';
-  }).join('') : '<div class="empty-box"><span class="big">🌱</span>아직 고른 학습자상이 없어요.<br><b>신청하기</b>에서 첫 목표를 세워 보세요!</div>';
-
+  // 내가 고른 학습자상 (목표에서) · 완료한 학습자상은 🏅 메달
+  const chosenIds = [], doneIds = [];
+  goals.forEach(g => {
+    if (!chosenIds.includes(g.attrId)) chosenIds.push(g.attrId);
+    if (g.completed && !doneIds.includes(g.attrId)) doneIds.push(g.attrId);
+  });
+  const medalCount = doneIds.length;
   const attrProgress = ATTRS.map(a => {
     const on = chosenIds.includes(a.id);
-    return '<div class="attr-prog' + (on ? ' chosen' : '') + '" data-prog-attr="' + a.id + '"><span>' + a.emoji + '</span><span class="nm">' + esc(a.ko) + '</span>' + (on ? '<span class="tick">✓</span>' : '') + '</div>';
+    const done = doneIds.includes(a.id);
+    return '<div class="attr-prog' + (on ? ' chosen' : '') + (done ? ' medal' : '') + '" data-prog-attr="' + a.id + '" data-medal="' + (done ? '1' : '0') + '">' +
+      '<span class="ap-emoji">' + a.emoji + '</span><span class="nm">' + esc(a.ko) + '</span>' +
+      (done ? '<span class="medal-tag">🏅 메달 획득</span>' : (on ? '<span class="tick">✓ 진행 중</span>' : '')) + '</div>';
   }).join('');
 
   const recentGoals = goals.slice(0, 2).map(g => goalCardHtml(g)).join('') || '<div class="empty-box"><span class="big">📝</span>아직 신청한 목표가 없어요.</div>';
-  const recentEvs = evs.slice(0, 3).map(e =>
-    '<div class="mini-goal"><div class="mg-top"><span class="badge badge-neutral">' + esc(fmtDot(e.date)) + '</span><span class="mg-goal">' + esc(e.name) + '</span><span style="margin-left:auto;">' + evStatusHtml(e) + '</span></div></div>'
-  ).join('') || '<div class="empty-box"><span class="big">📸</span>아직 올린 실천 증거가 없어요.</div>';
+
+  // 목표별로 그룹핑한 실천 증거
+  const evGroups = groupEvidenceByGoal(goals, evs);
+  let evBody = '';
+  if (!goals.length && !evs.length) {
+    evBody = '<div class="empty-box"><span class="big">📸</span>아직 신청한 목표와 올린 실천 증거가 없어요.</div>';
+  } else {
+    evBody = evGroups.groups.map(grp => '<div class="ev-group" data-goal-id="' + esc(grp.goal.id) + '">' +
+        evidenceGroupHeadHtml(grp.goal, grp.evs.length) +
+        (grp.evs.length ? '<div class="ev-mini-list">' + grp.evs.map(miniEvRowHtml).join('') + '</div>'
+          : '<div class="ev-none">아직 이 목표의 증거가 없어요.</div>') +
+      '</div>').join('') +
+      (evGroups.legacy.length ? '<div class="ev-group ev-group-legacy" data-goal-id="">' +
+        '<div class="ev-group-head"><span class="badge badge-neutral">📁 기타 증거</span><span class="ev-group-title">목표와 연결되지 않은 예전 증거</span><span class="ev-group-count">' + evGroups.legacy.length + '건</span></div>' +
+        '<div class="ev-mini-list">' + evGroups.legacy.map(miniEvRowHtml).join('') + '</div></div>' : '');
+  }
 
   return '<section class="card hero-card">' +
       '<div class="hero-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '"></canvas></div>' +
       '<div class="hero-info"><div class="hero-name">' + esc(stu.name) + '</div>' +
       '<div class="hero-meta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 아이디 ' + esc(stu.username) + '</div>' +
       '<div class="hero-actions"><button type="button" class="btn btn-accent btn-sm" id="btnOpenStudio" data-act="nav" data-tab="character">🎨 내 캐릭터 꾸미기</button>' +
-      '<button type="button" class="btn btn-green-soft btn-sm" data-act="nav" data-tab="apply">🌱 학습자상 신청하기</button></div></div>' +
+      '<button type="button" class="btn btn-green-soft btn-sm" data-act="nav" data-tab="apply">🌱 학습자상 신청하기</button></div>' +
+      '<div class="hero-medal"><span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeMedalSummary">🏅 완료 메달 ' + medalCount + '개</span></div></div>' +
     '</section>' +
     '<div class="grid-2">' +
-      '<section class="card" id="thermoCard"><h3 class="card-title">🌡️ 실천 온도계</h3>' +
-        '<div class="thermo-read"><span class="thermo-temp" id="homeTempValue">' + temp + '°C</span><span class="thermo-stage" id="homeTempStage">' + stage + '</span></div>' +
-        '<div class="thermo-bar"><div class="thermo-fill" id="homeTempFill" style="width:' + Math.max(temp, 2) + '%"></div></div>' +
-        '<div class="thermo-ticks"><span>0°C</span><span>25</span><span>50</span><span>75</span><span>100°C</span></div>' +
-        '<p class="thermo-msg" id="homeTempMsg">' + msg + '</p>' +
-      '</section>' +
+      monthlyChartHtml(stu) +
       '<section class="card"><h3 class="card-title">📊 나의 기록</h3><div class="stat-grid" id="homeStats">' +
         '<div class="stat-tile goal"><div class="stat-num">' + goals.length + '</div><div class="stat-lbl">신청한 목표</div></div>' +
         '<div class="stat-tile"><div class="stat-num">' + st.total + '</div><div class="stat-lbl">올린 실천 증거</div></div>' +
@@ -1935,37 +2212,41 @@ function studentHomeHtml(stu) {
         '<div class="stat-tile pending"><div class="stat-num">' + st.pending + '</div><div class="stat-lbl">확인 기다리는 중</div></div>' +
       '</div></section>' +
     '</div>' +
-    '<section class="card" id="homeChecklist"><h3 class="card-title">✅ 실천 체크리스트</h3><div class="check-list">' + checklist + '</div></section>' +
-    '<section class="card"><h3 class="card-title">🌈 도전한 학습자상</h3><div class="attr-progress-grid" id="homeAttrProgress">' + attrProgress + '</div></section>' +
+    '<section class="card" id="homeAttrSection"><h3 class="card-title">🌈 도전한 학습자상 <span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeAttrMedalSummary">🏅 완료 메달 ' + medalCount + '개</span></h3><div class="attr-progress-grid" id="homeAttrProgress">' + attrProgress + '</div></section>' +
     '<section class="card" id="homeGoals"><h3 class="card-title">📋 내가 신청한 목표</h3>' + recentGoals +
       (goals.length > 2 ? '<div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-soft" data-act="nav" data-tab="apply">전체 ' + goals.length + '개 보기 →</button></div>' : '') + '</section>' +
-    '<section class="card" id="homeEvidence"><h3 class="card-title">📸 최근 실천 증거</h3>' + recentEvs +
-      (evs.length > 0 ? '<div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-soft" data-act="nav" data-tab="evidence">증거 목록 가기 →</button></div>' : '') + '</section>';
+    '<section class="card" id="homeEvidence"><h3 class="card-title">📸 목표별 실천 증거</h3>' + evBody +
+      (evs.length > 0 ? '<div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-soft" data-act="nav" data-tab="evidence">실천 증거 탭 가기 →</button></div>' : '') + '</section>';
 }
 
 /* ───────────── ③ 학습자상 신청하기 ───────────── */
 function studentApplyHtml(stu) {
   const kind = ui.applyKind;
-  const attrs = DB.settings.attrs || {};
   const myGoals = getGoalsOf(stu.id);
   const f = forms.apply;
+  const activeGoal = myGoals.find(g => g.kind === kind && !g.completed) || null;
+  const blocked = !!activeGoal;
+  const personalAttrIds = {};
+  myGoals.forEach(g => { if (g.kind === 'personal') personalAttrIds[g.attrId] = true; });
 
   const picker = ATTRS.map(a => {
-    const conf = attrs[a.id];
+    const conf = getAttrConf(stu.grade, a.id);
     const has = kind === 'grade' ? !!(conf && conf.goal) : true;
-    const sub = kind === 'grade' ? (has ? conf.goal : '선생님 준비 중') : a.en;
-    return '<button type="button" class="attr-pick' + (ui.applyAttr === a.id ? ' sel' : '') + '" data-act="apply-pick-attr" data-attr="' + a.id + '"' + (has ? '' : ' disabled') + '>' +
+    const dup = kind === 'personal' && !!personalAttrIds[a.id];
+    const sub = kind === 'grade' ? (has ? conf.goal : '선생님 준비 중') : (dup ? '이미 신청한 학습자상' : a.en);
+    const dis = blocked || !has || dup;
+    return '<button type="button" class="attr-pick' + (ui.applyAttr === a.id ? ' sel' : '') + (dup ? ' is-dup' : '') + '" data-act="apply-pick-attr" data-attr="' + a.id + '"' + (dup ? ' data-dup="1"' : '') + (dis ? ' disabled' : '') + '>' +
       '<span class="attr-dot" style="background:' + a.color + '22">' + a.emoji + '</span>' +
       '<span class="ap-txt"><span class="ap-ko">' + esc(a.ko) + '</span><span class="ap-sub">' + esc(sub) + '</span></span></button>';
   }).join('');
 
   let goalBox = '';
   if (kind === 'grade') {
-    const conf = ui.applyAttr ? attrs[ui.applyAttr] : null;
+    const conf = ui.applyAttr ? getAttrConf(stu.grade, ui.applyAttr) : null;
     if (conf && conf.goal) {
       const a = getAttr(ui.applyAttr);
       goalBox = '<div class="grade-goal-box" id="gradeGoalBox">' +
-        '<div class="ggb-label">' + a.emoji + ' ' + esc(a.ko) + ' · 선생님이 정한 학년 목표</div>' +
+        '<div class="ggb-label">' + a.emoji + ' ' + esc(a.ko) + ' · ' + esc(stu.grade) + '학년 · 선생님이 정한 학년 목표</div>' +
         '<div class="ggb-text" id="gradeGoalText">' + esc(conf.goal) + '</div>' +
         (conf.reason ? '<div class="ggb-reason">💡 선생님의 까닭: ' + esc(conf.reason) + '</div>' : '') +
         (conf.methods && conf.methods.length ? '<div class="tiny muted" style="margin-top:6px;">실천 방법 예시를 눌러 아래에 더해 보세요.</div><div class="method-chips">' +
@@ -1989,10 +2270,18 @@ function studentApplyHtml(stu) {
     ? '선생님이 정한 학습자상과 학년 목표 중에서 골라 기록해요.'
     : '내가 도전하고 싶은 학습자상을 고르고, 나만의 목표를 세워요.';
 
+  const blockBanner = blocked
+    ? '<div class="apply-banner" id="applyBlockBanner" role="status"><span class="ab-ico">' + (kind === 'grade' ? '🏫' : '🌟') + '</span><div class="ab-body">' +
+        '<div class="ab-title">' + (kind === 'grade' ? '이미 진행 중인 학년 목표가 있어요' : '이미 진행 중인 개인 목표가 있어요') + '</div>' +
+        '<div class="ab-text">‘' + esc(activeGoal.goalText) + '’ 목표를 마치면 새 ' + (kind === 'grade' ? '학년' : '개인') + ' 목표를 신청할 수 있어요. 선생님이 <b>✅ 목표 완료</b>로 처리하면 열려요.</div>' +
+      '</div></div>'
+    : '';
+
   return '<div class="seg-wrap"><div class="seg" id="applySeg" role="tablist">' +
       '<button type="button" class="' + (kind === 'grade' ? 'sel' : '') + '" data-act="apply-kind" data-kind="grade" role="tab" aria-selected="' + (kind === 'grade') + '">🏫 학년 목표</button>' +
       '<button type="button" class="' + (kind === 'personal' ? 'sel' : '') + '" data-act="apply-kind" data-kind="personal" role="tab" aria-selected="' + (kind === 'personal') + '">🌟 개인 목표</button>' +
     '</div></div>' +
+  blockBanner +
   '<section class="card"><h3 class="card-title">' + (kind === 'grade' ? '🏫 학년 목표 신청하기' : '🌟 개인 목표 신청하기') + '</h3>' +
     '<p class="card-sub" style="margin-bottom:10px;">' + instructions + '</p>' +
     '<div class="opt-title"><span>1. 학습자상 고르기</span><span class="cur">' + (ui.applyAttr ? esc(getAttr(ui.applyAttr).ko) : '아래에서 골라 주세요') + '</span></div>' +
@@ -2006,7 +2295,7 @@ function studentApplyHtml(stu) {
       '<div class="period-row"><div class="field"><input class="input" type="date" id="applyStart" data-bind="apply.start" value="' + esc(f.start) + '" aria-label="실천 시작일"></div><span class="tilde">~</span>' +
       '<div class="field"><input class="input" type="date" id="applyEnd" data-bind="apply.end" value="' + esc(f.end) + '" aria-label="실천 종료일"></div></div></div>' +
     '<div class="err-text" id="applyErr"></div>' +
-    '<button type="button" class="btn btn-primary btn-block" id="btnApplySave" data-act="apply-save" style="margin-top:4px;">🌱 목표 저장하기</button>' +
+    '<button type="button" class="btn btn-primary btn-block" id="btnApplySave" data-act="apply-save" style="margin-top:4px;"' + (blocked ? ' disabled' : '') + '>🌱 목표 저장하기</button>' +
   '</section>' +
   '<section class="card" id="myGoalsList"><h3 class="card-title">📋 내가 신청한 목표 <span class="badge badge-neutral">' + myGoals.length + '개</span></h3>' + myGoalsHtml + '</section>';
 }
@@ -2018,11 +2307,14 @@ ACTIONS['apply-kind'] = function (el) {
 };
 ACTIONS['apply-pick-attr'] = function (el) {
   const id = el.getAttribute('data-attr');
-  const attrs = DB.settings.attrs || {};
-  if (ui.applyKind === 'grade' && !(attrs[id] && attrs[id].goal)) return;
+  const stu = getStudent(session.studentId);
+  const myGoals = stu ? getGoalsOf(stu.id) : [];
+  if (ui.applyKind === 'grade' && !(getAttrConf(stu ? stu.grade : '', id) && getAttrConf(stu ? stu.grade : '', id).goal)) return;
+  if (myGoals.some(g => g.kind === ui.applyKind && !g.completed)) return;
+  if (ui.applyKind === 'personal' && myGoals.some(g => g.kind === 'personal' && g.attrId === id)) return;
   ui.applyAttr = id;
   if (ui.applyKind === 'grade') {
-    const c = attrs[id];
+    const c = getAttrConf(stu ? stu.grade : '', id) || {};
     forms.apply.goalText = c.goal || '';
     if (c.start) forms.apply.start = c.start;
     if (c.end) forms.apply.end = c.end;
@@ -2043,10 +2335,20 @@ ACTIONS['apply-save'] = function () {
   const stu = getStudent(session.studentId); if (!stu) return;
   const f = forms.apply;
   const kind = ui.applyKind;
+  const myGoals = getGoalsOf(stu.id);
+  const active = myGoals.find(g => g.kind === kind && !g.completed);
+  if (active) {
+    if (err) err.textContent = (kind === 'grade' ? '이미 진행 중인 학년 목표가 있어요. 그 목표를 완료하면 새 학년 목표를 신청할 수 있어요.' : '이미 진행 중인 개인 목표가 있어요. 그 목표를 완료하면 새 개인 목표를 신청할 수 있어요.');
+    return;
+  }
   if (!ui.applyAttr) { if (err) err.textContent = '학습자상을 먼저 골라 주세요.'; return; }
+  if (kind === 'personal' && myGoals.some(g => g.kind === 'personal' && g.attrId === ui.applyAttr)) {
+    if (err) err.textContent = '이미 같은 학습자상으로 신청한 목표가 있어요. 다른 학습자상을 골라 주세요.';
+    return;
+  }
   let goalText = (kind === 'grade' ? (f.goalText || '') : (f.goalText || '')).trim();
   if (kind === 'grade') {
-    const conf = (DB.settings.attrs || {})[ui.applyAttr];
+    const conf = getAttrConf(stu.grade, ui.applyAttr);
     if (!conf || !conf.goal) { if (err) err.textContent = '선생님이 정한 학년 목표가 없어요.'; return; }
     goalText = conf.goal;
   }
@@ -2056,7 +2358,8 @@ ACTIONS['apply-save'] = function () {
   if (f.start > f.end) { if (err) err.textContent = '실천 기간의 종료일이 시작일보다 빨라요.'; return; }
   const g = {
     id: uid('goal_'), studentId: stu.id, kind: kind, attrId: ui.applyAttr, goalText: goalText,
-    reason: (f.reason || '').trim(), methods: (f.methods || '').trim(), start: f.start, end: f.end, createdAt: Date.now()
+    reason: (f.reason || '').trim(), methods: (f.methods || '').trim(), start: f.start, end: f.end,
+    completed: false, completedAt: 0, createdAt: Date.now()
   };
   if (!commitEntity('goals', g.id, g)) { if (err) err.textContent = '저장하지 못했어요. 다시 시도해 주세요.'; return; }
   forms.apply = { goalText: '', reason: '', methods: '', start: '', end: '' };
@@ -2069,18 +2372,45 @@ ACTIONS['apply-save'] = function () {
 function evidenceTableHtml(evs, opts) {
   opts = opts || {};
   if (!evs.length) return '<div class="empty-box"><span class="big">📸</span>' + (opts.empty || '아직 올린 실천 증거가 없어요.') + '</div>';
-  return '<div class="table-wrap"><table class="tbl" id="' + (opts.tableId || 'evTable') + '"><thead><tr><th>날짜</th><th>증거 이름</th><th>증거 사진</th><th>심사 상태</th></tr></thead><tbody>' +
+  return '<div class="table-wrap"><table class="tbl ev-tbl" id="' + (opts.tableId || 'evTable') + '"><thead><tr><th>날짜</th><th>증거 이름</th><th>증거 사진</th><th>심사 상태</th></tr></thead><tbody>' +
     evs.map(e => '<tr class="ev-row" data-ev-id="' + esc(e.id) + '" data-status="' + esc(e.status) + '">' +
       '<td class="ev-date">' + esc(fmtDot(e.date)) + '</td>' +
-      '<td class="ev-name">' + esc(e.name) + '</td>' +
+      '<td class="ev-name">' + esc(e.name) + (opts.hideGoalSub ? '' : evGoalSubHtml(e)) + '</td>' +
       '<td><div class="ev-photo-cell">' + photoThumbHtml(e) + driveLinkHtml(e) + '</div></td>' +
       '<td>' + evStatusHtml(e) + '</td></tr>').join('') +
     '</tbody></table></div>';
 }
 
+function evidenceGroupsListHtml(goals, evs) {
+  const grp = groupEvidenceByGoal(goals, evs);
+  const parts = grp.groups.map(g => {
+    const gg = g.goal;
+    return '<div class="ev-goal-group" data-ev-group="' + esc(gg.id) + '">' +
+      evidenceGroupHeadHtml(gg, g.evs.length) +
+      evidenceTableHtml(g.evs, { tableId: 'evTable_' + gg.id, hideGoalSub: true, empty: '아직 이 목표의 증거가 없어요. 위에서 첫 증거를 올려 보세요!' }) + '</div>';
+  });
+  if (grp.legacy.length) {
+    parts.push('<div class="ev-goal-group ev-group-legacy" data-ev-group="legacy">' +
+      '<div class="ev-group-head"><span class="badge badge-neutral">📁 기타 증거</span><span class="ev-group-title">목표와 연결되지 않은 예전 증거</span><span class="ev-group-count">' + grp.legacy.length + '건</span></div>' +
+      evidenceTableHtml(grp.legacy, { tableId: 'evTable_legacy', hideGoalSub: true }) + '</div>');
+  }
+  if (!parts.length) return '<div class="empty-box"><span class="big">📸</span>아직 올린 실천 증거가 없어요. 위에서 첫 증거를 올려 보세요!</div>';
+  return '<div id="evList" class="ev-list">' + parts.join('') + '</div>';
+}
+
 function studentEvidenceHtml(stu) {
   const evs = getEvidenceOf(stu.id);
+  const goals = getGoalsOf(stu.id);
   const f = forms.ev;
+  if (f.goalId && !goals.some(g => g.id === f.goalId)) f.goalId = '';
+
+  if (!goals.length) {
+    return '<section class="card" id="evNoGoalCard"><h3 class="card-title">📸 실천 증거 올리기</h3>' +
+      '<div class="empty-box" id="evNoGoalNotice"><span class="big">🌱</span>아직 신청한 목표가 없어요.<br>실천 증거는 <b>목표를 신청한 뒤</b>에 올릴 수 있어요.<br>먼저 <b>신청하기</b>에서 목표를 세워 주세요.' +
+      '<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-green-soft" data-act="nav" data-tab="apply" id="btnEvGoApply">🌱 목표 신청하러 가기</button></div></div></section>' +
+      (evs.length ? '<section class="card"><h3 class="card-title">📋 실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' + evidenceGroupsListHtml(goals, evs) + '</section>' : '');
+  }
+
   const driveUrl = getDriveWebhookUrl();
   const photoHint = driveUrl
     ? (IS_WEB ? '📁 사진은 구글 드라이브에 자동 저장돼요. (전송에 실패하면 이 기기에 저장)' : '📁 구글 드라이브 자동 저장은 웹용 호스팅에서 동작해요. 지금은 이 기기에 저장돼요.')
@@ -2088,8 +2418,16 @@ function studentEvidenceHtml(stu) {
   const prevBox = f.photo
     ? '<img class="photo-prev" id="evPreview" src="' + esc(f.photo) + '" alt="첨부한 증거 사진">'
     : '<div class="photo-prev-empty" id="evPreview">사진<br>없음</div>';
-  return '<section class="card"><h3 class="card-title">📸 실천 증거 올리기</h3>' +
-      '<p class="card-sub" style="margin-bottom:10px;">실천한 모습을 사진으로 남겨 선생님께 보여 주세요.</p>' +
+  const goalOptions = goals.map(g => {
+    const a = getAttr(g.attrId);
+    const label = (g.kind === 'grade' ? '🏫 학년' : '🌟 개인') + ' · ' + a.ko + ' — ' + (g.goalText || '') + (g.completed ? ' (🏁 완료)' : '');
+    return '<option value="' + esc(g.id) + '"' + (f.goalId === g.id ? ' selected' : '') + '>' + esc(label) + '</option>';
+  }).join('');
+  return '<section class="card" id="evFormCard"><h3 class="card-title">📸 실천 증거 올리기</h3>' +
+      '<p class="card-sub" style="margin-bottom:10px;">목표를 고르고, 실천한 모습을 사진으로 남겨 선생님께 보여 주세요.</p>' +
+      '<div class="field ev-goal-field" style="margin-bottom:10px;"><label for="evGoalSelect">목표 선택 <span class="req">*</span></label>' +
+        '<select class="select" id="evGoalSelect" data-bind="ev.goalId"><option value="">— 증거를 올릴 목표를 골라 주세요 —</option>' + goalOptions + '</select>' +
+        '<span class="tiny muted">고른 목표의 학습자상 폴더에 사진과 내용이 번호를 붙어 저장돼요.</span></div>' +
       '<div class="row"><div class="field grow" style="max-width:180px;"><label for="evDate">날짜</label>' +
         '<input class="input" type="date" id="evDate" data-bind="ev.date" value="' + esc(f.date || todayStr()) + '"></div>' +
         '<div class="field grow"><label for="evName">증거 이름</label>' +
@@ -2102,8 +2440,8 @@ function studentEvidenceHtml(stu) {
       '<div class="err-text" id="evErr" style="margin-top:6px;"></div>' +
       '<button type="button" class="btn btn-primary btn-block" id="btnEvAdd" data-act="ev-add" style="margin-top:4px;">확인</button>' +
     '</section>' +
-    '<section class="card"><h3 class="card-title">📋 실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' +
-      evidenceTableHtml(evs, { tableId: 'evTable', empty: '아직 올린 실천 증거가 없어요. 위에서 첫 증거를 올려 보세요!' }) + '</section>';
+    '<section class="card" id="evListCard"><h3 class="card-title">📋 실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' +
+      evidenceGroupsListHtml(goals, evs) + '</section>';
 }
 function readFileDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -2164,9 +2502,16 @@ ACTIONS['ev-add'] = async function () {
   const err = document.getElementById('evErr');
   if (err) err.textContent = '';
   const stu = getStudent(session.studentId); if (!stu) return;
+  const goalSel = document.getElementById('evGoalSelect');
+  if (goalSel) forms.ev.goalId = goalSel.value;
   const dateInp = document.getElementById('evDate'), nameInp = document.getElementById('evName');
   if (dateInp) forms.ev.date = dateInp.value;
   if (nameInp) forms.ev.name = nameInp.value;
+  const goals = getGoalsOf(stu.id);
+  const goal = goals.find(g => g.id === forms.ev.goalId) || null;
+  if (!goal) { if (err) err.textContent = '먼저 증거를 올릴 목표를 골라 주세요.'; return; }
+  const attr = getAttr(goal.attrId);
+  const goalTypeLabel = goalTypeLabelOf(goal.kind);
   const date = forms.ev.date || todayStr();
   const name = (forms.ev.name || '').trim();
   if (!date) { if (err) err.textContent = '날짜를 골라 주세요.'; return; }
@@ -2176,12 +2521,11 @@ ACTIONS['ev-add'] = async function () {
   let photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false;
   const driveUrl = getDriveWebhookUrl();
   if (IS_WEB && driveUrl) {
-    const goals = getGoalsOf(stu.id);
-    const g0 = goals[0];
     const payload = {
       grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), number: String(stu.num || ''),
       name: stu.name || '', date: date, title: name,
-      goalTitle: g0 ? (g0.goalText || '') : '', attrName: g0 ? getAttr(g0.attrId).ko : '',
+      goalId: goal.id, goalType: goal.kind, goalTypeLabel: goalTypeLabel,
+      attrId: goal.attrId, attrName: attr.ko, goalTitle: goal.goalText || '',
       photoBase64: photoLocal || ''
     };
     if (btn) { btn.disabled = true; btn.textContent = '📁 구글 드라이브에 저장하는 중…'; }
@@ -2201,13 +2545,15 @@ ACTIONS['ev-add'] = async function () {
     if (!session || session.role !== 'student') return;
   }
   const ev = {
-    id: uid('ev_'), studentId: stu.id, date: date, name: name,
+    id: uid('ev_'), studentId: stu.id,
+    goalId: goal.id, goalType: goal.kind, attrId: goal.attrId, attrName: attr.ko, goalTitle: goal.goalText || '',
+    date: date, name: name,
     photo: photoLocal,
     photoDriveUrl: photoDriveUrl, driveFileUrl: driveFileUrl, driveFolderUrl: driveFolderUrl,
     status: 'pending', emoji: '', reason: '', reviewedAt: 0, seen: false, createdAt: Date.now()
   };
   if (!commitEntity('evidence', ev.id, ev)) { if (err) err.textContent = '저장하지 못했어요. 사진을 더 작게 올려 주세요.'; return; }
-  forms.ev = { date: todayStr(), name: '', photo: '' };
+  forms.ev = { date: todayStr(), name: '', photo: '', goalId: forms.ev.goalId };
   render();
   toast(driveSaved ? '실천 증거를 올렸어요! 구글 드라이브에 저장했어요 📮' : '실천 증거를 올렸어요! 선생님 확인을 기다려요 📮', 'ok');
 };
@@ -2306,7 +2652,7 @@ ACTIONS['result-confirm'] = function (el) {
 
 function renderAdminApp() {
   const root = document.getElementById('root');
-  const pending = getAllEvidence().filter(e => e.status === 'pending').length;
+  const pending = scopeEvidence().filter(e => e.status === 'pending').length;
   let body = '';
   if (ui.tab === 'dashboard') body = adminDashboardHtml();
   else if (ui.tab === 'students') body = adminStudentsHtml();
@@ -2314,15 +2660,66 @@ function renderAdminApp() {
   else if (ui.tab === 'settings') body = adminSettingsHtml();
   else { ui.tab = 'dashboard'; body = adminDashboardHtml(); }
   const badgeFor = id => (id === 'dashboard' && pending ? '<span class="dot-badge">' + pending + '</span>' : '');
+  const roleLabel = adminGradeLabel();
   root.innerHTML = '<div class="app-view" id="appView">' +
-    headerHtml('👩‍🏫 선생님 모드', '<div class="head-user" style="padding:3px 12px;"><span style="display:inline;">👩‍🏫 교사</span></div>') +
+    headerHtml(roleLabel, '<div class="head-user admin-role-badge" id="adminRoleBadge"><span>'+ roleLabel + '</span></div>') +
     '<main class="main" id="mainView">' + body + '</main>' +
     bottomNavHtml(ADMIN_TABS, ui.tab, badgeFor) + '</div>';
 }
 
+/* ───────────── 학년 필터 / 1~6학년 카드 (학교 전체 관리자) ───────────── */
+function gradeFilterHtml(id) {
+  if (!isSchoolAdmin()) return '';
+  const cur = gradeOf(ui.gradeFilter) || 'all';
+  const items = [['all', '전체']].concat(GRADES.map(g => [g, g + '학년']));
+  return '<div class="filter-row grade-filter-row" id="' + (id || 'gradeFilter') + '" role="tablist" aria-label="학년 필터">' +
+    '<span class="gf-lbl">학년</span>' +
+    items.map(it => '<button type="button" class="chip' + (cur === it[0] ? ' sel' : '') + '" data-act="grade-filter-pick" data-grade="' + it[0] + '" role="tab" aria-selected="' + (cur === it[0]) + '">' + it[1] + '</button>').join('') +
+    '</div>';
+}
+ACTIONS['grade-filter-pick'] = function (el) {
+  ui.gradeFilter = gradeOf(el.getAttribute('data-grade')) || 'all';
+  ui.pfClass = 'all'; ui.pfStu = null; ui.stuFilter = 'all';
+  render();
+};
+function gradeStatsFor(g) {
+  const students = getStudents().filter(s => String(s.grade) === String(g));
+  const ids = {}; students.forEach(s => { ids[s.id] = true; });
+  const goals = alive(Object.values(DB.goals)).filter(x => ids[x.studentId]);
+  const evs = alive(Object.values(DB.evidence)).filter(e => ids[e.studentId]);
+  const inactive = students.filter(s => { const last = studentLastEvidenceDate(s.id); return !last || daysSince(last) >= 14; }).length;
+  return {
+    students: students.length, goals: goals.length, total: evs.length,
+    accepted: evs.filter(e => e.status === 'accepted').length,
+    pending: evs.filter(e => e.status === 'pending').length,
+    inactive: inactive
+  };
+}
+function gradeCardsHtml() {
+  if (!isSchoolAdmin()) return '';
+  const cur = gradeOf(ui.gradeFilter) || 'all';
+  return '<section class="card" id="gradeCardsCard"><h3 class="card-title">🏫 1~6학년 한눈에 보기</h3>' +
+    '<p class="card-sub" style="margin-bottom:10px;">학년 카드를 누르면 그 학년으로 필터가 바뀌어 아래 대시보드가 그 학년만 보여요.</p>' +
+    '<div class="grade-cards" id="gradeCards">' +
+    GRADES.map(g => {
+      const st = gradeStatsFor(g);
+      return '<button type="button" class="grade-card' + (cur === g ? ' sel' : '') + (st.students ? '' : ' empty') + '" id="gradeCard' + g + '" data-act="grade-filter-pick" data-grade="' + g + '" aria-pressed="' + (cur === g) + '">' +
+        '<div class="gc-top"><span class="gc-name">' + g + '학년</span><span class="gc-students">학생 ' + st.students + '명</span></div>' +
+        '<div class="gc-grid">' +
+          '<span class="gc-item">목표 <b>' + st.goals + '</b>건</span>' +
+          '<span class="gc-item">증거 <b>' + st.total + '</b>건</span>' +
+          '<span class="gc-item ok">수락 <b>' + st.accepted + '</b></span>' +
+          '<span class="gc-item wait">대기 <b>' + st.pending + '</b></span>' +
+        '</div>' +
+        '<div class="gc-foot' + (st.inactive ? ' warn' : '') + '">2주 미신청 <b>' + st.inactive + '</b>명</div>' +
+      '</button>';
+    }).join('') +
+    '</div></section>';
+}
+
 /* ───────────── ③ 학생 현황 — 전체 대시보드 ───────────── */
 function dashSegHtml() {
-  const pend = getAllEvidence().filter(e => e.status === 'pending').length;
+  const pend = scopeEvidence().filter(e => e.status === 'pending').length;
   const items = [
     ['overview', '📊 전체 대시보드'],
     ['review', '📝 증거 신청 심사' + (pend ? ' (' + pend + ')' : '')],
@@ -2345,15 +2742,15 @@ ACTIONS['dash-seg'] = function (el) {
 };
 
 function dashOverviewHtml() {
-  const students = getStudents();
-  const evAll = getAllEvidence();
+  const students = scopeStudents();
+  const evAll = scopeEvidence();
   const total = evAll.length;
   const accepted = evAll.filter(e => e.status === 'accepted').length;
   const pending = evAll.filter(e => e.status === 'pending').length;
   const rejected = evAll.filter(e => e.status === 'rejected').length;
 
   const attrSets = {}; ATTRS.forEach(a => { attrSets[a.id] = new Set(); });
-  alive(Object.values(DB.goals)).forEach(g => { if (attrSets[g.attrId] && g.studentId) attrSets[g.attrId].add(g.studentId); });
+  scopeGoals().forEach(g => { if (attrSets[g.attrId] && g.studentId) attrSets[g.attrId].add(g.studentId); });
   const maxCount = Math.max(1, ...ATTRS.map(a => attrSets[a.id].size));
   const attrCards = ATTRS.map(a => {
     const n = attrSets[a.id].size;
@@ -2365,7 +2762,7 @@ function dashOverviewHtml() {
     '</div>';
   }).join('');
 
-  const classes = getClasses();
+  const classes = scopeClasses();
   let blocks = '';
   classes.forEach(c => {
     const cs = students.filter(s => classKey(s) === c.key);
@@ -2385,30 +2782,32 @@ function dashOverviewHtml() {
           : '<div class="class-ok">🎉 이 반은 모두 최근 2주 안에 증거를 올렸어요!</div>') +
       '</div></div>';
   });
-  if (!classes.length) blocks = '<div class="empty-box"><span class="big">👥</span>아직 등록된 학생이 없어요.<br><b>학생 관리</b> 탭에서 학생을 먼저 등록해 주세요.</div>';
+  const gf = isSchoolAdmin() && gradeOf(ui.gradeFilter) ? gradeOf(ui.gradeFilter) : '';
+  if (!classes.length) blocks = '<div class="empty-box"><span class="big">👥</span>' + (gf ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요.<br><b>학생 관리</b> 탭에서 학생을 먼저 등록해 주세요.') + '</div>';
 
-  return '<section class="card"><h3 class="card-title">📊 한눈에 보기</h3><div class="dash-stats">' +
+  const top = gradeCardsHtml() + gradeFilterHtml('dashGradeFilter');
+  return top + '<section class="card"><h3 class="card-title">📊 한눈에 보기' + (gf ? ' · ' + gf + '학년' : (isSchoolAdmin() ? ' · 전체' : ' · ' + adminGrade() + '학년')) + '</h3><div class="dash-stats">' +
       '<div class="stat-tile dash-stat"><div><div class="stat-num" id="statTotal">' + total + '</div><div class="stat-lbl">증거 신청 총 건수</div></div></div>' +
       '<div class="stat-tile accepted dash-stat"><div><div class="stat-num" id="statAccepted">' + accepted + '</div><div class="stat-lbl">증거 확인(수락) 건수</div></div></div>' +
       '<div class="stat-tile pending dash-stat"><div><div class="stat-num" id="statPending">' + pending + '</div><div class="stat-lbl">대기 건수' + (rejected ? ' · 미수락 ' + rejected + '건' : '') + '</div></div></div>' +
     '</div></section>' +
-    '<section class="card" id="attrCards"><h3 class="card-title">🌱 학습자상별 신청 인원</h3>' +
+    '<section class="card" id="attrCards"><h3 class="card-title">🌱 학습자상별 신청 인원' + (gf ? ' <span class="badge badge-grade">' + gf + '학년</span>' : '') + '</h3>' +
       '<p class="card-sub" style="margin-bottom:10px;">목표를 신청한 학생 수예요. (같은 학생이 여러 목표를 세워도 한 명으로 셉니다.)</p>' +
       '<div class="attr-cards">' + attrCards + '</div></section>' +
     '<section class="card" id="inactiveSection"><h3 class="card-title">⏰ 2주(14일) 이상 증거 신청이 없는 학생</h3>' +
-      '<p class="card-sub" style="margin-bottom:10px;">오늘 기준으로 마지막 증거가 14일 이상 지났거나, 아직 증거를 올리지 않은 학생을 반별로 모았어요.</p>' +
+      '<p class="card-sub" style="margin-bottom:10px;">오늘 기준으로 마지막 증거가 14일 이상 지났거나, 아직 증거를 올리지 않은 학생을 학년·반별로 모았어요.</p>' +
       '<div id="inactiveByClass">' + blocks + '</div></section>';
 }
 
 /* ───────────── ③ 학생 현황 — 증거 신청 심사 ───────────── */
 function dashReviewHtml() {
-  const all = getAllEvidence();
+  const all = scopeEvidence();
   const pend = all.filter(e => e.status === 'pending');
   const list = (ui.reviewFilter === 'pending' ? pend : all.slice().sort((a, b) => {
     const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
     return pa - pb || (b.createdAt || 0) - (a.createdAt || 0);
   }));
-  const filters = '<div class="filter-row" id="reviewFilter">' +
+  const filters = gradeFilterHtml('reviewGradeFilter') + '<div class="filter-row" id="reviewFilter">' +
     '<button type="button" class="chip' + (ui.reviewFilter === 'pending' ? ' sel' : '') + '" data-act="review-filter" data-rf="pending">⏳ 대기 ' + pend.length + '</button>' +
     '<button type="button" class="chip' + (ui.reviewFilter === 'all' ? ' sel' : '') + '" data-act="review-filter" data-rf="all">📋 전체 ' + all.length + '</button>' +
     '</div>';
@@ -2422,6 +2821,7 @@ function dashReviewHtml() {
       '<div class="ri-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '" data-zoom="full"></canvas></div>' +
       '<div class="ri-body"><div class="ri-who">' + esc(stu.name) + '<small>' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번</small></div>' +
         '<div class="ri-name">' + esc(e.name) + '</div>' +
+        (e.goalTitle ? '<div class="ri-goal tiny muted">' + (e.goalType === 'grade' ? '🏫 학년' : '🌟 개인') + ' · ' + esc(e.attrName || getAttr(e.attrId).ko) + ' · ' + esc(e.goalTitle) + '</div>' : '') +
         '<div class="ri-meta">증거 날짜 ' + esc(fmtDot(e.date)) + ' · 올린 날 ' + esc(fmtDT(e.createdAt)) + '</div></div>' +
       (evPhotoSrc(e) ? '<button type="button" class="thumb-btn ri-photo" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img src="' + esc(evPhotoSrc(e)) + '" alt="' + esc(e.name) + ' 증거 사진"></button>' : '') +
       driveLinkHtml(e) +
@@ -2488,8 +2888,8 @@ ACTIONS['reject-confirm'] = function () {
 
 /* ───────────── ③ 학생 현황 — 반별·학생별 포트폴리오 열람 ───────────── */
 function dashPortfolioHtml() {
-  const classes = getClasses();
-  const students = getStudents();
+  const classes = scopeClasses();
+  const students = scopeStudents();
   if (ui.pfClass !== 'all' && !classes.some(c => c.key === ui.pfClass)) ui.pfClass = 'all';
   if (ui.pfStu && !students.some(s => s.id === ui.pfStu)) ui.pfStu = null;
   const filtered = ui.pfClass === 'all' ? students : students.filter(s => classKey(s) === ui.pfClass);
@@ -2503,14 +2903,30 @@ function dashPortfolioHtml() {
     '<div class="tiny muted" style="padding:8px;">이 반 학생이 없어요.</div>';
   const left = '<div class="pf-side"><div class="pf-classes" id="pfClasses">' + classChips + '</div><div class="pf-students" id="pfStudents">' + stuBtns + '</div></div>';
   let detail;
-  if (!students.length) detail = '<div class="empty-box"><span class="big">👥</span>아직 등록된 학생이 없어요.</div>';
+  if (!students.length) detail = '<div class="empty-box"><span class="big">👥</span>' + (isSchoolAdmin() && gradeOf(ui.gradeFilter) ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요.') + '</div>';
   else if (!ui.pfStu) detail = '<div class="empty-box"><span class="big">👈</span>왼쪽에서 학생을 고르면 포트폴리오가 열려요.</div>';
   else detail = pfDetailHtml(getStudent(ui.pfStu));
-  return '<div class="pf-wrap" id="pfWrap">' + left + '<div class="pf-detail" id="pfDetail">' + detail + '</div></div>';
+  return gradeFilterHtml('portfolioGradeFilter') + '<div class="pf-wrap" id="pfWrap">' + left + '<div class="pf-detail" id="pfDetail">' + detail + '</div></div>';
 }
 ACTIONS['pf-class'] = function (el) { ui.pfClass = el.getAttribute('data-pclass'); ui.pfStu = null; render(); };
 ACTIONS['pf-pick'] = function (el) { ui.pfStu = el.getAttribute('data-pstu'); ui.pfKind = 'grade'; render(); };
 ACTIONS['pf-goal-kind'] = function (el) { ui.pfKind = el.getAttribute('data-pkind'); render(); };
+ACTIONS['goal-complete'] = function (el) {
+  const id = el.getAttribute('data-id');
+  const g = getGoalById(id); if (!g) return;
+  const upd = Object.assign({}, g, { completed: true, completedAt: Date.now() });
+  if (!commitEntity('goals', id, upd)) return;
+  render();
+  toast('목표를 완료 처리했어요 🏁 이제 학생이 다음 목표를 신청할 수 있어요', 'ok');
+};
+ACTIONS['goal-reopen'] = function (el) {
+  const id = el.getAttribute('data-id');
+  const g = getGoalById(id); if (!g) return;
+  const upd = Object.assign({}, g, { completed: false, completedAt: 0 });
+  if (!commitEntity('goals', id, upd)) return;
+  render();
+  toast('목표를 진행 중으로 되돌렸어요', 'ok');
+};
 
 function pfDetailHtml(stu) {
   if (!stu) return '';
@@ -2521,7 +2937,8 @@ function pfDetailHtml(stu) {
   const kind = ui.pfKind;
   const kindGoals = goals.filter(g => g.kind === kind);
   const ref = getReflection(stu.id);
-  const goalCards = kindGoals.length ? kindGoals.map(g => goalCardHtml(g)).join('') :
+  const doneCount = goals.filter(g => g.completed).length;
+  const goalCards = kindGoals.length ? kindGoals.map(g => goalCardHtml(g, '', { teacher: true })).join('') :
     '<div class="empty-box">' + (kind === 'grade' ? '신청한 학년 목표가 없어요.' : '신청한 개인 목표가 없어요.') + '</div>';
   const reflectCards = REFLECT_QS.map(q => {
     const r = ref[q.key];
@@ -2533,7 +2950,7 @@ function pfDetailHtml(stu) {
       '<div class="pf-head"><div class="pf-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '"></canvas></div>' +
         '<div style="min-width:0;"><div class="pf-name">' + esc(stu.name) + '</div>' +
           '<div class="pf-meta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 아이디 ' + esc(stu.username) + '</div>' +
-          '<div class="pf-chips"><span class="pf-chip">🌱 목표 ' + goals.length + '개</span><span class="pf-chip">📸 증거 ' + st.total + '건</span>' +
+          '<div class="pf-chips"><span class="pf-chip">🌱 목표 ' + goals.length + '개</span>' + (doneCount ? '<span class="pf-chip done">🏁 완료 ' + doneCount + '개</span>' : '') + '<span class="pf-chip">📸 증거 ' + st.total + '건</span>' +
             '<span class="pf-chip accepted">✅ 수락 ' + st.accepted + '건</span>' + (st.pending ? '<span class="pf-chip pending">⏳ 대기 ' + st.pending + '건</span>' : '') +
             '<span class="pf-chip">🌡️ 온도 ' + temp + '°C</span></div></div></div>' +
     '</section>' +
@@ -2592,6 +3009,7 @@ function parsePaste(text) {
     else if (existing.has(username)) errs.push('이미 등록된 아이디예요');
     else if (seen.has(username)) errs.push('붙여넣은 목록에서 아이디가 겹쳐요');
     if (!password) errs.push('비밀번호가 비어 있어요');
+    if (adminGrade() && grade && grade !== adminGrade()) errs.push('내 학년(' + adminGrade() + '학년) 학생만 등록할 수 있어요');
     if (username) seen.add(username);
     rows.push({ grade: grade, classNum: classNum, num: num, name: name, username: username, password: password, errs: errs, ok: errs.length === 0, raw: line });
   });
@@ -2609,8 +3027,9 @@ function studentRowHtml(s) {
     '<button type="button" class="btn btn-sm btn-red-soft" data-act="stu-del" data-id="' + esc(s.id) + '">🗑 삭제</button></td></tr>';
 }
 function adminStudentsHtml() {
-  const students = getStudents();
-  const classes = getClasses();
+  const students = scopeStudents();
+  const classes = scopeClasses();
+  const gAdmin = adminGrade();
   if (ui.stuFilter !== 'all' && !classes.some(c => c.key === ui.stuFilter)) ui.stuFilter = 'all';
   const filtered = ui.stuFilter === 'all' ? students : students.filter(s => classKey(s) === ui.stuFilter);
   const parsed = forms.pasteParsed;
@@ -2632,10 +3051,17 @@ function adminStudentsHtml() {
     classes.map(c => '<option value="' + esc(c.key) + '"' + (ui.stuFilter === c.key ? ' selected' : '') + '>' + esc(c.label) + ' (' + c.count + '명)</option>').join('');
   const listHtml = filtered.length
     ? '<div class="table-wrap"><table class="tbl" id="studentTable" style="min-width:640px;"><thead><tr><th>번호</th><th>이름</th><th>학년·반</th><th>아이디</th><th>비밀번호</th><th>캐릭터</th><th>관리</th></tr></thead><tbody>' + filtered.map(studentRowHtml).join('') + '</tbody></table></div>'
-    : '<div class="empty-box"><span class="big">👥</span>' + (students.length ? '이 반에는 학생이 없어요.' : '아직 등록된 학생이 없어요. 위에서 붙여넣기나 데모 학생으로 시작해 보세요.') + '</div>';
+    : '<div class="empty-box"><span class="big">👥</span>' + (students.length ? '이 반에는 학생이 없어요.' : (isSchoolAdmin() && gradeOf(ui.gradeFilter) ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요. 위에서 붙여넣기나 데모 학생으로 시작해 보세요.')) + '</div>';
   const a = forms.addStu;
+  const gfDefault = gAdmin || gradeOf(ui.gradeFilter) || '';
+  const addGradeInput = gAdmin
+    ? '<input class="input" id="addStuGrade" data-bind="addStu.grade" inputmode="numeric" value="' + esc(gAdmin) + '" readonly aria-readonly="true">'
+    : '<input class="input" id="addStuGrade" data-bind="addStu.grade" inputmode="numeric" placeholder="' + esc(gfDefault || '2') + '" value="' + esc(a.grade) + '">';
+  const demoGrade = gAdmin || '2';
 
-  return '<section class="card" id="bulkCard"><h3 class="card-title">📥 학생 일괄 등록 (엑셀·구글시트 붙여넣기 / CSV)</h3>' +
+  return gradeFilterHtml('stuGradeFilter') +
+    (gAdmin ? '<div class="role-scope-note" id="gradeScopeNote">👩‍🏫 <b>' + gAdmin + '학년 관리자</b> 화면이에요. ' + gAdmin + '학년 학생·목표·증거만 보이고 관리할 수 있어요.</div>' : '') +
+    '<section class="card" id="bulkCard"><h3 class="card-title">📥 학생 일괄 등록 (엑셀·구글시트 붙여넣기 / CSV)</h3>' +
       '<p class="card-sub" style="margin-bottom:8px;">엑셀이나 구글시트에서 표를 복사해 그대로 붙여넣으세요. 한 줄에 <b>학년 · 반 · 번호 · 이름 · 아이디 · 비밀번호</b> 순서(탭 또는 쉼표 구분)면 돼요. 첫 줄이 제목이면 자동으로 건너뜁니다.</p>' +
       '<textarea class="textarea paste-area" id="pasteArea" data-bind="paste" spellcheck="false" placeholder="2	1	1	김하늘	haneul	1234&#10;2	1	2	박지민	jimin	1234">' + esc(forms.paste) + '</textarea>' +
       '<div class="row" style="margin-top:8px;">' +
@@ -2646,15 +3072,16 @@ function adminStudentsHtml() {
       '</div>' + preview +
     '</section>' +
     '<section class="card" id="demoCard"><h3 class="card-title">🎲 데모 학생</h3>' +
-      '<p class="card-sub" style="margin-bottom:8px;">체험용 샘플 학생 8명(2학년 1반 4명 · 2반 4명)을 한 번에 넣어 볼 수 있어요. (이미 같은 아이디가 있으면 건너뜁니다.)</p>' +
+      '<p class="card-sub" style="margin-bottom:8px;">체험용 샘플 학생 8명(' + demoGrade + '학년 1반 4명 · 2반 4명)을 한 번에 넣어 볼 수 있어요. (이미 같은 아이디가 있으면 건너뜁니다.)</p>' +
       '<button type="button" class="btn btn-sm btn-accent" data-act="demo-students" id="btnDemoStudents">🎲 데모 학생 8명 넣기</button></section>' +
-    '<section class="card" id="studentListCard"><h3 class="card-title">👥 학생 목록 <span class="badge badge-neutral">' + students.length + '명</span></h3>' +
+    '<section class="card" id="studentListCard"><h3 class="card-title">👥 학생 목록 <span class="badge badge-neutral">' + students.length + '명</span>' + (gAdmin ? ' <span class="badge badge-grade">' + gAdmin + '학년</span>' : (gradeOf(ui.gradeFilter) ? ' <span class="badge badge-grade">' + gradeOf(ui.gradeFilter) + '학년</span>' : '')) + '</h3>' +
       '<div class="stu-filter-row"><label class="lbl" for="stuClassFilter" style="font-size:13px;font-weight:700;color:var(--muted);">반 보기</label>' +
         '<select class="select" id="stuClassFilter" style="max-width:220px;">' + filterOpts + '</select></div>' +
       listHtml +
       '<h4 style="margin-top:16px;font-family:\'Jua\',\'Pretendard\',sans-serif;font-weight:400;font-size:18px;">➕ 학생 한 명 추가</h4>' +
+      (gAdmin ? '<p class="tiny muted" style="margin-bottom:6px;">' + gAdmin + '학년 관리자는 학년이 <b>' + gAdmin + '학년</b>으로 고정돼요.</p>' : '') +
       '<div class="add-stu-grid" id="addStuForm">' +
-        '<div class="field"><label for="addStuGrade">학년</label><input class="input" id="addStuGrade" data-bind="addStu.grade" inputmode="numeric" placeholder="2" value="' + esc(a.grade) + '"></div>' +
+        '<div class="field"><label for="addStuGrade">학년</label>' + addGradeInput + '</div>' +
         '<div class="field"><label for="addStuClass">반</label><input class="input" id="addStuClass" data-bind="addStu.classNum" inputmode="numeric" placeholder="1" value="' + esc(a.classNum) + '"></div>' +
         '<div class="field"><label for="addStuNum">번호</label><input class="input" id="addStuNum" data-bind="addStu.num" inputmode="numeric" placeholder="1" value="' + esc(a.num) + '"></div>' +
         '<div class="field"><label for="addStuName">이름</label><input class="input" id="addStuName" data-bind="addStu.name" placeholder="김하늘" value="' + esc(a.name) + '"></div>' +
@@ -2705,10 +3132,11 @@ ACTIONS['__change__csvFile'] = function (el) {
 };
 ACTIONS['demo-students'] = function () {
   const existing = new Set(getStudents().map(s => String(s.username || '').toLowerCase()));
+  const gAdmin = adminGrade();
   let added = 0;
   DEMO_STUDENTS.forEach(r => {
     if (existing.has(r[4])) return;
-    const s = { id: uid('stu_'), grade: r[0], classNum: r[1], num: r[2], name: r[3], username: r[4], password: r[5], charCode: '', createdAt: Date.now() };
+    const s = { id: uid('stu_'), grade: gAdmin || r[0], classNum: r[1], num: r[2], name: r[3], username: r[4], password: r[5], charCode: '', createdAt: Date.now() };
     DB.students[s.id] = s; s.updatedAt = Date.now(); cloudPush('students/' + s.id, s);
     added++;
   });
@@ -2722,7 +3150,8 @@ ACTIONS['stu-add'] = function () {
   const errEl = document.getElementById('addStuErr'); if (errEl) errEl.textContent = '';
   ['addStuGrade', 'addStuClass', 'addStuNum', 'addStuName', 'addStuUser', 'addStuPw'].forEach(id => { const e = document.getElementById(id); if (e) { const key = { addStuGrade: 'grade', addStuClass: 'classNum', addStuNum: 'num', addStuName: 'name', addStuUser: 'username', addStuPw: 'password' }[id]; forms.addStu[key] = e.value; } });
   const a = forms.addStu;
-  const grade = String(a.grade || '').replace(/[^0-9]/g, ''), classNum = String(a.classNum || '').replace(/[^0-9]/g, ''), num = String(a.num || '').replace(/[^0-9]/g, '');
+  const gAdmin = adminGrade();
+  const grade = gAdmin ? gAdmin : String(a.grade || '').replace(/[^0-9]/g, ''), classNum = String(a.classNum || '').replace(/[^0-9]/g, ''), num = String(a.num || '').replace(/[^0-9]/g, '');
   const name = String(a.name || '').trim(), username = String(a.username || '').trim().toLowerCase(), password = String(a.password || '').trim();
   if (!grade || !classNum || !num) { if (errEl) errEl.textContent = '학년·반·번호를 숫자로 적어 주세요.'; return; }
   if (!name) { if (errEl) errEl.textContent = '이름을 적어 주세요.'; return; }
@@ -2738,11 +3167,13 @@ ACTIONS['stu-add'] = function () {
 };
 ACTIONS['stu-edit-open'] = function (el) {
   const s = getStudent(el.getAttribute('data-id')); if (!s) return;
+  if (!studentInAdminScope(s)) return;
   forms.editStu = { id: s.id, grade: s.grade, classNum: s.classNum, num: s.num, name: s.name, username: s.username, password: s.password };
   const e = forms.editStu;
+  const gAdmin = adminGrade();
   openModal('<h3 class="modal-title">✏️ 학생 정보 수정</h3>' +
     '<div class="add-stu-grid" style="grid-template-columns:1fr 1fr 1fr;">' +
-      '<div class="field"><label for="editStuGrade">학년</label><input class="input" id="editStuGrade" inputmode="numeric" value="' + esc(e.grade) + '"></div>' +
+      '<div class="field"><label for="editStuGrade">학년</label><input class="input" id="editStuGrade" inputmode="numeric" value="' + esc(gAdmin || e.grade) + '"' + (gAdmin ? ' readonly' : '') + '></div>' +
       '<div class="field"><label for="editStuClass">반</label><input class="input" id="editStuClass" inputmode="numeric" value="' + esc(e.classNum) + '"></div>' +
       '<div class="field"><label for="editStuNum">번호</label><input class="input" id="editStuNum" inputmode="numeric" value="' + esc(e.num) + '"></div>' +
     '</div>' +
@@ -2757,12 +3188,13 @@ ACTIONS['stu-edit-save'] = function () {
   const e = forms.editStu; if (!e) return;
   const errEl = document.getElementById('editStuErr'); if (errEl) errEl.textContent = '';
   const v = id => { const x = document.getElementById(id); return x ? x.value : ''; };
-  const grade = v('editStuGrade').replace(/[^0-9]/g, ''), classNum = v('editStuClass').replace(/[^0-9]/g, ''), num = v('editStuNum').replace(/[^0-9]/g, '');
+  const grade = adminGrade() || v('editStuGrade').replace(/[^0-9]/g, ''), classNum = v('editStuClass').replace(/[^0-9]/g, ''), num = v('editStuNum').replace(/[^0-9]/g, '');
   const name = v('editStuName').trim(), username = v('editStuUser').trim().toLowerCase(), password = v('editStuPw').trim();
   if (!grade || !classNum || !num || !name || !username || !password) { if (errEl) errEl.textContent = '모든 칸을 채워 주세요.'; return; }
   if (/\s/.test(username)) { if (errEl) errEl.textContent = '아이디에는 띄어쓰기를 넣을 수 없어요.'; return; }
   if (getStudents().some(s => s.id !== e.id && String(s.username || '').toLowerCase() === username)) { if (errEl) errEl.textContent = '이미 있는 아이디예요.'; return; }
   const cur = getStudent(e.id); if (!cur) return;
+  if (!studentInAdminScope(cur)) return;
   const upd = Object.assign({}, cur, { grade: grade, classNum: classNum, num: num, name: name, username: username, password: password });
   if (!commitEntity('students', cur.id, upd)) return;
   forms.editStu = null;
@@ -2772,8 +3204,10 @@ ACTIONS['stu-edit-save'] = function () {
 };
 ACTIONS['stu-del'] = function (el) {
   const s = getStudent(el.getAttribute('data-id')); if (!s) return;
+  if (!studentInAdminScope(s)) return;
   confirmModal('학생을 삭제할까요?', s.name + ' (' + classLabel(s) + ' ' + s.num + '번, 아이디 ' + s.username + ')\n\n이 학생의 목표·증거·성찰 기록은 남지만, 로그인할 수 없고 목록에서도 빠집니다.', '삭제', () => {
     const cur = getStudent(s.id); if (!cur) return;
+    if (!studentInAdminScope(cur)) return;
     const upd = Object.assign({}, cur, { deleted: true });
     commitEntity('students', cur.id, upd);
     render();
@@ -2781,9 +3215,9 @@ ACTIONS['stu-del'] = function (el) {
   }, true);
 };
 
-/* ───────────── ② 학습자상 설정 ───────────── */
+/* ───────────── ② 학습자상 설정 (학년별) ───────────── */
 function loadAttrForm(id) {
-  const conf = (DB.settings.attrs || {})[id] || {};
+  const conf = getAttrConf(curAttrGrade(), id) || {};
   forms.attr = {
     goal: conf.goal || '', reason: conf.reason || '',
     methods: (Array.isArray(conf.methods) && conf.methods.length ? conf.methods.slice() : ['']),
@@ -2793,24 +3227,37 @@ function loadAttrForm(id) {
 function adminAttrsHtml() {
   const sel = ui.attrSel || 'inquirer';
   const a = getAttr(sel);
-  const attrs = DB.settings.attrs || {};
-  const index = '<div class="attr-index-tip">학습자상 10가지를 누르면 아래에서 목표를 설정할 수 있어요.</div>' + ATTRS.map(x => {
-    const on = !!(attrs[x.id] && attrs[x.id].goal);
+  const g = curAttrGrade();
+  const gradeBar = isSchoolAdmin() ? (
+    '<section class="card" id="attrGradeCard"><h3 class="card-title">🏫 학년 선택</h3>' +
+      '<p class="card-sub" style="margin-bottom:8px;">학년마다 10가지 학습자상의 학년 목표를 따로 설정해요. 학생은 <b>자기 학년</b>에 설정된 목표를 신청합니다.</p>' +
+      '<div class="grade-bar" id="attrGradeBar" role="tablist" aria-label="학년 선택">' +
+        GRADES.map(n => {
+          const cnt = attrConfCount(n);
+          return '<button type="button" class="' + (g === n ? 'sel' : '') + '" id="attrGradeBtn' + n + '" data-act="attr-grade" data-grade="' + n + '" role="tab" aria-selected="' + (g === n) + '">' + n + '학년<span class="gb-cnt" title="설정한 학습자상 수">' + cnt + '/10</span></button>';
+        }).join('') +
+      '</div></section>'
+  ) : '';
+  const index = '<div class="attr-index-tip">' + (isSchoolAdmin() ? '' : '👩‍🏫 ' + g + '학년 · ') + '학습자상 10가지를 누르면 아래에서 목표를 설정할 수 있어요.</div>' + ATTRS.map(x => {
+    const c = getAttrConf(g, x.id);
+    const on = !!(c && c.goal);
     return '<button type="button" class="' + (sel === x.id ? 'sel' : '') + '" data-act="attr-index" data-attr="' + x.id + '"' + (sel === x.id ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' +
       '<span class="attr-dot" style="background:' + x.color + '22">' + x.emoji + '</span><span class="ai-name">' + esc(x.ko) + '</span><span class="ai-dot' + (on ? ' on' : '') + '" title="' + (on ? '설정됨' : '아직 설정 안 함') + '"></span></button>';
   }).join('');
   const f = forms.attr;
+  const selConf = getAttrConf(g, sel);
   const methodRows = f.methods.map((m, i) =>
     '<div class="method-row"><span class="method-num">' + (i + 1) + '</span><input class="input" data-method-idx="' + i + '" value="' + esc(m) + '" placeholder="예: 궁금한 것이 생기면 질문 목록을 만들어 찾아본다" aria-label="실천 방법 예시 ' + (i + 1) + '">' +
     (f.methods.length > 1 ? '<button type="button" class="btn btn-sm btn-ghost" data-act="attr-method-del" data-idx="' + i + '" aria-label="실천 방법 예시 삭제">🗑</button>' : '') + '</div>').join('');
-  return '<div class="attr-layout">' +
+  return gradeBar + '<div class="attr-layout">' +
     '<aside class="attr-index" id="attrIndex" aria-label="IB 학습자상 색인">' + index + '</aside>' +
-    '<section class="card" id="attrDetail">' +
+    '<section class="card" id="attrDetail" data-attr-grade="' + g + '">' +
       '<div class="attr-detail-head"><span class="ad-emoji" style="background:' + a.color + '22">' + a.emoji + '</span>' +
         '<div><div class="ad-ko">' + esc(a.ko) + '</div><div class="ad-en">' + esc(a.en) + '</div></div>' +
-        '<span class="badge ' + ((attrs[sel] && attrs[sel].goal) ? 'badge-accepted' : 'badge-neutral') + '" style="margin-left:auto;" id="attrStatusBadge">' + ((attrs[sel] && attrs[sel].goal) ? '✅ 설정됨' : '아직 설정 안 함') + '</span></div>' +
-      '<div class="field"><label for="attrGoal">학년 목표</label><textarea class="textarea" id="attrGoal" data-bind="attr.goal" placeholder="예: 궁금한 것을 끝까지 탐구하고, 찾은 것을 친구와 나누는 2학년이 된다.">' + esc(f.goal) + '</textarea></div>' +
-      '<div class="field" style="margin-top:10px;"><label for="attrReason">학년에서 이 목표를 세운 이유</label><textarea class="textarea" id="attrReason" data-bind="attr.reason" placeholder="예: 2학년은 호기심이 왕성해지는 시기라, 스스로 질문하고 찾아보는 경험이 중요하기 때문입니다.">' + esc(f.reason) + '</textarea></div>' +
+        '<span class="badge badge-grade" id="attrGradeBadge" style="margin-left:auto;">' + g + '학년</span>' +
+        '<span class="badge ' + ((selConf && selConf.goal) ? 'badge-accepted' : 'badge-neutral') + '" id="attrStatusBadge">' + ((selConf && selConf.goal) ? '✅ 설정됨' : '아직 설정 안 함') + '</span></div>' +
+      '<div class="field"><label for="attrGoal">' + g + '학년 목표</label><textarea class="textarea" id="attrGoal" data-bind="attr.goal" placeholder="예: 궁금한 것을 끝까지 탐구하고, 찾은 것을 친구와 나누는 ' + g + '학년이 된다.">' + esc(f.goal) + '</textarea></div>' +
+      '<div class="field" style="margin-top:10px;"><label for="attrReason">' + g + '학년에서 이 목표를 세운 이유</label><textarea class="textarea" id="attrReason" data-bind="attr.reason" placeholder="예: ' + g + '학년은 호기심이 왕성해지는 시기라, 스스로 질문하고 찾아보는 경험이 중요하기 때문입니다.">' + esc(f.reason) + '</textarea></div>' +
       '<div class="field" style="margin-top:10px;"><span class="lbl">실천 방법 예시</span><div id="attrMethods">' + methodRows + '</div>' +
         '<span class="tiny muted">학생이 학년 목표를 신청할 때 이 예시를 눌러 실천 방법에 바로 넣을 수 있어요.</span>' +
         '<div><button type="button" class="btn btn-sm btn-soft" data-act="attr-method-add" id="btnAddMethod" style="margin-top:6px;">➕ 예시 추가</button></div></div>' +
@@ -2827,19 +3274,26 @@ ACTIONS['attr-index'] = function (el) {
   render();
   const saved = document.getElementById('attrSaved'); if (saved) saved.textContent = '';
 };
+ACTIONS['attr-grade'] = function (el) {
+  if (!isSchoolAdmin()) return;
+  ui.attrGrade = gradeOf(el.getAttribute('data-grade')) || '1';
+  loadAttrForm(ui.attrSel);
+  render();
+  const saved = document.getElementById('attrSaved'); if (saved) saved.textContent = '';
+};
 ACTIONS['attr-method-add'] = function () { forms.attr.methods.push(''); render(); };
 ACTIONS['attr-method-del'] = function (el) { forms.attr.methods.splice(Number(el.getAttribute('data-idx')), 1); if (!forms.attr.methods.length) forms.attr.methods = ['']; render(); };
 ACTIONS['attr-save'] = function () {
   const goal = (forms.attr.goal || '').trim();
   if (!goal) { toast('학년 목표를 적어 주세요', 'err'); const g = document.getElementById('attrGoal'); if (g) g.focus(); return; }
   const methods = (forms.attr.methods || []).map(m => String(m || '').trim()).filter(Boolean);
-  if (!DB.settings.attrs) DB.settings.attrs = {};
-  DB.settings.attrs[ui.attrSel] = { goal: goal, reason: (forms.attr.reason || '').trim(), methods: methods, start: forms.attr.start || '', end: forms.attr.end || '' };
+  const g = curAttrGrade();
+  setAttrConf(g, ui.attrSel, { goal: goal, reason: (forms.attr.reason || '').trim(), methods: methods, start: forms.attr.start || '', end: forms.attr.end || '' });
   if (!commitSettings()) return;
   render();
   const saved = document.getElementById('attrSaved');
   if (saved) saved.textContent = '저장되었습니다 · ' + fmtHM(Date.now());
-  toast(getAttr(ui.attrSel).ko + ' 설정을 저장했어요', 'ok');
+  toast(getAttr(ui.attrSel).ko + ' · ' + g + '학년 설정을 저장했어요', 'ok');
 };
 
 /* ───────────── 설정 ───────────── */
@@ -2857,13 +3311,39 @@ const GAS_CODE = [
   '    var classFolder = getOrCreate_(root, data.grade + "학년 " + data.classNum + "반");',
   '    var stuFolder = getOrCreate_(classFolder, data.number + "번 " + data.name);',
   '',
+  '    // 폴더 구조: IB 학습자상 포트폴리오 / {학년}학년 {반}반 / {번호}번 {이름} / {개인 또는 학년} / {학습자상 이름}',
+  '    var goalTypeLabel = String(data.goalTypeLabel || "").trim();',
+  '    var attrName = String(data.attrName || "").trim();',
+  '    var goalFolder = stuFolder;',
+  '    if (goalTypeLabel) goalFolder = getOrCreate_(goalFolder, goalTypeLabel);',
+  '    if (attrName) goalFolder = getOrCreate_(goalFolder, attrName);',
+  '',
+  '    // 같은 학습자상 폴더에 이미 있는 증거사진*.jpg / 증거내용*.txt 파일 개수·마지막 번호를 보고 다음 번호 N을 구한다',
+  '    var nextNo = 1;',
+  '    var fileCount = 0;',
+  '    var used = {};',
+  '    var files = goalFolder.getFiles();',
+  '    while (files.hasNext()) {',
+  '      var nm = files.next().getName();',
+  '      if (/^증거사진.*\\.jpg$/.test(nm) || /^증거내용.*\\.txt$/.test(nm)) {',
+  '        used[nm] = true;',
+  '        fileCount++;',
+  '        var mm = nm.match(/(\\d+)/);',
+  '        if (mm && parseInt(mm[1], 10) >= nextNo) nextNo = parseInt(mm[1], 10) + 1;',
+  '      }',
+  '    }',
+  '    if (fileCount + 1 > nextNo) nextNo = fileCount + 1;',
+  '    while (used["증거사진" + nextNo + ".jpg"] || used["증거내용" + nextNo + ".txt"]) nextNo++;',
+  '    var photoName = "증거사진" + nextNo + ".jpg";',
+  '    var textName = "증거내용" + nextNo + ".txt";',
+  '',
   '    var photoDriveUrl = "";',
   '    var driveFileUrl = "";',
   '    if (data.photoBase64) {',
   '      var parts = String(data.photoBase64).split(",");',
   '      var mime = (parts[0].match(/data:([^;]+);/) || [])[1] || "image/jpeg";',
   '      var bytes = Utilities.base64Decode(parts.length > 1 ? parts[1] : parts[0]);',
-  '      var photoFile = stuFolder.createFile(Utilities.newBlob(bytes, mime, "증거사진.jpg"));',
+  '      var photoFile = goalFolder.createFile(Utilities.newBlob(bytes, mime, photoName));',
   '      photoFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
   '      photoDriveUrl = "https://drive.google.com/thumbnail?id=" + photoFile.getId() + "&sz=w1200";',
   '      driveFileUrl = photoFile.getUrl();',
@@ -2873,11 +3353,12 @@ const GAS_CODE = [
   '      "학생: " + data.grade + "학년 " + data.classNum + "반 " + data.number + "번 " + data.name,',
   '      "날짜: " + (data.date || ""),',
   '      "증거 이름: " + (data.title || ""),',
-  '      "학습자상: " + (data.attrName || ""),',
+  '      "목표 구분: " + goalTypeLabel,',
+  '      "학습자상: " + attrName,',
   '      "목표: " + (data.goalTitle || ""),',
   '      "사진 링크: " + photoDriveUrl',
   '    ];',
-  '    var textFile = stuFolder.createFile("증거내용.txt", lines.join("\\n"), MimeType.PLAIN_TEXT);',
+  '    var textFile = goalFolder.createFile(textName, lines.join("\\n"), MimeType.PLAIN_TEXT);',
   '    textFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
   '    if (!driveFileUrl) driveFileUrl = textFile.getUrl();',
   '',
@@ -2885,7 +3366,10 @@ const GAS_CODE = [
   '      ok: true,',
   '      photoDriveUrl: photoDriveUrl,',
   '      driveFileUrl: driveFileUrl,',
-  '      folderUrl: stuFolder.getUrl(),',
+  '      folderUrl: goalFolder.getUrl(),',
+  '      number: nextNo,',
+  '      photoName: photoName,',
+  '      textName: textName,',
   '      message: "저장 완료"',
   '    });',
   '  } catch (err) {',
@@ -2910,7 +3394,7 @@ function adminDriveCardHtml() {
     ? '<div class="drive-notice" id="driveMiniNotice">⚠️ 지금은 미니앱 화면이에요. 미니앱에서는 외부 인터넷 연결(fetch)이 차단되어 <b>자동 업로드가 작동하지 않아요.</b> 아래 주소를 저장해 두어도 실제 구글 드라이브 자동 저장은 <b>웹용 호스팅 주소</b>(output/ib-learner-portfolio-web/index.html을 올린 곳)에서 열었을 때 동작합니다.</div>'
     : '<div class="drive-notice info" id="driveWebNotice">✅ 웹용 호스팅에서 동작하는 기능이에요. 주소를 저장하면 학생이 증거를 올릴 때 학생의 구글 로그인 없이 선생님 드라이브에 자동 저장됩니다.</div>';
   return '<section class="card" id="driveCard"><h3 class="card-title">📁 구글 드라이브 사진·증거 저장 설정</h3>' +
-    '<p class="card-sub" style="margin-bottom:8px;">학생이 실천 증거를 올리면 사진과 내용을 선생님 구글 드라이브의 <b>루트폴더 / {학년}학년 {반}반 / {번호}번 {이름}</b> 폴더에 자동으로 저장해요. 학생은 따로 구글 로그인을 하지 않아도 됩니다. (사진을 드라이브에 두어 DB·저장 공간도 훨씬 덜 차지해요)</p>' +
+    '<p class="card-sub" style="margin-bottom:8px;">학생이 실천 증거를 올리면 사진과 내용을 선생님 구글 드라이브의 <b>IB 학습자상 포트폴리오 / {학년}학년 {반}반 / {번호}번 {이름} / {개인 또는 학년} / {학습자상 이름}</b> 폴더에 <b>증거사진1.jpg, 증거내용1.txt</b>처럼 번호를 붙여 자동 저장해요. (같은 폴더에 쌓일수록 번호가 1, 2, 3…으로 올라가요) 학생은 따로 구글 로그인을 하지 않아도 됩니다.</p>' +
     miniNote +
     '<div class="field"><label for="setDriveUrl">Google Apps Script 웹 앱 URL</label>' +
     '<input class="input" id="setDriveUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(url) + '" autocapitalize="off" spellcheck="false"></div>' +
@@ -2935,6 +3419,23 @@ function adminDriveCardHtml() {
 
 function adminSettingsHtml() {
   const s = forms.set || {};
+  if (!isSchoolAdmin()) {
+    const g = adminGrade();
+    const driveSet = !!getDriveWebhookUrl();
+    return '<section class="card" id="gradePwCard"><h3 class="card-title">🔐 ' + g + '학년 관리자 비밀번호 변경</h3>' +
+        '<p class="card-sub" style="margin-bottom:8px;">처음 비밀번호는 <b>1234</b>예요. ' + g + '학년 선생님만 아는 번호로 바꿔 주세요.</p>' +
+        '<div class="row"><div class="field grow"><label for="newGradePw">새 비밀번호</label><input class="input" id="newGradePw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="새 비밀번호"></div>' +
+        '<div class="field grow"><label for="newGradePw2">새 비밀번호 한 번 더</label><input class="input" id="newGradePw2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="다시 입력"></div></div>' +
+        '<div class="err-text" id="gradePwErr" style="margin-top:6px;"></div>' +
+        '<button type="button" class="btn btn-accent btn-sm" data-act="grade-pw-change" id="btnGradePwSaveSelf">비밀번호 바꾸기</button></section>' +
+      '<section class="card" id="schoolOnlyNotice"><h3 class="card-title">🏫 학교 공통 설정</h3>' +
+        '<p class="card-sub" style="margin-bottom:8px;">구글 드라이브 저장, 여러 기기 연결(Firebase), 전체 데이터 초기화는 <b>학교 전체 관리자</b>만 바꿀 수 있어요.</p>' +
+        '<div class="school-only-list">' +
+          '<div><span>📁 구글 드라이브 저장</span><b>' + (driveSet ? '설정됨' : '설정 안 함') + '</b></div>' +
+          (IS_WEB ? '<div><span>☁️ 여러 기기 연결(Firebase)</span><b>' + (getCloudUrl() ? '연결됨' : '설정 안 함') + '</b></div>' : '') +
+          '<div><span>🗂️ 전체 데이터 초기화</span><b>학교 전체 관리자 전용</b></div>' +
+        '</div></section>';
+  }
   const cloudPart = IS_WEB ? (
     '<section class="card" id="cloudCard"><h3 class="card-title">☁️ 여러 기기 실시간 동기화 (Firebase)</h3>' +
       '<p class="card-sub" style="margin-bottom:8px;">Firebase Realtime Database 주소를 넣으면 학생 패드와 교사 PC가 같은 기록을 실시간으로 주고받아요. 비워 두면 이 기기의 브라우저에만 저장됩니다.</p>' +
@@ -2944,13 +3445,22 @@ function adminSettingsHtml() {
       '<button type="button" class="btn btn-sm btn-soft" data-act="sync-now" id="btnSyncNow">🔄 지금 동기화</button>' +
       '<span class="tiny muted" id="syncStatusText"></span></div></section>'
   ) : '';
+  const gradePwInputs = GRADES.map(g =>
+    '<div class="field"><label for="gradePw' + g + '">' + g + '학년 관리자</label>' +
+    '<input class="input" id="gradePw' + g + '" data-grade-pw="' + g + '" inputmode="numeric" autocomplete="off" value="' + esc(getGradeAdminPw(g)) + '"></div>').join('');
   return adminDriveCardHtml() + cloudPart +
-    '<section class="card" id="adminPwCard"><h3 class="card-title">🔐 관리자 비밀번호 변경</h3>' +
+    '<section class="card" id="adminPwCard"><h3 class="card-title">🔐 학교 전체 관리자 비밀번호 변경</h3>' +
       '<p class="card-sub" style="margin-bottom:8px;">처음 비밀번호는 <b>1234</b>예요. 학생들이 모르는 번호로 바꿔 주세요.</p>' +
       '<div class="row"><div class="field grow"><label for="newAdminPw">새 비밀번호</label><input class="input" id="newAdminPw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="새 비밀번호" value="' + esc(s.newPw || '') + '"></div>' +
       '<div class="field grow"><label for="newAdminPw2">새 비밀번호 한 번 더</label><input class="input" id="newAdminPw2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="다시 입력" value="' + esc(s.newPw2 || '') + '"></div></div>' +
       '<div class="err-text" id="adminPwErr" style="margin-top:6px;"></div>' +
       '<button type="button" class="btn btn-accent btn-sm" data-act="admin-pw-save" id="btnAdminPwSave">비밀번호 바꾸기</button></section>' +
+    '<section class="card" id="gradePwCard"><h3 class="card-title">👩‍🏫 학년 관리자 비밀번호 (1~6학년)</h3>' +
+      '<p class="card-sub" style="margin-bottom:8px;">학년 관리자마다 비밀번호를 따로 정할 수 있어요. 처음에는 모두 <b>1234</b>예요. 학년 관리자는 자기 학년 학생·목표·증거만 보고 관리합니다.</p>' +
+      '<div class="grade-pw-grid" id="gradePwGrid">' + gradePwInputs + '</div>' +
+      '<div class="err-text" id="gradePwErr" style="margin-top:6px;"></div>' +
+      '<div class="row" style="margin-top:6px;"><button type="button" class="btn btn-accent btn-sm" data-act="grade-pws-save" id="btnGradePwsSave">학년 비밀번호 일괄 저장</button>' +
+      '<span class="ok-text" id="gradePwSaved"></span></div></section>' +
     '<section class="card" id="dataCard"><h3 class="card-title">🗂️ 데이터 관리</h3>' +
       '<p class="card-sub" style="margin-bottom:8px;">학생·목표·증거·성찰 기록을 모두 지우고 처음 상태로 되돌립니다. (되돌릴 수 없어요)</p>' +
       '<button type="button" class="btn btn-danger btn-sm" data-act="reset-all" id="btnResetAll">⚠️ 전체 데이터 초기화</button></section>';
@@ -3017,25 +3527,59 @@ ACTIONS['set-cloud-save'] = function () {
   toast(clean ? '여러 기기 연결을 시작했어요' : '로컬 저장 모드로 바꿨어요', 'ok');
 };
 ACTIONS['admin-pw-save'] = function () {
+  if (!isSchoolAdmin()) return;
   const p1 = document.getElementById('newAdminPw'), p2 = document.getElementById('newAdminPw2');
   const err = document.getElementById('adminPwErr'); if (err) err.textContent = '';
   const a = p1 ? p1.value.trim() : '', b = p2 ? p2.value.trim() : '';
   if (a.length < 4) { if (err) err.textContent = '비밀번호는 4자리 이상으로 정해 주세요.'; return; }
   if (a !== b) { if (err) err.textContent = '두 비밀번호가 서로 달라요.'; return; }
+  DB.settings.schoolAdminPw = a;
   DB.settings.adminPw = a;
   if (!commitSettings()) return;
-  toast('관리자 비밀번호를 바꿨어요', 'ok');
+  toast('학교 전체 관리자 비밀번호를 바꿨어요', 'ok');
   const np = document.getElementById('newAdminPw'), np2 = document.getElementById('newAdminPw2');
   if (np) np.value = ''; if (np2) np2.value = '';
 };
+ACTIONS['grade-pws-save'] = function () {
+  if (!isSchoolAdmin()) return;
+  const err = document.getElementById('gradePwErr'); if (err) err.textContent = '';
+  const next = {}; let bad = '';
+  GRADES.forEach(g => {
+    const el = document.getElementById('gradePw' + g);
+    const v = el ? String(el.value || '').trim() : getGradeAdminPw(g);
+    if (v.length < 4) bad = g + '학년 비밀번호는 4자리 이상으로 정해 주세요.';
+    next[g] = v;
+  });
+  if (bad) { if (err) err.textContent = bad; return; }
+  DB.settings.gradeAdminPws = next;
+  if (!commitSettings()) return;
+  render();
+  const saved = document.getElementById('gradePwSaved'); if (saved) saved.textContent = '저장되었습니다 · ' + fmtHM(Date.now());
+  toast('1~6학년 관리자 비밀번호를 저장했어요', 'ok');
+};
+ACTIONS['grade-pw-change'] = function () {
+  const g = adminGrade(); if (!g) return;
+  const p1 = document.getElementById('newGradePw'), p2 = document.getElementById('newGradePw2');
+  const err = document.getElementById('gradePwErr'); if (err) err.textContent = '';
+  const a = p1 ? p1.value.trim() : '', b = p2 ? p2.value.trim() : '';
+  if (a.length < 4) { if (err) err.textContent = '비밀번호는 4자리 이상으로 정해 주세요.'; return; }
+  if (a !== b) { if (err) err.textContent = '두 비밀번호가 서로 달라요.'; return; }
+  if (!DB.settings.gradeAdminPws || typeof DB.settings.gradeAdminPws !== 'object') DB.settings.gradeAdminPws = {};
+  DB.settings.gradeAdminPws[g] = a;
+  if (!commitSettings()) return;
+  toast(g + '학년 관리자 비밀번호를 바꿨어요', 'ok');
+  if (p1) p1.value = ''; if (p2) p2.value = '';
+};
 ACTIONS['reset-all'] = function () {
+  if (!isSchoolAdmin()) return;
   confirmModal('모든 데이터를 지울까요?', '학생, 목표, 실천 증거(사진 포함), 성찰, 학습자상 설정이 모두 지워집니다.\n이 작업은 되돌릴 수 없어요.', '전부 지우기', () => {
     COLLS.forEach(c => { DB[c] = {}; saveColl(c); if (IS_WEB && cloud.url) cloudPutRaw(c, {}); });
-    const pw = DB.settings.adminPw || '1234';
-    DB.settings = { adminPw: pw, attrs: {}, updatedAt: Date.now() };
+    const pw = getSchoolAdminPw();
+    DB.settings = { adminPw: pw, schoolAdminPw: pw, attrs: {}, attrByGrade: {}, updatedAt: Date.now() };
+    normalizeSettings();
     saveSettings();
     if (IS_WEB && cloud.url) { cloudPush('settings/main', DB.settings); }
-    ui.tab = 'dashboard'; ui.dash = 'overview'; ui.pfStu = null; ui.pfClass = 'all'; ui.stuFilter = 'all';
+    ui.tab = 'dashboard'; ui.dash = 'overview'; ui.pfStu = null; ui.pfClass = 'all'; ui.stuFilter = 'all'; ui.gradeFilter = 'all';
     render();
     toast('모든 데이터를 지웠어요', 'ok');
   }, true);
