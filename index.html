@@ -40,9 +40,13 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0; padding: 0;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.4px, transparent 1.4px);
-  background-size: 20px 20px;
+  background-color: #fbf6e9;
+  background-image:
+    linear-gradient(rgba(176, 154, 116, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 154, 116, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 249, 235, 0.35) 40%, rgba(251, 246, 233, 0) 100%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  background-attachment: fixed;
   color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   line-height: 1.5;
@@ -89,11 +93,35 @@ p { margin: 0; }
 .btn-icon { padding: 8px 11px; }
 
 .card {
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
-  padding: 16px; box-shadow: var(--shadow); min-width: 0;
+  position: relative;
+  background-color: #fffefa;
+  background-image: linear-gradient(180deg, rgba(214, 198, 170, 0.14) 1px, transparent 1px);
+  background-size: 100% 27px;
+  border: 1.5px solid var(--border); border-radius: 20px;
+  padding: 18px 16px 16px; min-width: 0;
+  box-shadow: 0 2px 0 #fffdf8, 0 3px 0 rgba(216, 200, 173, 0.55), 0 8px 20px rgba(58, 42, 22, 0.08);
 }
-.card + .card { margin-top: 12px; }
-.card-title { display: flex; align-items: center; gap: 8px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; font-weight: 400; margin-bottom: 10px; }
+/* 수첩 카드 상단에 붙인 마스킹테이프 */
+.card::before {
+  content: '';
+  position: absolute; top: -8px; left: 18px;
+  width: 62px; height: 17px;
+  background: repeating-linear-gradient(45deg, rgba(255, 214, 120, 0.88) 0 6px, rgba(255, 235, 175, 0.88) 6px 12px);
+  border-left: 1px dashed rgba(190, 150, 70, 0.35);
+  border-right: 1px dashed rgba(190, 150, 70, 0.35);
+  transform: rotate(-2.2deg);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+#praiseStickerBook::before { background: repeating-linear-gradient(45deg, rgba(255, 183, 205, 0.86) 0 6px, rgba(255, 222, 233, 0.88) 6px 12px); transform: rotate(1.8deg); }
+#friendPraiseReceived::before { background: repeating-linear-gradient(45deg, rgba(160, 214, 255, 0.82) 0 6px, rgba(214, 236, 255, 0.88) 6px 12px); left: 96px; }
+#homeMonthlyChart::before, #attrBalanceSection::before { background: repeating-linear-gradient(45deg, rgba(164, 222, 190, 0.82) 0 6px, rgba(214, 244, 228, 0.88) 6px 12px); }
+#homeEvidence::before, #pfPraiseSection::before { background: repeating-linear-gradient(45deg, rgba(255, 196, 150, 0.84) 0 6px, rgba(255, 226, 205, 0.88) 6px 12px); left: 90px; transform: rotate(1.6deg); }
+.card + .card { margin-top: 14px; }
+.card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; font-weight: 400; margin-bottom: 10px; width: fit-content; max-width: 100%;
+  background: linear-gradient(transparent 58%, rgba(255, 213, 96, 0.55) 58%, rgba(255, 213, 96, 0.55) 92%, transparent 92%); padding: 0 4px 1px 1px; border-radius: 4px; }
 .card-sub { color: var(--muted); font-size: 13px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -145,26 +173,26 @@ input[type="date"].input { min-height: 46px; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 24px 16px calc(30px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(120px 44px at 12% 12%, rgba(255,255,255,.85) 60%, transparent 61%),
-    radial-gradient(90px 34px at 22% 17%, rgba(255,255,255,.75) 60%, transparent 61%),
-    radial-gradient(140px 50px at 86% 9%, rgba(255,255,255,.8) 60%, transparent 61%),
-    linear-gradient(180deg, #cdeaff 0%, #e9f5ff 34%, #fbf2df 34%, #fdf8ef 100%);
+    linear-gradient(rgba(176, 154, 116, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 154, 116, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #cdeaff 0%, #e9f5ff 22%, #fff7e4 22%, #fbf6e9 100%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
 }
-.login-hero { text-align: center; margin-bottom: 18px; }
+.login-hero { text-align: center; margin-bottom: 18px; position: relative; }
 .login-hero .seed { font-size: 58px; line-height: 1; display: block; margin-bottom: 6px; filter: drop-shadow(0 6px 8px rgba(60,90,50,.18)); }
-.login-hero h1 { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: -0.2px; }
+.login-hero h1 { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: -0.2px;
+  background: linear-gradient(transparent 62%, rgba(255, 213, 96, 0.6) 62%, rgba(255, 213, 96, 0.6) 94%, transparent 94%); display: inline-block; padding: 0 8px; border-radius: 6px; }
 .login-hero p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
 .login-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 760px; }
-.login-card { background: var(--surface); border: 2px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow-lg); min-width: 0; }
-.login-card-teacher { background: linear-gradient(180deg, #fffdf8, #fff); }
+.login-card { position: relative; background: #fffefa; background-image: linear-gradient(180deg, rgba(214, 198, 170, 0.13) 1px, transparent 1px); background-size: 100% 27px; border: 2px solid var(--border); border-radius: 24px; padding: 22px 20px 20px; box-shadow: var(--shadow-lg); min-width: 0; }
+.login-card::before { content: ''; position: absolute; top: -10px; left: 50%; width: 74px; height: 19px; margin-left: -37px; transform: rotate(-2deg); border-radius: 2px;
+  background: repeating-linear-gradient(45deg, rgba(255, 214, 120, 0.9) 0 6px, rgba(255, 236, 178, 0.9) 6px 12px); box-shadow: 0 1px 2px rgba(90, 70, 30, 0.18); }
+.login-card-teacher::before { background: repeating-linear-gradient(45deg, rgba(164, 222, 190, 0.86) 0 6px, rgba(214, 244, 228, 0.9) 6px 12px); transform: rotate(1.8deg); }
+.login-card-teacher { background-color: #fffdf6; }
 .login-card h2 { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 21px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .login-card .login-hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 .login-card .field + .field { margin-top: 10px; }
 .login-card .btn { margin-top: 14px; }
-.login-cloud { width: 100%; max-width: 760px; margin-top: 14px; }
-.login-cloud summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 700; padding: 8px 4px; list-style: none; text-align: center; }
-.login-cloud summary::-webkit-details-marker { display: none; }
-.login-cloud .cloud-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 6px; }
 @media (max-width: 640px) {
   .login-cards { grid-template-columns: 1fr; max-width: 420px; }
   .login-hero h1 { font-size: 26px; }
@@ -174,14 +202,15 @@ input[type="date"].input { min-height: 46px; }
 .app-view { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .app-header {
   position: sticky; top: 0; z-index: 30;
-  background: rgba(253, 248, 239, 0.92);
+  background: linear-gradient(180deg, rgba(255, 252, 243, 0.96), rgba(253, 248, 236, 0.94));
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 2px dashed var(--border-strong);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
   padding-top: env(safe-area-inset-top);
 }
 .app-header-inner { max-width: 1140px; margin: 0 auto; padding: 9px 14px; display: flex; align-items: center; gap: 10px; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-mark { font-size: 28px; line-height: 1; flex: none; }
+.brand-mark { font-size: 24px; line-height: 1; flex: none; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(135deg, #fff6d6, #ffd867); border: 1.5px solid #f0b429; box-shadow: 0 2px 6px rgba(224, 160, 20, 0.25); }
 .brand-text { min-width: 0; }
 .brand-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 19px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
@@ -201,28 +230,36 @@ input[type="date"].input { min-height: 46px; }
 .bottom-nav {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 40;
   width: min(100%, 760px);
-  display: flex; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.96);
+  display: flex; align-items: flex-end; gap: 4px; padding: 0 8px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(255, 252, 244, 0.96);
   border: 1.5px solid var(--border); border-bottom: none;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -6px 22px rgba(58, 42, 22, 0.10);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .bnav-btn {
-  flex: 1 1 0; min-width: 0; min-height: 54px;
+  flex: 1 1 0; min-width: 0; min-height: 56px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  border: none; background: transparent; border-radius: 14px;
-  font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 4px 2px;
-  position: relative;
+  border: none; background: transparent;
+  border-radius: 12px 12px 4px 4px;
+  font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 5px 2px 4px;
+  position: relative; margin-top: 7px;
+  border-top: 4px solid var(--tab-c, #d8c8ad);
+  transition: transform .12s ease, background .15s ease;
 }
+.bnav-btn:nth-child(1) { --tab-c: #e86f3a; --tab-bg: #fff0e8; }
+.bnav-btn:nth-child(2) { --tab-c: #2c8a56; --tab-bg: #e6f6ec; }
+.bnav-btn:nth-child(3) { --tab-c: #3478d6; --tab-bg: #eaf2ff; }
+.bnav-btn:nth-child(4) { --tab-c: #7a5bc7; --tab-bg: #f1ecff; }
+.bnav-btn:nth-child(5) { --tab-c: #d94e7a; --tab-bg: #ffeef4; }
 .bnav-btn .ico { font-size: 21px; line-height: 1.1; }
 .bnav-btn .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.bnav-btn.active { color: var(--primary-dark); background: var(--primary-soft); }
+.bnav-btn.active { color: var(--tab-c, var(--primary-dark)); background: var(--tab-bg, var(--primary-soft)); transform: translateY(-3px); box-shadow: 0 3px 0 rgba(90, 70, 40, 0.12); border-top-color: var(--tab-c, var(--primary-dark)); }
 .bnav-btn .dot-badge { position: absolute; top: 2px; right: 50%; margin-right: -22px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; line-height: 18px; text-align: center; font-weight: 800; }
 
 /* ───────── 홈 (학생) ───────── */
-.hero-card { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.hero-avatar { width: 118px; height: 130px; border-radius: 20px; border: 2px solid var(--ink); background: linear-gradient(180deg, #cdeaff 0%, #e8f5ff 58%, #f8ecd3 58%, #f3e4c8 100%); flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-card { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-left: 8px solid #e86f3a; }
+.hero-avatar { width: 118px; height: 130px; border-radius: 20px; border: 2px solid var(--ink); background: linear-gradient(180deg, #cdeaff 0%, #e8f5ff 58%, #f8ecd3 58%, #f3e4c8 100%); flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 4px 0 rgba(42,36,56,.18); transform: rotate(-1.5deg); }
 .hero-avatar canvas { width: 100%; height: 100%; display: block; }
 .hero-info { flex: 1 1 180px; min-width: 0; }
 .hero-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 26px; line-height: 1.2; }
@@ -637,6 +674,212 @@ input[type="date"].input { min-height: 46px; }
 .hero-medal { margin-top: 8px; display: flex; }
 .hero-medal .medal-summary { margin-left: 0; }
 
+/* ═════════════════════════════════════════════════════════════
+   📓 학생 수첩(성장 다이어리) 디자인 리뉴얼
+   ═════════════════════════════════════════════════════════════ */
+/* 인덱스 탭 느낌의 구분 탭 (학년/개인 목표, 심사/열람, 스튜디오 등) */
+.seg { border: 1px solid var(--border); box-shadow: inset 0 2px 4px rgba(120, 95, 55, 0.06); }
+.seg button { position: relative; }
+.seg button.sel { color: var(--primary-dark); box-shadow: 0 2px 0 #fff, 0 -3px 0 var(--primary), 0 2px 6px rgba(58, 42, 22, 0.12); }
+.studio-tabs button.sel { color: var(--ink); box-shadow: 0 2px 0 #fff, 0 -3px 0 var(--accent); }
+.filter-row .chip.sel, .chip.sel { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12); }
+
+/* 수첩 속 포스트잇/스티커 포인트 */
+.stat-tile { background: #fff8dc; border-color: #f0dfae; border-radius: 12px; box-shadow: 2px 3px 0 rgba(200, 175, 120, 0.25); }
+.stat-tile.accepted { background: #e9f8ee; border-color: #b6e0c4; }
+.stat-tile.pending { background: #fff4cf; border-color: #f0d28c; }
+.stat-tile.goal { background: #eaf3ff; border-color: #b9d2f5; }
+.stat-tile.rejected { background: var(--danger-soft); border-color: #f0b4b4; }
+.dash-stat { background: #fffdf6; }
+
+/* 금박 도장 느낌의 완료 메달 보강 (기존 그라데이션·테두리색 유지) */
+.attr-prog.medal { outline: 2px dashed rgba(185, 125, 11, 0.45); outline-offset: -5px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); transform: rotate(-0.6deg); }
+.medal-summary.has { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75); outline: 1.5px dashed rgba(185, 125, 11, 0.4); outline-offset: -4px; }
+.badge-done { background: linear-gradient(135deg, #fff6d6, #ffd867); box-shadow: inset 0 0 0 1.5px #fff8e0; }
+
+/* 수첩 표지 느낌의 상단 영역 */
+.stage { box-shadow: 0 3px 0 #fff, 0 5px 0 rgba(42, 36, 56, 0.18), var(--shadow); }
+.pf-head .pf-avatar, .hero-avatar { box-shadow: 0 3px 0 rgba(42, 36, 56, 0.16); }
+
+/* 버튼: 금박(수료증) */
+.btn-gold { background: linear-gradient(135deg, #fff6d6 0%, #ffdd7a 55%, #ffd055 100%); border-color: #e2a418; color: #7a4c00; box-shadow: 0 2px 0 #e8c46a; }
+
+/* ── 증거 사진 여러 장 / 링크 ── */
+.ev-photo-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ev-prev-item { position: relative; display: inline-flex; }
+.ev-prev-item .photo-prev { margin: 0; }
+.ev-photo-x { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #fff; background: #d64545; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; min-height: 0; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.thumb-btn { position: relative; }
+.ev-multi-count { position: absolute; right: -2px; bottom: -2px; min-width: 20px; height: 18px; padding: 0 4px; border-radius: 999px; background: rgba(42, 36, 30, 0.86); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 18px; text-align: center; }
+.ev-mini-photos, .ev-mini-link { font-size: 12px; font-weight: 800; color: var(--muted); }
+.ev-link { color: #1f6fb2; }
+.photo-nav { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 4px 2px; }
+.photo-nav .btn { background: #fff; border-color: #5a5262; color: #2a2438; min-height: 40px; }
+.photo-count { color: #f3ede2; font-size: 13px; font-weight: 800; min-width: 48px; text-align: center; }
+.photo-gallery { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 6px 4px 2px; }
+.photo-gallery-btn { padding: 0; width: 54px; height: 54px; border-radius: 10px; overflow: hidden; border: 2.5px solid transparent; background: #2a2438; opacity: 0.72; }
+.photo-gallery-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-gallery-btn.sel { border-color: #ffd867; opacity: 1; }
+.modal-photo .photo-link { color: #9cc8ff; font-size: 13.5px; margin-left: 8px; }
+
+/* ── 🌟 선생님 칭찬 스티커북 ── */
+.sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.sticker-item { position: relative; display: flex; gap: 10px; align-items: flex-start; background: #fffdf2; border: 2px solid #f0d28c; border-radius: 16px; padding: 12px 12px 10px 12px; box-shadow: 2px 3px 0 rgba(200, 160, 60, 0.25); transform: rotate(-0.5deg); }
+.sticker-grid .sticker-item:nth-child(even) { transform: rotate(0.6deg); background: #fff8fb; border-color: #f3b9cd; box-shadow: 2px 3px 0 rgba(200, 100, 140, 0.2); }
+.sticker-item::before { content: ''; position: absolute; top: -7px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: rgba(255, 226, 150, 0.85); transform: rotate(-3deg); border-radius: 2px; }
+.sticker-item .st-emoji { width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 26px; background: linear-gradient(135deg, #fff6d6, #ffd867); border: 2px dashed #e2a418; box-shadow: 0 2px 5px rgba(200, 150, 30, 0.25); }
+.sticker-item .st-body { min-width: 0; flex: 1 1 auto; }
+.sticker-item .st-name { font-weight: 800; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.sticker-item .st-meta { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.sticker-item .st-comment { margin-top: 5px; font-size: 13px; font-weight: 700; color: #6b4a08; background: #fff6d9; border-radius: 9px; padding: 5px 8px; overflow-wrap: anywhere; }
+.sticker-item .st-comment.none { color: var(--muted); font-weight: 600; background: #f8f2e6; }
+
+/* ── 👏 친구 칭찬 도장 ── */
+.fp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+.fp-stamp { display: flex; gap: 9px; align-items: flex-start; background: #f2f9ff; border: 2px dashed #8fc2f2; border-radius: 16px; padding: 10px 11px; min-width: 0; }
+.fp-stamp .fp-emoji, .pf-praise-row .fp-emoji { width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1.5px solid #b9d9f7; display: inline-flex; align-items: center; justify-content: center; font-size: 21px; flex: none; }
+.fp-stamp .fp-body { min-width: 0; flex: 1 1 auto; }
+.fp-from { font-weight: 800; font-size: 13px; overflow-wrap: anywhere; }
+.fp-attr { display: inline-block; font-size: 11px; font-weight: 800; color: #22528f; background: #dcecff; border-radius: 999px; padding: 1px 7px; margin-left: 3px; }
+.fp-text { font-size: 13px; font-weight: 600; margin-top: 3px; overflow-wrap: anywhere; }
+.fp-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.pf-praise-row { display: flex; gap: 9px; align-items: flex-start; background: #f5faff; border: 1.5px solid #c9e0f7; border-radius: 13px; padding: 8px 10px; }
+.pf-praise-row + .pf-praise-row { margin-top: 7px; }
+.pf-praise-body { flex: 1 1 auto; min-width: 0; }
+.pf-note-row { background: #fff8e6; border: 1.5px solid #f0d28c; border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; margin-top: 6px; overflow-wrap: anywhere; }
+.pf-head-actions { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+/* ── 💌 응원 쪽지 팝업 ── */
+.note-pop-ico { font-size: 62px; text-align: center; line-height: 1; margin: 6px 0 4px; animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+.result-title.note-title { color: #a2601a; font-size: 25px; }
+.note-pop-msg { background: #fff8e6; border: 2px dashed #f0c66b; border-radius: 16px; padding: 14px 16px; margin-top: 10px; font-size: 16px; font-weight: 700; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.result-praise { background: #fff6d9; border: 1.5px solid #f0d28c; border-radius: 13px; padding: 9px 12px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #6b4a08; text-align: center; overflow-wrap: anywhere; }
+.ir-note-btn { flex: none; }
+.inactive-row { flex-wrap: wrap; }
+
+/* ── 🎓 IB 학습자상 수료증 ── */
+.modal.modal-cert { max-width: 600px; padding: 14px; background: #fffdf6; }
+.cert-print { background: #fffdf6; border-radius: 12px; }
+.cert-border { border: 3px double #c99a2b; border-radius: 14px; padding: 18px 16px 14px; text-align: center; position: relative;
+  background: radial-gradient(circle at 50% 0%, #fff8dd 0%, #fffdf6 55%, #fff6e0 100%); }
+.cert-border::before { content: ''; position: absolute; inset: 6px; border: 1.5px dashed rgba(201, 154, 43, 0.45); border-radius: 9px; pointer-events: none; }
+.cert-top { font-size: 12px; font-weight: 800; color: #a2601a; letter-spacing: 1px; }
+.cert-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 30px; color: #7a4c00; margin: 4px 0 2px; line-height: 1.2; }
+.cert-title span { display: block; font-family: 'Pretendard', sans-serif; font-size: 11px; font-weight: 700; color: #b08a4a; letter-spacing: 1.5px; }
+.cert-avatar { width: 104px; height: 120px; margin: 8px auto 4px; border-radius: 18px; border: 2.5px solid var(--ink); overflow: hidden; background: linear-gradient(180deg, #cdeaff 0%, #e8f5ff 58%, #f8ecd3 58%, #f3e4c8 100%); box-shadow: 0 3px 0 rgba(42,36,56,.16); }
+.cert-avatar canvas { width: 100%; height: 100%; display: block; }
+.cert-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 26px; line-height: 1.2; }
+.cert-meta { font-size: 13px; color: var(--muted); font-weight: 700; }
+.cert-line { font-size: 13px; color: #5a4a36; margin: 9px 6px 8px; line-height: 1.6; }
+.cert-medals { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.cert-medal { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #7a4c00; background: linear-gradient(135deg, #fff6d6, #ffd867); border: 1.5px solid #e2a418; box-shadow: inset 0 0 0 1.5px #fff8e0; }
+.cert-medal.none { background: #f6efe2; border-color: var(--border-strong); color: var(--muted); box-shadow: none; }
+.cert-medal .cm-emoji { font-size: 15px; }
+.cert-medal-count { font-size: 12px; font-weight: 800; color: #a2601a; margin-top: 6px; }
+.cert-reflect { margin: 9px auto 0; max-width: 92%; background: #fff8e6; border: 1.5px dashed #f0c66b; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; font-weight: 700; color: #6b4a08; overflow-wrap: anywhere; }
+.cert-reflect.none { color: var(--muted); font-weight: 600; }
+.cert-foot { display: flex; justify-content: space-between; margin-top: 14px; padding: 0 10px; font-size: 12.5px; font-weight: 700; color: #7a6a52; }
+.cert-actions { margin-top: 12px; }
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #certSheet, #certSheet * { visibility: visible !important; }
+  #modalRoot, #modalRoot * { visibility: visible !important; }
+  .modal-backdrop { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; overflow: visible !important; }
+  .modal, .modal.modal-cert { box-shadow: none !important; max-width: none !important; width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; background: #fff !important; border-radius: 0 !important; }
+  #certSheet { position: static; width: 100%; }
+  .cert-actions, .no-print, #toastRoot, #bottomNav, #appView, .tv-close-btn { display: none !important; }
+  @page { size: A4 portrait; margin: 10mm; }
+}
+
+/* ── ⚖️ 10가지 학습자상 균형 차트 ── */
+.dash-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.dash-toolbar .btn { flex: 0 1 auto; }
+.balance-legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.balance-legend .lg { display: inline-block; width: 14px; height: 8px; border-radius: 4px; margin-right: 4px; vertical-align: middle; }
+.balance-legend .lg.applied { background: #8fc8a6; }
+.balance-legend .lg.done { background: linear-gradient(135deg, #ffd867, #e2a418); }
+.balance-legend .lg-total { margin-left: auto; color: var(--ink); font-weight: 800; }
+.attr-balance-chart { display: flex; flex-direction: column; gap: 7px; }
+.balance-row { display: grid; grid-template-columns: 30px 118px minmax(0, 1fr) auto auto; gap: 7px; align-items: center; padding: 5px 6px; border-radius: 11px; background: #fffcf5; border: 1px solid #f0e6d2; min-width: 0; }
+.balance-row.is-max { border-color: #f0c66b; background: #fff9e8; }
+.balance-row.is-min { border-color: #b9d2f5; background: #f3f8ff; }
+.balance-row .br-emoji { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.balance-row .br-name { font-size: 12.5px; font-weight: 800; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
+.balance-row .br-bar { position: relative; height: 15px; background: #efe8da; border-radius: 999px; overflow: hidden; display: block; min-width: 0; }
+.balance-row .br-bar .br-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; opacity: 0.55; }
+.balance-row .br-bar .br-fill.done { opacity: 1; background: linear-gradient(135deg, #ffd867 0%, #e2a418 100%) !important; box-shadow: inset 0 0 0 1.5px #fff3c4; }
+.balance-row .br-nums { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.balance-row .br-nums b { color: var(--ink); }
+.balance-row .br-flag { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.balance-row .br-flag.many { background: #ffe9b0; color: #7a4c00; }
+.balance-row .br-flag.few { background: #dcecff; color: #22528f; }
+.balance-summary { margin-top: 9px; font-size: 12.5px; font-weight: 700; color: #5a4a36; background: #fff8e6; border: 1.5px dashed #f0d28c; border-radius: 12px; padding: 8px 10px; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .balance-row { grid-template-columns: 28px minmax(0, 1fr) auto auto; }
+  .balance-row .br-bar { grid-column: 1 / -1; }
+  .balance-row .br-nums { grid-column: 2; }
+}
+
+/* ── ✏️ 목표 수정 ── */
+.my-goal-card.is-edit-allowed { border-color: #e2a418; background: #fffaf0; box-shadow: 0 0 0 2px rgba(255, 201, 60, 0.28); }
+.goal-edit-form { margin-top: 10px; border: 2px dashed #e2a418; border-radius: 14px; padding: 11px 11px 10px; background: #fffdf5; }
+.goal-edit-form .ge-title { font-weight: 800; font-size: 14px; margin-bottom: 7px; color: #7a4c00; }
+.goal-edit-form .field { margin-top: 7px; }
+
+/* ── 📺 교실 TV용 이달의 실천왕 보드 ── */
+#tvBoardRoot { position: relative; z-index: 120; }
+.tv-board { position: fixed; inset: 0; z-index: 120; overflow-y: auto; padding: 22px 22px calc(26px + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(160deg, #173a2c 0%, #1d4c39 45%, #12332a 100%);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+  color: #fffdf4; }
+.tv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tv-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(28px, 4.6vw, 54px); line-height: 1.15; color: #ffe58a; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
+.tv-title span { font-family: 'Pretendard', sans-serif; font-size: 0.42em; font-weight: 800; color: #cfe9d9; margin-left: 10px; vertical-align: middle; }
+.tv-close-btn { background: #fff; color: #1d4c39; border-color: #fff; min-height: 44px; }
+.tv-month-total { font-size: clamp(15px, 1.8vw, 24px); font-weight: 800; color: #cfe9d9; margin: 4px 0 14px; }
+.tv-month-total b { color: #ffe58a; font-size: 1.25em; }
+.tv-podium { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; align-items: end; margin-bottom: 16px; }
+.tv-champ { background: rgba(255, 253, 244, 0.08); border: 2px solid rgba(255, 229, 138, 0.35); border-radius: 26px; padding: 14px 12px 16px; text-align: center; min-width: 0; }
+.tv-champ.rank1 { border-color: #ffe58a; background: linear-gradient(180deg, rgba(255, 229, 138, 0.22), rgba(255, 253, 244, 0.08)); box-shadow: 0 0 0 5px rgba(255, 229, 138, 0.14); }
+.tv-crown { font-size: clamp(30px, 4vw, 56px); line-height: 1; }
+.tv-avatar { width: 100%; max-width: 210px; aspect-ratio: 10 / 13; margin: 4px auto 6px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #cdeaff 0%, #e8f5ff 58%, #f8ecd3 58%, #f3e4c8 100%); border: 3px solid #fffdf4; }
+.tv-champ.rank1 .tv-avatar { max-width: 250px; border-color: #ffe58a; }
+.tv-avatar canvas { width: 100%; height: 100%; display: block; }
+.tv-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(22px, 2.6vw, 40px); line-height: 1.15; color: #fffdf4; }
+.tv-class { font-size: clamp(12px, 1.1vw, 17px); font-weight: 700; color: #cfe9d9; margin-top: 2px; }
+.tv-count { font-size: clamp(20px, 2.4vw, 36px); font-weight: 900; color: #ffe58a; margin-top: 5px; }
+.tv-medals { font-size: clamp(13px, 1.2vw, 19px); font-weight: 800; color: #ffd9a0; }
+.tv-empty { text-align: center; font-size: clamp(16px, 2vw, 26px); font-weight: 800; color: #cfe9d9; background: rgba(255, 253, 244, 0.07); border: 2px dashed rgba(255, 229, 138, 0.4); border-radius: 24px; padding: 34px 16px; margin-bottom: 16px; }
+.tv-rest { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.tv-rank-item { display: flex; align-items: center; gap: 9px; background: rgba(255, 253, 244, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.16); border-radius: 16px; padding: 7px 10px; min-width: 0; }
+.tv-rank-item canvas { width: 46px; height: 58px; border-radius: 11px; background: #e8f5ff; flex: none; }
+.tv-rank-no { font-size: 14px; font-weight: 900; color: #ffe58a; flex: none; }
+.tv-rank-name { font-weight: 800; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-rank-class { font-size: 12px; color: #cfe9d9; font-weight: 700; white-space: nowrap; }
+.tv-rank-count { margin-left: auto; font-weight: 900; color: #ffe58a; white-space: nowrap; }
+.tv-rank-medal { font-size: 12px; font-weight: 800; color: #ffd9a0; white-space: nowrap; }
+.tv-section-title { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(20px, 2.2vw, 32px); color: #ffe58a; margin: 4px 0 10px; }
+.tv-classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tv-class-card { background: rgba(255, 253, 244, 0.09); border: 2px solid rgba(255, 229, 138, 0.35); border-radius: 18px; padding: 12px; text-align: center; min-width: 0; }
+.tv-class-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(18px, 1.8vw, 26px); color: #fffdf4; }
+.tv-class-num { font-size: clamp(14px, 1.3vw, 19px); font-weight: 800; color: #ffe58a; margin-top: 3px; }
+.tv-class-num b { font-size: 1.25em; }
+.tv-class-sub { font-size: 12px; color: #cfe9d9; font-weight: 700; margin-top: 2px; }
+@media (max-width: 700px) {
+  .tv-podium { grid-template-columns: 1fr; }
+  .tv-board { padding: 14px 12px 20px; }
+}
+
+/* 모바일 하단 인덱스 탭 라벨이 잘리지 않게 살짝 줄임 */
+@media (max-width: 420px) {
+  .bnav-btn { font-size: 10.5px; padding-left: 1px; padding-right: 1px; }
+  .bnav-btn .ico { font-size: 19px; }
+  .bnav-btn .lbl { letter-spacing: -0.3px; }
+}
+
 </style>
 </head>
 <body>
@@ -648,6 +891,11 @@ input[type="date"].input { min-height: 46px; }
 'use strict';
 
 const IS_WEB = /*__IS_WEB__*/true;
+
+/* 웹용에 기본 내장된 주소 — build.py가 웹용 빌드에만 실제 주소를 넣고 미니앱에는 빈 문자열을 넣는다.
+   학교 전체 관리자가 다른 주소로 바꾸거나 비우지 않는 한 자동 적용된다. */
+const DEFAULT_CLOUD_URL = 'https://ibhac-af30c-default-rtdb.asia-southeast1.firebasedatabase.app';
+const DEFAULT_DRIVE_URL = 'https://script.google.com/macros/s/AKfycbwZfyNl3VaAmg7GbRMzt5krbHpYsBnkE8NE3Rspiunt4QBmXCABIEGclZJiDoMnw_0R/exec';
 
 const ATTRS = [
   { id: 'inquirer',     ko: '탐구하는 사람',     en: 'Inquirers',     emoji: '🔍', color: '#3b82f6' },
@@ -672,13 +920,14 @@ const REFLECT_QS = [
 ];
 const ACCEPT_EMOJIS = ['🌟', '👏', '🎉', '💪', '💖', '🏆', '😊', '🔥', '✨', '🌈', '⭐', '👍'];
 
-const COLLS = ['students', 'goals', 'evidence', 'reflections'];
+const COLLS = ['students', 'goals', 'evidence', 'reflections', 'praises', 'notes'];
 const K = {
   students: 'ibp_students', goals: 'ibp_goals', evidence: 'ibp_evidence',
-  reflections: 'ibp_reflections', settings: 'ibp_settings', cloud: 'ibp_cloud_url'
+  reflections: 'ibp_reflections', praises: 'ibp_praises', notes: 'ibp_notes',
+  settings: 'ibp_settings', cloud: 'ibp_cloud_url'
 };
 
-let DB = { students: {}, goals: {}, evidence: {}, reflections: {}, settings: {} };
+let DB = { students: {}, goals: {}, evidence: {}, reflections: {}, praises: {}, notes: {}, settings: {} };
 let session = null;
 let ui = {
   tab: 'home',
@@ -696,16 +945,17 @@ let ui = {
   charTab: 'hair'
 };
 let forms = {
-  stuId: '', stuPw: '', admPw: '', admType: 'school', admGrade: '1', cloudUrlLogin: '',
+  stuId: '', stuPw: '', admPw: '', admType: 'school', admGrade: '1',
   apply: { goalText: '', reason: '', methods: '', start: '', end: '' },
-  ev: { date: '', name: '', photo: '', goalId: '' },
+  ev: { date: '', name: '', photo: '', photos: [], linkUrl: '', goalId: '' },
   ref: {},
   paste: '', pasteParsed: null,
   addStu: { grade: '', classNum: '', num: '', name: '', username: '', password: '' },
   editStu: null,
   attr: { goal: '', reason: '', methods: [''], start: '', end: '' },
   newPw: '', newPw2: '', cloudUrlSet: '',
-  char: null, acceptEv: null, acceptEmoji: '', rejectEv: null, rejectReason: ''
+  char: null, acceptEv: null, acceptEmoji: '', acceptComment: '', rejectEv: null, rejectReason: '',
+  goalEdit: null, praise: { toId: '', attrId: '', text: '' }, note: null
 };
 let cloud = { url: '', etag: '', okEtag: true, timer: null, busy: false, pending: {}, status: 'local' };
 
@@ -896,6 +1146,50 @@ function getReflection(sid) {
   const r = DB.reflections[sid];
   return (r && typeof r === 'object') ? r : {};
 }
+/* ── 다중 증거 사진 / 발표 링크 (기존 photo·photoDriveUrl 하위 호환) ── */
+function evPhotoSrc(e) { return (e && (e.photoDriveUrl || e.photo || (Array.isArray(e.photos) && e.photos[0]) || (Array.isArray(e.photoDriveUrls) && e.photoDriveUrls[0]))) || ''; }
+function evPhotos(e) {
+  if (!e) return [];
+  if (Array.isArray(e.photoDriveUrls) && e.photoDriveUrls.length) return e.photoDriveUrls.filter(Boolean);
+  if (Array.isArray(e.photos) && e.photos.length) return e.photos.filter(Boolean);
+  const one = e.photoDriveUrl || e.photo || '';
+  return one ? [one] : [];
+}
+function evLinkUrl(e) { return (e && String(e.linkUrl || '').trim()) || ''; }
+function normHttpUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  return u;
+}
+
+/* ── 반 친구 칭찬 도장 (praises) ── */
+function getReceivedPraises(sid) {
+  return alive(Object.values(DB.praises || {})).filter(p => p.studentId === sid && !p.deleted)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function getGivenPraises(sid) {
+  return alive(Object.values(DB.praises || {})).filter(p => p.fromStudentId === sid && !p.deleted)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function classMatesOf(stu) {
+  if (!stu) return [];
+  return getStudents().filter(s => s.id !== stu.id && classKey(s) === classKey(stu));
+}
+
+/* ── 선생님 응원 쪽지 (notes) ── */
+function getUnreadNotes(sid) {
+  return alive(Object.values(DB.notes || {})).filter(n => n.studentId === sid && !n.read)
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+}
+function getNotesOf(sid) {
+  return alive(Object.values(DB.notes || {})).filter(n => n.studentId === sid && !n.deleted)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function defaultNoteMessage(stu) {
+  return (stu ? stu.name : '친구') + '야, 선생님이 너의 실천을 기다리고 있어! 이번 주에 작은 실천 하나부터 수첩에 남겨 볼까? 🌱';
+}
+function monthKeyNow() { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
 function studentLastEvidenceDate(sid) {
   const evs = getEvidenceOf(sid);
   let last = '';
@@ -918,7 +1212,14 @@ function normCloudUrl(u) {
 }
 function getCloudUrl() {
   if (!IS_WEB) return '';
-  try { return normCloudUrl(localStorage.getItem(K.cloud) || ''); } catch (e) { return ''; }
+  let raw = null;
+  try { raw = localStorage.getItem(K.cloud); } catch (e) { raw = null; }
+  if (raw === null || raw === undefined) return DEFAULT_CLOUD_URL;   // 저장한 적 없음 → 기본 내장 주소
+  return normCloudUrl(raw);                                          // '' 이면 명시적으로 비운 것
+}
+function cloudUrlIsDefault() {
+  if (!IS_WEB) return false;
+  try { return localStorage.getItem(K.cloud) === null; } catch (e) { return false; }
 }
 function setSyncStatus(st) {
   cloud.status = st;
@@ -1028,14 +1329,31 @@ function afterRemoteChange() {
 }
 function saveCloudUrl(url) {
   const clean = normCloudUrl(url);
-  try { if (clean) localStorage.setItem(K.cloud, clean); else localStorage.removeItem(K.cloud); } catch (e) {}
+  try {
+    if (clean) localStorage.setItem(K.cloud, clean);
+    else localStorage.setItem(K.cloud, '');   // 비움도 저장 → 기본값으로 되돌아가지 않게
+  } catch (e) {}
   startCloud();
   return clean;
+}
+function resetCloudUrlDefault() {
+  try { localStorage.removeItem(K.cloud); } catch (e) {}
+  startCloud();
+  return getCloudUrl();
 }
 
 /* ───────────── 구글 드라이브 증거 저장 (Google Apps Script 웹 앱) ───────────── */
 function getDriveWebhookUrl() {
-  return String((DB.settings && DB.settings.driveWebhookUrl) || '').trim();
+  const s = (DB.settings && typeof DB.settings === 'object') ? DB.settings : {};
+  const saved = String(s.driveWebhookUrl || '').trim();
+  if (saved) return saved;
+  if (s.driveWebhookUrlCleared) return '';      // 학교 전체 관리자가 명시적으로 비움
+  return IS_WEB ? DEFAULT_DRIVE_URL : '';        // 웹용: 기본 내장 주소
+}
+function driveUrlIsDefault() {
+  if (!IS_WEB) return false;
+  const s = (DB.settings && typeof DB.settings === 'object') ? DB.settings : {};
+  return !String(s.driveWebhookUrl || '').trim() && !s.driveWebhookUrlCleared;
 }
 function normDriveUrl(u) {
   u = String(u || '').trim();
@@ -1072,7 +1390,7 @@ function openModal(html, opts) {
   opts = opts || {};
   const root = document.getElementById('modalRoot');
   root.innerHTML = '<div class="modal-backdrop" data-act="' + (opts.locked ? 'noop' : 'modal-close') + '"><div class="modal' +
-    (opts.wide ? ' modal-wide' : '') + (opts.photo ? ' modal-photo' : '') + '" id="modalBox" data-act="noop" role="dialog" aria-modal="true">' + html + '</div></div>';
+    (opts.wide ? ' modal-wide' : '') + (opts.photo ? ' modal-photo' : '') + (opts.cls ? ' ' + opts.cls : '') + '" id="modalBox" data-act="noop" role="dialog" aria-modal="true">' + html + '</div></div>';
   if (opts.onOpen) opts.onOpen();
 }
 function closeModal() {
@@ -1169,8 +1487,9 @@ function logout() {
 }
 function initStudentForms() {
   forms.apply = { goalText: '', reason: '', methods: '', start: '', end: '' };
-  forms.ev = { date: todayStr(), name: '', photo: '', goalId: '' };
+  forms.ev = { date: todayStr(), name: '', photo: '', photos: [], linkUrl: '', goalId: '' };
   forms.ref = {};
+  forms.goalEdit = null;
   ui.applyKind = 'grade';
   ui.applyAttr = null;
   ui.charTab = 'hair';
@@ -1186,17 +1505,6 @@ function renderLogin() {
     '<div class="adm-grade-chips" id="admGradeChips" role="radiogroup" aria-label="담당 학년">' +
       GRADES.map(g => '<button type="button" class="chip' + (admGrade === g ? ' sel' : '') + '" id="admGradeBtn' + g + '" data-act="adm-grade-pick" data-grade="' + g + '" role="radio" aria-checked="' + (admGrade === g) + '">' + g + '학년</button>').join('') +
     '</div></div>'
-  ) : '';
-  const cloudBox = IS_WEB ? (
-    '<details class="login-cloud" id="loginCloudBox"' + (getCloudUrl() ? '' : '') + '>' +
-    '<summary>⚙️ 여러 기기 연결 (Firebase) 설정</summary>' +
-    '<div class="cloud-box">' +
-      '<div class="field"><label for="loginCloudUrl">Firebase Realtime Database URL</label>' +
-      '<input class="input" id="loginCloudUrl" type="url" inputmode="url" placeholder="https://내프로젝트-default-rtdb.asia-southeast1.firebasedatabase.app" value="' + esc(getCloudUrl()) + '"></div>' +
-      '<p class="tiny muted" style="margin-top:6px;">학생 패드와 교사 PC가 같은 기록을 보려면 Firebase Realtime Database 주소를 넣어 주세요. 비워 두면 이 기기에만 저장돼요.</p>' +
-      '<div class="row" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-primary" data-act="login-cloud-save" id="btnLoginCloudSave">저장하고 연결</button>' +
-      '<span id="loginCloudMsg" class="tiny muted"></span></div>' +
-    '</div></details>'
   ) : '';
   root.innerHTML =
   '<div class="login-view" id="loginView">' +
@@ -1221,7 +1529,7 @@ function renderLogin() {
         '<div class="err-text" id="admLoginErr"></div>' +
         '<button type="button" class="btn btn-accent btn-block" id="btnAdmLogin" data-act="login-admin">교사로 들어가기</button>' +
       '</section>' +
-    '</div>' + cloudBox +
+    '</div>' +
   '</div>';
 }
 
@@ -1257,6 +1565,8 @@ function render() {
 function afterRender() {
   paintAvatars();
   if (session && session.role === 'student' && ui.tab === 'character') renderStudio();
+  if (document.getElementById('syncDot') || document.getElementById('syncStatusText')) setSyncStatus(cloud.status);
+  if (document.getElementById('tvBoard') && typeof refreshTvBoard === 'function') refreshTvBoard();
 }
 
 function headerHtml(sub, userChip) {
@@ -1360,14 +1670,6 @@ ACTIONS['adm-grade-pick'] = function (el) {
   const pw = document.getElementById('admLoginPw'); if (pw) forms.admPw = pw.value;
   forms.admGrade = gradeOf(el.getAttribute('data-grade')) || '1';
   render();
-};
-ACTIONS['login-cloud-save'] = function () {
-  const inp = document.getElementById('loginCloudUrl');
-  const msg = document.getElementById('loginCloudMsg');
-  const clean = saveCloudUrl(inp ? inp.value : '');
-  forms.cloudUrlLogin = clean;
-  if (msg) msg.textContent = clean ? '연결을 시작했어요.' : '주소를 비워 이 기기에만 저장해요.';
-  toast(clean ? '여러 기기 연결을 시작했어요' : '로컬 저장 모드로 바꿨어요', 'ok');
 };
 ACTIONS['sync-now'] = function () { if (IS_WEB && cloud.url) cloudPullOnce(true).then(() => toast('동기화 확인을 마쳤어요', 'ok')); else toast('먼저 Firebase 주소를 넣어 주세요'); };
 
@@ -2048,49 +2350,154 @@ function evStatusHtml(e) {
   if (e.status === 'rejected') return '<span class="badge badge-rejected">↩️ 미수락</span>' + (e.reason ? '<div class="tiny" style="color:#a52a2a;font-weight:600;margin-top:4px;white-space:pre-wrap;">' + esc(e.reason) + '</div>' : '');
   return '<span class="badge badge-pending">⏳ 대기 중</span>';
 }
-function evPhotoSrc(e) { return (e && (e.photoDriveUrl || e.photo)) || ''; }
 function driveLinkHtml(e) {
   if (!e || !e.driveFileUrl) return '';
   return '<a class="drive-link" href="' + esc(e.driveFileUrl) + '" target="_blank" rel="noopener" data-drive-link="' + esc(e.id) + '">📁 드라이브에서 보기</a>';
 }
+function evLinkAnchorHtml(e, cls) {
+  const u = evLinkUrl(e);
+  if (!u) return '';
+  return '<a class="drive-link ev-link' + (cls ? ' ' + cls : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener" data-ev-link="' + esc(e.id) + '">🔗 발표·링크 열기</a>';
+}
 function photoThumbHtml(e, cls) {
   const src = evPhotoSrc(e);
+  const n = evPhotos(e).length;
   if (!src) return '<div class="photo-prev-empty" style="width:58px;height:58px;font-size:11px;">사진<br>없음</div>';
-  return '<button type="button" class="thumb-btn ' + (cls || '') + '" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img class="ev-thumb" src="' + esc(src) + '" alt="' + esc(e.name) + ' 증거 사진"' + (e.photoDriveUrl && !e.photo ? ' data-drive-photo="1"' : '') + '></button>';
+  return '<button type="button" class="thumb-btn ' + (cls || '') + '" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img class="ev-thumb" src="' + esc(src) + '" alt="' + esc(e.name) + ' 증거 사진"' + (e.photoDriveUrl && !e.photo ? ' data-drive-photo="1"' : '') + '>' + (n > 1 ? '<span class="ev-multi-count" title="사진 ' + n + '장">+' + (n - 1) + '</span>' : '') + '</button>';
 }
-function openPhotoModal(src, cap, driveUrl) {
+function openPhotoModal(src, cap, driveUrl, photos, linkUrl, idx) {
+  const list = (Array.isArray(photos) && photos.length) ? photos : [src];
+  let cur = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
+  const main = list[cur] || src;
+  const multi = list.length > 1;
+  const thumbs = multi ? '<div class="photo-gallery" id="photoGallery">' + list.map((u, i) =>
+    '<button type="button" class="photo-gallery-btn' + (i === cur ? ' sel' : '') + '" data-act="zoom-photo-idx" data-idx="' + i + '" data-idx-list="' + esc(JSON.stringify(list)) + '" aria-label="사진 ' + (i + 1) + ' 보기"><img src="' + esc(u) + '" alt="사진 ' + (i + 1) + '"></button>').join('') + '</div>' : '';
+  const nav = multi ? '<div class="photo-nav"><button type="button" class="btn btn-sm" data-act="zoom-photo-idx" data-idx="' + (cur - 1 + list.length) % list.length + '" data-idx-list="' + esc(JSON.stringify(list)) + '">‹ 이전</button>' +
+    '<span class="photo-count">' + (cur + 1) + ' / ' + list.length + '</span>' +
+    '<button type="button" class="btn btn-sm" data-act="zoom-photo-idx" data-idx="' + (cur + 1) % list.length + '" data-idx-list="' + esc(JSON.stringify(list)) + '">다음 ›</button></div>' : '';
   openModal('<div class="photo-close"><button type="button" class="btn btn-sm" data-act="modal-close" style="background:#fff;">✕ 닫기</button></div>' +
-    '<img src="' + esc(src) + '" id="photoZoomImg" alt="증거 사진 크게 보기">' + (cap ? '<div class="photo-cap">' + esc(cap) + '</div>' : '') +
-    (driveUrl ? '<div class="photo-drive"><a class="drive-link" id="photoDriveLink" href="' + esc(driveUrl) + '" target="_blank" rel="noopener">📁 드라이브에서 보기</a></div>' : ''), { photo: true });
+    '<img src="' + esc(main) + '" id="photoZoomImg" alt="증거 사진 크게 보기">' + nav +
+    (cap ? '<div class="photo-cap">' + esc(cap) + (multi ? ' · ' + (cur + 1) + '/' + list.length : '') + '</div>' : '') +
+    thumbs +
+    ((driveUrl || linkUrl) ? '<div class="photo-drive">' +
+      (linkUrl ? '<a class="drive-link photo-link" id="photoLinkAnchor" href="' + esc(linkUrl) + '" target="_blank" rel="noopener">🔗 첨부 링크 열기</a> ' : '') +
+      (driveUrl ? '<a class="drive-link" id="photoDriveLink" href="' + esc(driveUrl) + '" target="_blank" rel="noopener">📁 드라이브에서 보기</a>' : '') + '</div>' : ''), { photo: true });
+}
+let photoModalEv = null;
+function openEvidenceModal(e, idx) {
+  if (!e) return;
+  const list = evPhotos(e);
+  if (!list.length) return;
+  photoModalEv = e;
+  openPhotoModal(list[0], e.name + ' · ' + fmtDot(e.date), e.driveFileUrl || '', list, evLinkUrl(e), idx || 0);
 }
 ACTIONS['zoom-ev'] = function (el) {
   const e = DB.evidence[el.getAttribute('data-id')];
-  const src = evPhotoSrc(e);
-  if (e && src) openPhotoModal(src, e.name + ' · ' + fmtDot(e.date), e.driveFileUrl || '');
+  if (e) openEvidenceModal(e, 0);
+};
+ACTIONS['zoom-photo-idx'] = function (el) {
+  const idx = Number(el.getAttribute('data-idx')) || 0;
+  if (photoModalEv) { openEvidenceModal(photoModalEv, idx); return; }
+  let list = [];
+  try { list = JSON.parse(el.getAttribute('data-idx-list') || '[]'); } catch (err) { list = []; }
+  if (list.length) openPhotoModal(list[0], '', '', list, '', idx);
 };
 ACTIONS['zoom-photo'] = function (el) {
   const src = el.getAttribute('data-src');
   if (src) openPhotoModal(src, '');
 };
 
+function goalEditFormHtml(g) {
+  const f = forms.goalEdit || {};
+  const v = k => (f[k] !== undefined ? f[k] : (g[k] || ''));
+  return '<div class="goal-edit-form" id="goalEditForm-' + esc(g.id) + '" data-edit-goal="' + esc(g.id) + '">' +
+    '<div class="ge-title">✏️ 목표 고치기 <span class="tiny muted">(선생님 허용으로 한 번 고칠 수 있어요)</span></div>' +
+    '<div class="field"><label for="geGoal-' + esc(g.id) + '">나의 목표</label><textarea class="textarea" id="geGoal-' + esc(g.id) + '" data-bind="goalEdit.goalText" maxlength="300">' + esc(v('goalText')) + '</textarea></div>' +
+    '<div class="field"><label for="geReason-' + esc(g.id) + '">이 목표를 세운 까닭</label><textarea class="textarea" id="geReason-' + esc(g.id) + '" data-bind="goalEdit.reason" maxlength="400">' + esc(v('reason')) + '</textarea></div>' +
+    '<div class="field"><label for="geMethods-' + esc(g.id) + '">실천 방법</label><textarea class="textarea" id="geMethods-' + esc(g.id) + '" data-bind="goalEdit.methods" maxlength="600">' + esc(v('methods')) + '</textarea></div>' +
+    '<div class="field"><span class="lbl">실천 기간</span><div class="period-row"><div class="field"><input class="input" type="date" id="geStart-' + esc(g.id) + '" data-bind="goalEdit.start" value="' + esc(v('start')) + '" aria-label="실천 시작일"></div><span class="tilde">~</span>' +
+    '<div class="field"><input class="input" type="date" id="geEnd-' + esc(g.id) + '" data-bind="goalEdit.end" value="' + esc(v('end')) + '" aria-label="실천 종료일"></div></div></div>' +
+    '<div class="err-text" id="goalEditErr"></div>' +
+    '<div class="mg-actions"><button type="button" class="btn btn-sm" data-act="goal-edit-cancel" id="btnGoalEditCancel">취소</button>' +
+    '<button type="button" class="btn btn-sm btn-primary" data-act="goal-edit-save" data-id="' + esc(g.id) + '" id="btnGoalEditSave-' + esc(g.id) + '">💾 수정 저장</button></div></div>';
+}
 function goalCardHtml(g, extraCls, opts) {
   opts = opts || {};
   const a = getAttr(g.attrId);
   const done = !!g.completed;
-  return '<div class="my-goal-card' + (done ? ' is-done' : '') + ' ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '" data-completed="' + (done ? '1' : '0') + '">' +
+  let actions = '';
+  if (opts.teacher) {
+    actions = '<div class="mg-actions">' + (done
+      ? '<button type="button" class="btn btn-sm btn-soft" data-act="goal-reopen" data-id="' + esc(g.id) + '">↩️ 진행 중으로 되돌리기</button>'
+      : '<button type="button" class="btn btn-sm btn-green-soft" data-act="goal-complete" data-id="' + esc(g.id) + '">✅ 목표 완료</button>' +
+        '<button type="button" class="btn btn-sm btn-soft" data-act="goal-edit-allow" data-id="' + esc(g.id) + '" id="btnGoalAllow-' + esc(g.id) + '">✏️ 목표 수정 허용</button>' +
+        (g.editRequested ? '<span class="badge badge-pending" id="goalEditReqBadge">✏️ 수정 요청함</span>' : '') +
+        (g.editAllowed ? '<span class="badge badge-accepted" id="goalEditAllowedBadge">✅ 수정 허용됨</span>' : '')) + '</div>';
+  } else if (!done) {
+    if (g.editAllowed) {
+      actions = (forms.goalEdit && forms.goalEdit.id === g.id)
+        ? goalEditFormHtml(g)
+        : '<div class="mg-actions"><span class="badge badge-accepted">✅ 선생님이 수정을 허용했어요 (한 번)</span><button type="button" class="btn btn-sm btn-accent" data-act="goal-edit-open" data-id="' + esc(g.id) + '" id="btnGoalEditOpen-' + esc(g.id) + '">✏️ 목표 고치기</button></div>';
+    } else if (g.editRequested) {
+      actions = '<div class="mg-actions"><span class="badge badge-pending">✏️ 수정 요청을 보냈어요</span><span class="tiny muted">선생님이 허용하면 목표를 고칠 수 있어요.</span></div>';
+    } else {
+      actions = '<div class="mg-actions"><button type="button" class="btn btn-sm btn-soft" data-act="goal-edit-request" data-id="' + esc(g.id) + '" id="btnGoalEditReq-' + esc(g.id) + '">✏️ 수정 요청</button></div>';
+    }
+  }
+  return '<div class="my-goal-card' + (done ? ' is-done' : '') + (g.editAllowed && !done ? ' is-edit-allowed' : '') + ' ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '" data-completed="' + (done ? '1' : '0') + '" data-edit-requested="' + (g.editRequested ? '1' : '0') + '" data-edit-allowed="' + (g.editAllowed ? '1' : '0') + '">' +
     '<div class="mg-head"><span class="badge ' + (g.kind === 'grade' ? 'badge-grade' : 'badge-personal') + '">' + (g.kind === 'grade' ? '학년 목표' : '개인 목표') + '</span>' +
     '<span class="badge badge-neutral"><span>' + a.emoji + '</span> ' + esc(a.ko) + '</span>' +
     (done ? '<span class="badge badge-done">🏁 완료됨</span>' : '') +
+    ((g.editCount > 0) ? '<span class="badge badge-neutral">✏️ 수정함</span>' : '') +
     '<span class="mg-period">신청한 날짜 ' + esc(fmtDot(fmtDateStr(g.createdAt))) + (done && g.completedAt ? ' · 완료 ' + esc(fmtDot(fmtDateStr(g.completedAt))) : '') + '</span></div>' +
     '<div class="mg-field"><b>나의 목표</b> ' + esc(g.goalText) + '</div>' +
     '<div class="mg-field"><b>신청한 이유</b> ' + esc(g.reason) + '</div>' +
     (g.methods ? '<div class="mg-field"><b>실천 방법</b> ' + esc(g.methods).replace(/\n/g, '<br>') + '</div>' : '') +
     '<div class="mg-field"><b>실천 기간</b> ' + fmtDot(g.start) + ' ~ ' + fmtDot(g.end) + '</div>' +
-    (opts.teacher ? '<div class="mg-actions">' + (done
-      ? '<button type="button" class="btn btn-sm btn-soft" data-act="goal-reopen" data-id="' + esc(g.id) + '">↩️ 진행 중으로 되돌리기</button>'
-      : '<button type="button" class="btn btn-sm btn-green-soft" data-act="goal-complete" data-id="' + esc(g.id) + '">✅ 목표 완료</button>') + '</div>' : '') +
+    actions +
   '</div>';
 }
+ACTIONS['goal-edit-request'] = function (el) {
+  const g = getGoalById(el.getAttribute('data-id')); if (!g || g.completed) return;
+  const upd = Object.assign({}, g, { editRequested: true });
+  if (!commitEntity('goals', g.id, upd)) return;
+  render();
+  toast('선생님께 목표 수정 요청을 보냈어요 ✏️', 'ok');
+};
+ACTIONS['goal-edit-allow'] = function (el) {
+  const g = getGoalById(el.getAttribute('data-id')); if (!g || g.completed) return;
+  if (!session || session.role !== 'admin') return;
+  const upd = Object.assign({}, g, { editRequested: false, editAllowed: true });
+  if (!commitEntity('goals', g.id, upd)) return;
+  render();
+  toast('목표 수정을 허용했어요. 학생이 한 번 고칠 수 있어요 ✏️', 'ok');
+};
+ACTIONS['goal-edit-open'] = function (el) {
+  const g = getGoalById(el.getAttribute('data-id')); if (!g || g.completed || !g.editAllowed) return;
+  forms.goalEdit = { id: g.id, goalText: g.goalText || '', reason: g.reason || '', methods: g.methods || '', start: g.start || '', end: g.end || '' };
+  render();
+};
+ACTIONS['goal-edit-cancel'] = function () { forms.goalEdit = null; render(); };
+ACTIONS['goal-edit-save'] = function (el) {
+  const id = el.getAttribute('data-id');
+  const g = getGoalById(id); if (!g || g.completed || !g.editAllowed) return;
+  const f = forms.goalEdit || {};
+  const errEl = document.getElementById('goalEditErr');
+  const goalText = String(f.goalText !== undefined ? f.goalText : g.goalText || '').trim();
+  const reason = String(f.reason !== undefined ? f.reason : g.reason || '').trim();
+  const methods = String(f.methods !== undefined ? f.methods : g.methods || '').trim();
+  const start = f.start !== undefined ? f.start : (g.start || '');
+  const end = f.end !== undefined ? f.end : (g.end || '');
+  if (!goalText) { if (errEl) errEl.textContent = '나의 목표를 적어 주세요.'; return; }
+  if (!reason) { if (errEl) errEl.textContent = '이 목표를 세운 까닭을 적어 주세요.'; return; }
+  if (!start || !end) { if (errEl) errEl.textContent = '실천 기간의 시작일과 종료일을 골라 주세요.'; return; }
+  if (start > end) { if (errEl) errEl.textContent = '실천 기간의 종료일이 시작일보다 빨라요.'; return; }
+  const upd = Object.assign({}, g, { goalText: goalText, reason: reason, methods: methods, start: start, end: end, editAllowed: false, editRequested: false, editUsed: true, editCount: (g.editCount || 0) + 1, editedAt: Date.now() });
+  if (!commitEntity('goals', g.id, upd)) return;
+  forms.goalEdit = null;
+  render();
+  toast('목표를 수정했어요 ✏️', 'ok');
+};
 
 function evidenceGroupHeadHtml(g, count) {
   const a = getAttr(g.attrId);
@@ -2106,6 +2513,8 @@ function miniEvRowHtml(e) {
   return '<div class="ev-mini" data-ev-id="' + esc(e.id) + '">' +
     '<span class="badge badge-neutral ev-mini-date">' + esc(fmtDot(e.date)) + '</span>' +
     '<span class="ev-mini-name">' + esc(e.name) + '</span>' +
+    (evPhotos(e).length > 1 ? '<span class="ev-mini-photos">📷' + evPhotos(e).length + '</span>' : '') +
+    (evLinkUrl(e) ? '<span class="ev-mini-link">🔗</span>' : '') +
     '<span class="ev-mini-status">' + evStatusHtml(e) + '</span></div>';
 }
 function evGoalSubHtml(e) {
@@ -2157,6 +2566,50 @@ function monthlyChartHtml(stu) {
   '</section>';
 }
 
+/* 🌟 선생님 칭찬 스티커북 — 수락된 증거의 이모티콘·날짜·선생님 한 마디 */
+function praiseStickerBookHtml(stu) {
+  const accepted = getEvidenceOf(stu.id).filter(e => e.status === 'accepted')
+    .sort((a, b) => (a.reviewedAt || 0) - (b.reviewedAt || 0));
+  if (!accepted.length) {
+    return '<section class="card" id="praiseStickerBook"><h3 class="card-title">🌟 선생님 칭찬 스티커북</h3>' +
+      '<div class="empty-box"><span class="big">🌟</span>선생님이 실천 증거를 수락하면 칭찬 스티커가 여기에 붙어요.</div></section>';
+  }
+  const stickers = accepted.map(e => {
+    const a = getAttr(e.attrId);
+    const d = e.reviewedAt ? fmtDateStr(e.reviewedAt) : e.date;
+    const comment = String(e.praiseComment || '').trim();
+    return '<div class="sticker-item" data-ev="' + esc(e.id) + '" data-sticker="1">' +
+      '<div class="st-emoji">' + esc(e.emoji || '🌟') + '</div>' +
+      '<div class="st-body"><div class="st-name">' + a.emoji + ' ' + esc(e.name) + '</div>' +
+      '<div class="st-meta">' + esc(fmtDot(d)) + ' · ' + esc(a.ko) + '</div>' +
+      (comment ? '<div class="st-comment">💬 ' + esc(comment) + '</div>' : '<div class="st-comment none">선생님이 수락 스티커를 붙여 주셨어요!</div>') +
+      '</div></div>';
+  }).join('');
+  return '<section class="card" id="praiseStickerBook"><h3 class="card-title">🌟 선생님 칭찬 스티커북 <span class="badge badge-neutral">' + accepted.length + '개</span></h3>' +
+    '<p class="card-sub" style="margin-bottom:10px;">선생님이 수락하며 붙여 주신 칭찬 스티커를 모아 둔 곳이에요.</p>' +
+    '<div class="sticker-grid" id="praiseStickerGrid">' + stickers + '</div></section>';
+}
+
+/* 👏 받은 친구 칭찬 도장 */
+function friendPraiseReceivedHtml(stu) {
+  const list = getReceivedPraises(stu.id);
+  if (!list.length) {
+    return '<section class="card" id="friendPraiseReceived"><h3 class="card-title">👏 받은 친구 칭찬 도장 <span class="badge badge-neutral">0개</span></h3>' +
+      '<div class="empty-box"><span class="big">👏</span>아직 받은 친구 칭찬 도장이 없어요. 먼저 친구에게 칭찬 도장을 찍어 보세요!</div></section>';
+  }
+  const stamps = list.map(p => {
+    const a = getAttr(p.attrId);
+    return '<div class="fp-stamp" data-praise="' + esc(p.id) + '">' +
+      '<span class="fp-emoji">' + a.emoji + '</span>' +
+      '<div class="fp-body"><div class="fp-from">👏 ' + esc(p.fromName || '친구') + ' <span class="fp-attr">' + esc(a.ko) + '</span></div>' +
+      '<div class="fp-text">' + esc(p.text || '') + '</div>' +
+      '<div class="fp-date">' + esc(fmtDot(fmtDateStr(p.createdAt))) + '</div></div></div>';
+  }).join('');
+  return '<section class="card" id="friendPraiseReceived"><h3 class="card-title">👏 받은 친구 칭찬 도장 <span class="badge badge-neutral">' + list.length + '개</span></h3>' +
+    '<p class="card-sub" style="margin-bottom:10px;">같은 반 친구들이 내 실천을 보고 찍어 준 칭찬 도장이에요.</p>' +
+    '<div class="fp-grid" id="friendPraiseGrid">' + stamps + '</div></section>';
+}
+
 function studentHomeHtml(stu) {
   const goals = getGoalsOf(stu.id);
   const evs = getEvidenceOf(stu.id);
@@ -2200,7 +2653,9 @@ function studentHomeHtml(stu) {
       '<div class="hero-info"><div class="hero-name">' + esc(stu.name) + '</div>' +
       '<div class="hero-meta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 아이디 ' + esc(stu.username) + '</div>' +
       '<div class="hero-actions"><button type="button" class="btn btn-accent btn-sm" id="btnOpenStudio" data-act="nav" data-tab="character">🎨 내 캐릭터 꾸미기</button>' +
-      '<button type="button" class="btn btn-green-soft btn-sm" data-act="nav" data-tab="apply">🌱 학습자상 신청하기</button></div>' +
+      '<button type="button" class="btn btn-green-soft btn-sm" data-act="nav" data-tab="apply">🌱 학습자상 신청하기</button>' +
+      '<button type="button" class="btn btn-soft btn-sm" id="btnPraiseOpen" data-act="praise-open">👏 친구 칭찬하기</button>' +
+      '<button type="button" class="btn btn-gold btn-sm" id="btnCertificate" data-act="cert-open" data-stu="' + esc(stu.id) + '">🎓 수료증 보기/인쇄</button></div>' +
       '<div class="hero-medal"><span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeMedalSummary">🏅 완료 메달 ' + medalCount + '개</span></div></div>' +
     '</section>' +
     '<div class="grid-2">' +
@@ -2213,6 +2668,8 @@ function studentHomeHtml(stu) {
       '</div></section>' +
     '</div>' +
     '<section class="card" id="homeAttrSection"><h3 class="card-title">🌈 도전한 학습자상 <span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeAttrMedalSummary">🏅 완료 메달 ' + medalCount + '개</span></h3><div class="attr-progress-grid" id="homeAttrProgress">' + attrProgress + '</div></section>' +
+    praiseStickerBookHtml(stu) +
+    friendPraiseReceivedHtml(stu) +
     '<section class="card" id="homeGoals"><h3 class="card-title">📋 내가 신청한 목표</h3>' + recentGoals +
       (goals.length > 2 ? '<div style="margin-top:8px;"><button type="button" class="btn btn-sm btn-soft" data-act="nav" data-tab="apply">전체 ' + goals.length + '개 보기 →</button></div>' : '') + '</section>' +
     '<section class="card" id="homeEvidence"><h3 class="card-title">📸 목표별 실천 증거</h3>' + evBody +
@@ -2376,7 +2833,7 @@ function evidenceTableHtml(evs, opts) {
     evs.map(e => '<tr class="ev-row" data-ev-id="' + esc(e.id) + '" data-status="' + esc(e.status) + '">' +
       '<td class="ev-date">' + esc(fmtDot(e.date)) + '</td>' +
       '<td class="ev-name">' + esc(e.name) + (opts.hideGoalSub ? '' : evGoalSubHtml(e)) + '</td>' +
-      '<td><div class="ev-photo-cell">' + photoThumbHtml(e) + driveLinkHtml(e) + '</div></td>' +
+      '<td><div class="ev-photo-cell">' + photoThumbHtml(e) + driveLinkHtml(e) + evLinkAnchorHtml(e) + '</div></td>' +
       '<td>' + evStatusHtml(e) + '</td></tr>').join('') +
     '</tbody></table></div>';
 }
@@ -2398,10 +2855,20 @@ function evidenceGroupsListHtml(goals, evs) {
   return '<div id="evList" class="ev-list">' + parts.join('') + '</div>';
 }
 
+function evPreviewBoxHtml(f) {
+  const photos = Array.isArray(f.photos) ? f.photos : (f.photo ? [f.photo] : []);
+  if (!photos.length) return '<div class="photo-prev-empty" id="evPreview">사진<br>없음</div>';
+  return photos.map((u, i) => '<div class="ev-prev-item" data-idx="' + i + '">' +
+    '<img class="photo-prev' + (i === 0 ? '' : ' ev-photo-extra') + '" ' + (i === 0 ? 'id="evPreview"' : '') + ' src="' + esc(u) + '" alt="첨부한 증거 사진 ' + (i + 1) + '">' +
+    '<button type="button" class="ev-photo-x" data-act="ev-remove-photo" data-idx="' + i + '" aria-label="사진 ' + (i + 1) + ' 빼기">✕</button></div>').join('');
+}
+const MAX_EV_PHOTOS = 5;
 function studentEvidenceHtml(stu) {
   const evs = getEvidenceOf(stu.id);
   const goals = getGoalsOf(stu.id);
   const f = forms.ev;
+  if (!Array.isArray(f.photos)) f.photos = f.photo ? [f.photo] : [];
+  if (f.photos.length && !f.photo) f.photo = f.photos[0];
   if (f.goalId && !goals.some(g => g.id === f.goalId)) f.goalId = '';
 
   if (!goals.length) {
@@ -2413,18 +2880,17 @@ function studentEvidenceHtml(stu) {
 
   const driveUrl = getDriveWebhookUrl();
   const photoHint = driveUrl
-    ? (IS_WEB ? '📁 사진은 구글 드라이브에 자동 저장돼요. (전송에 실패하면 이 기기에 저장)' : '📁 구글 드라이브 자동 저장은 웹용 호스팅에서 동작해요. 지금은 이 기기에 저장돼요.')
+    ? (IS_WEB ? '📁 사진은 구글 드라이브에 자동 저장돼요. (증거사진1-1, 1-2… 처럼 번호를 붙여 저장 · 전송에 실패하면 이 기기에 저장)' : '📁 구글 드라이브 자동 저장은 웹용 호스팅에서 동작해요. 지금은 이 기기에 저장돼요.')
     : '사진은 자동으로 줄여서 저장돼요.';
-  const prevBox = f.photo
-    ? '<img class="photo-prev" id="evPreview" src="' + esc(f.photo) + '" alt="첨부한 증거 사진">'
-    : '<div class="photo-prev-empty" id="evPreview">사진<br>없음</div>';
+  const photos = f.photos || [];
+  const prevBox = evPreviewBoxHtml(f);
   const goalOptions = goals.map(g => {
     const a = getAttr(g.attrId);
     const label = (g.kind === 'grade' ? '🏫 학년' : '🌟 개인') + ' · ' + a.ko + ' — ' + (g.goalText || '') + (g.completed ? ' (🏁 완료)' : '');
     return '<option value="' + esc(g.id) + '"' + (f.goalId === g.id ? ' selected' : '') + '>' + esc(label) + '</option>';
   }).join('');
   return '<section class="card" id="evFormCard"><h3 class="card-title">📸 실천 증거 올리기</h3>' +
-      '<p class="card-sub" style="margin-bottom:10px;">목표를 고르고, 실천한 모습을 사진으로 남겨 선생님께 보여 주세요.</p>' +
+      '<p class="card-sub" style="margin-bottom:10px;">목표를 고르고, 실천한 모습을 사진 여러 장과 링크로 남겨 선생님께 보여 주세요.</p>' +
       '<div class="field ev-goal-field" style="margin-bottom:10px;"><label for="evGoalSelect">목표 선택 <span class="req">*</span></label>' +
         '<select class="select" id="evGoalSelect" data-bind="ev.goalId"><option value="">— 증거를 올릴 목표를 골라 주세요 —</option>' + goalOptions + '</select>' +
         '<span class="tiny muted">고른 목표의 학습자상 폴더에 사진과 내용이 번호를 붙어 저장돼요.</span></div>' +
@@ -2432,11 +2898,14 @@ function studentEvidenceHtml(stu) {
         '<input class="input" type="date" id="evDate" data-bind="ev.date" value="' + esc(f.date || todayStr()) + '"></div>' +
         '<div class="field grow"><label for="evName">증거 이름</label>' +
         '<input class="input" type="text" id="evName" data-bind="ev.name" maxlength="60" placeholder="예: 도서관에서 책 읽고 질문하기" value="' + esc(f.name) + '"></div></div>' +
-      '<div class="field" style="margin-top:10px;"><span class="lbl">증거 사진 첨부하기</span>' +
-        '<div class="photo-add"><div id="evPreviewBox">' + prevBox + '</div>' +
-          '<label class="btn btn-soft file-btn">📷 사진 고르기<input type="file" id="evPhoto" accept="image/*"></label>' +
-          (f.photo ? '<button type="button" class="btn btn-sm btn-ghost" id="btnEvClearPhoto" data-act="ev-clear-photo">사진 빼기</button>' : '') +
+      '<div class="field" style="margin-top:10px;"><span class="lbl">증거 사진 첨부하기 <span class="tiny muted" style="font-weight:600;">(여러 장 가능 · 최대 ' + MAX_EV_PHOTOS + '장)</span></span>' +
+        '<div class="photo-add"><div id="evPreviewBox" class="ev-photo-strip">' + prevBox + '</div>' +
+          '<label class="btn btn-soft file-btn">📷 사진 고르기<input type="file" id="evPhoto" accept="image/*" multiple></label>' +
+          (photos.length ? '<button type="button" class="btn btn-sm btn-ghost" id="btnEvClearPhoto" data-act="ev-clear-photo">사진 모두 빼기</button>' : '') +
         '</div><span class="tiny muted" id="evPhotoHint">' + photoHint + '</span></div>' +
+      '<div class="field" style="margin-top:10px;"><label for="evLinkUrl">발표·패들렛·영상 링크 (선택)</label>' +
+        '<input class="input" type="url" inputmode="url" id="evLinkUrl" data-bind="ev.linkUrl" placeholder="예: https://padlet.com/… 또는 https://youtu.be/…" value="' + esc(f.linkUrl || '') + '" autocapitalize="off" spellcheck="false">' +
+        '<span class="tiny muted">패들렛·발표 영상 주소가 있으면 같이 남겨 주세요. (사진과 함께 드라이브에 기록돼요)</span></div>' +
       '<div class="err-text" id="evErr" style="margin-top:6px;"></div>' +
       '<button type="button" class="btn btn-primary btn-block" id="btnEvAdd" data-act="ev-add" style="margin-top:4px;">확인</button>' +
     '</section>' +
@@ -2475,27 +2944,44 @@ async function processPhotoFile(file) {
   return out;
 }
 ACTIONS['__change__evPhoto'] = function (el) {
-  const file = el.files && el.files[0];
-  if (!file) return;
+  const files = el.files ? Array.from(el.files) : [];
+  if (!files.length) return;
   const errEl = document.getElementById('evErr');
   if (errEl) errEl.textContent = '';
-  processPhotoFile(file).then(url => {
-    forms.ev.photo = url;
+  if (!Array.isArray(forms.ev.photos)) forms.ev.photos = forms.ev.photo ? [forms.ev.photo] : [];
+  const room = MAX_EV_PHOTOS - forms.ev.photos.length;
+  if (room <= 0) { if (errEl) errEl.textContent = '증거 사진은 최대 ' + MAX_EV_PHOTOS + '장까지 첨부할 수 있어요.'; try { el.value = ''; } catch (e) {} return; }
+  const pick = files.slice(0, room);
+  Promise.all(pick.map(f => processPhotoFile(f).catch(() => null))).then(urls => {
+    const good = urls.filter(Boolean);
+    if (!good.length) { if (errEl) errEl.textContent = '사진을 읽지 못했어요. 다른 사진을 골라 주세요.'; return; }
+    forms.ev.photos = forms.ev.photos.concat(good);
+    forms.ev.photo = forms.ev.photos[0] || '';
     const box = document.getElementById('evPreviewBox');
-    if (box) box.innerHTML = '<img class="photo-prev" id="evPreview" src="' + esc(url) + '" alt="첨부한 증거 사진">';
-    if (!document.getElementById('btnEvClearPhoto')) {
+    if (box) box.innerHTML = evPreviewBoxHtml(forms.ev);
+    const holder = box && box.parentElement;
+    if (holder && !document.getElementById('btnEvClearPhoto')) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm btn-ghost'; b.id = 'btnEvClearPhoto';
-      b.setAttribute('data-act', 'ev-clear-photo'); b.textContent = '사진 빼기';
-      const holder = box && box.parentElement; if (holder) holder.insertBefore(b, el.parentElement.nextSibling);
+      b.setAttribute('data-act', 'ev-clear-photo'); b.textContent = '사진 모두 빼기';
+      holder.appendChild(b);
     }
+    if (files.length > pick.length && errEl) errEl.textContent = '사진은 최대 ' + MAX_EV_PHOTOS + '장까지라 ' + pick.length + '장만 붙였어요.';
     if (el.value !== undefined) { try { el.value = ''; } catch (e) {} }
-    toast('사진을 첨부했어요', 'ok');
+    toast(good.length > 1 ? '사진 ' + good.length + '장을 첨부했어요' : '사진을 첨부했어요', 'ok');
   }).catch(() => {
     if (errEl) errEl.textContent = '사진을 읽지 못했어요. 다른 사진을 골라 주세요.';
   });
 };
+ACTIONS['ev-remove-photo'] = function (el) {
+  const idx = Number(el.getAttribute('data-idx')) || 0;
+  if (!Array.isArray(forms.ev.photos)) forms.ev.photos = forms.ev.photo ? [forms.ev.photo] : [];
+  forms.ev.photos.splice(idx, 1);
+  forms.ev.photo = forms.ev.photos[0] || '';
+  render();
+};
 ACTIONS['ev-clear-photo'] = function () {
   forms.ev.photo = '';
+  forms.ev.photos = [];
   render();
 };
 ACTIONS['ev-add'] = async function () {
@@ -2504,9 +2990,10 @@ ACTIONS['ev-add'] = async function () {
   const stu = getStudent(session.studentId); if (!stu) return;
   const goalSel = document.getElementById('evGoalSelect');
   if (goalSel) forms.ev.goalId = goalSel.value;
-  const dateInp = document.getElementById('evDate'), nameInp = document.getElementById('evName');
+  const dateInp = document.getElementById('evDate'), nameInp = document.getElementById('evName'), linkInp = document.getElementById('evLinkUrl');
   if (dateInp) forms.ev.date = dateInp.value;
   if (nameInp) forms.ev.name = nameInp.value;
+  if (linkInp) forms.ev.linkUrl = linkInp.value;
   const goals = getGoalsOf(stu.id);
   const goal = goals.find(g => g.id === forms.ev.goalId) || null;
   if (!goal) { if (err) err.textContent = '먼저 증거를 올릴 목표를 골라 주세요.'; return; }
@@ -2514,11 +3001,15 @@ ACTIONS['ev-add'] = async function () {
   const goalTypeLabel = goalTypeLabelOf(goal.kind);
   const date = forms.ev.date || todayStr();
   const name = (forms.ev.name || '').trim();
+  const rawLink = String(forms.ev.linkUrl || '').trim();
+  const linkUrl = rawLink ? normHttpUrl(rawLink) : '';
   if (!date) { if (err) err.textContent = '날짜를 골라 주세요.'; return; }
   if (!name) { if (err) err.textContent = '증거 이름을 적어 주세요.'; return; }
+  if (linkUrl && !/^https?:\/\/[^\s]+$/i.test(linkUrl)) { if (err) err.textContent = '링크 주소를 확인해 주세요. (예: https://padlet.com/…)'; return; }
   const btn = document.getElementById('btnEvAdd');
-  let photoLocal = forms.ev.photo || '';
-  let photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false;
+  let localPhotos = (Array.isArray(forms.ev.photos) && forms.ev.photos.length) ? forms.ev.photos.slice(0, MAX_EV_PHOTOS) : (forms.ev.photo ? [forms.ev.photo] : []);
+  let photoLocal = localPhotos[0] || '';
+  let photoDriveUrls = [], photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false;
   const driveUrl = getDriveWebhookUrl();
   if (IS_WEB && driveUrl) {
     const payload = {
@@ -2526,20 +3017,25 @@ ACTIONS['ev-add'] = async function () {
       name: stu.name || '', date: date, title: name,
       goalId: goal.id, goalType: goal.kind, goalTypeLabel: goalTypeLabel,
       attrId: goal.attrId, attrName: attr.ko, goalTitle: goal.goalText || '',
-      photoBase64: photoLocal || ''
+      linkUrl: linkUrl,
+      photosBase64: localPhotos,
+      photoBase64: localPhotos[0] || '',
+      photoCount: localPhotos.length
     };
     if (btn) { btn.disabled = true; btn.textContent = '📁 구글 드라이브에 저장하는 중…'; }
     try {
       const js = await drivePost(driveUrl, payload);
       if (js.ok === false) throw new Error(js.message || 'drive error');
-      photoDriveUrl = String(js.photoDriveUrl || js.photoUrl || '');
+      if (Array.isArray(js.photoDriveUrls) && js.photoDriveUrls.length) photoDriveUrls = js.photoDriveUrls.filter(Boolean);
+      else if (js.photoDriveUrl || js.photoUrl) photoDriveUrls = [String(js.photoDriveUrl || js.photoUrl)];
+      photoDriveUrl = photoDriveUrls[0] || '';
       driveFileUrl = String(js.driveFileUrl || js.fileUrl || '');
       driveFolderUrl = String(js.folderUrl || '');
-      if (photoLocal && !photoDriveUrl) throw new Error('사진 주소가 응답에 없어요');
-      if (photoDriveUrl) photoLocal = '';
+      if (localPhotos.length && !photoDriveUrl) throw new Error('사진 주소가 응답에 없어요');
+      if (photoDriveUrl) { localPhotos = []; photoLocal = ''; }
       driveSaved = true;
     } catch (e) {
-      photoDriveUrl = ''; driveFileUrl = ''; driveFolderUrl = ''; driveSaved = false;
+      photoDriveUrls = []; photoDriveUrl = ''; driveFileUrl = ''; driveFolderUrl = ''; driveSaved = false;
       toast('구글 드라이브 전송에 실패해 이 기기에 저장했어요', 'err');
     }
     if (!session || session.role !== 'student') return;
@@ -2549,11 +3045,14 @@ ACTIONS['ev-add'] = async function () {
     goalId: goal.id, goalType: goal.kind, attrId: goal.attrId, attrName: attr.ko, goalTitle: goal.goalText || '',
     date: date, name: name,
     photo: photoLocal,
-    photoDriveUrl: photoDriveUrl, driveFileUrl: driveFileUrl, driveFolderUrl: driveFolderUrl,
-    status: 'pending', emoji: '', reason: '', reviewedAt: 0, seen: false, createdAt: Date.now()
+    photos: localPhotos,
+    photoDriveUrl: photoDriveUrl, photoDriveUrls: photoDriveUrls,
+    driveFileUrl: driveFileUrl, driveFolderUrl: driveFolderUrl,
+    linkUrl: linkUrl,
+    status: 'pending', emoji: '', reason: '', praiseComment: '', reviewedAt: 0, seen: false, createdAt: Date.now()
   };
   if (!commitEntity('evidence', ev.id, ev)) { if (err) err.textContent = '저장하지 못했어요. 사진을 더 작게 올려 주세요.'; return; }
-  forms.ev = { date: todayStr(), name: '', photo: '', goalId: forms.ev.goalId };
+  forms.ev = { date: todayStr(), name: '', photo: '', photos: [], linkUrl: '', goalId: forms.ev.goalId };
   render();
   toast(driveSaved ? '실천 증거를 올렸어요! 구글 드라이브에 저장했어요 📮' : '실천 증거를 올렸어요! 선생님 확인을 기다려요 📮', 'ok');
 };
@@ -2607,23 +3106,26 @@ function studentCharacterHtml(stu) {
     '</div></div>';
 }
 
-/* ───────────── 심사 결과 팝업 ───────────── */
+/* ───────────── 심사 결과 · 응원 쪽지 팝업 ───────────── */
 function checkStudentPopups() {
   if (popupShowing || !session || session.role !== 'student') return;
   const sid = session.studentId;
   const q = alive(Object.values(DB.evidence))
     .filter(e => e.studentId === sid && e.status !== 'pending' && !e.seen)
     .sort((a, b) => (a.reviewedAt || 0) - (b.reviewedAt || 0));
-  if (!q.length) return;
-  showResultPopup(q[0], q.length);
+  if (q.length) { showResultPopup(q[0], q.length); return; }
+  const note = getUnreadNotes(sid)[0];
+  if (note) { showNotePopup(note); return; }
 }
 function showResultPopup(e, remain) {
   popupShowing = true;
   let html;
+  const praise = String(e.praiseComment || '').trim();
   if (e.status === 'accepted') {
     html = '<div class="result-emoji" id="resultEmoji">' + esc(e.emoji || '🌟') + '</div>' +
       '<div class="result-title" id="resultTitle">수락되었습니다!</div>' +
       '<div class="result-ev">' + esc(e.name) + '</div>' +
+      (praise ? '<div class="result-praise" id="resultPraise">💬 ' + esc(praise) + '</div>' : '') +
       '<div class="result-sub">선생님이 내 실천을 알아봐 주셨어요. 정말 멋져요!</div>';
   } else {
     html = '<div class="result-emoji">🌱</div>' +
@@ -2637,6 +3139,23 @@ function showResultPopup(e, remain) {
     '<button type="button" class="btn btn-primary" data-act="result-confirm" data-id="' + esc(e.id) + '" id="btnResultConfirm" style="min-width:150px;">확인</button></div>' +
     (remain > 1 ? '<p class="tiny muted" style="text-align:center;margin-top:6px;">확인할 결과가 더 있어요 (' + (remain - 1) + '개)</p>' : ''), { locked: true });
 }
+function showNotePopup(n) {
+  popupShowing = true;
+  openModal('<div class="note-pop-ico">💌</div>' +
+    '<div class="result-title note-title" id="notePopupTitle">선생님의 응원 쪽지</div>' +
+    '<div class="note-pop-msg" id="notePopupMsg">' + esc(n.message || '') + '</div>' +
+    '<div class="modal-actions" style="justify-content:center;">' +
+    '<button type="button" class="btn btn-primary" data-act="note-ack" data-id="' + esc(n.id) + '" id="btnNoteAck" style="min-width:150px;">확인</button></div>', { locked: true });
+}
+ACTIONS['note-ack'] = function (el) {
+  const id = el.getAttribute('data-id');
+  const n = DB.notes ? DB.notes[id] : null;
+  if (n) { const upd = Object.assign({}, n, { read: true, readAt: Date.now() }); commitEntity('notes', id, upd); }
+  popupShowing = false;
+  closeModal();
+  render();
+  setTimeout(checkStudentPopups, 120);
+};
 ACTIONS['result-confirm'] = function (el) {
   const id = el.getAttribute('data-id');
   const e = DB.evidence[id];
@@ -2646,6 +3165,115 @@ ACTIONS['result-confirm'] = function (el) {
   render();
   setTimeout(checkStudentPopups, 120);
 };
+
+/* ───────────── 🎓 IB 학습자상 수료증 ───────────── */
+function latestReflectionLine(stuId) {
+  const ref = getReflection(stuId);
+  let best = null;
+  REFLECT_QS.forEach(q => {
+    const r = ref[q.key];
+    if (r && String(r.text || '').trim()) {
+      if (!best || (Number(r.at) || 0) > (Number(best.at) || 0)) best = { text: String(r.text).trim(), at: Number(r.at) || 0, q: q.q };
+    }
+  });
+  return best;
+}
+function certHtml(stu) {
+  if (!stu) return '';
+  const goals = getGoalsOf(stu.id);
+  const medaled = [];
+  const seenAttr = {};
+  goals.forEach(g => {
+    if (g.completed && !seenAttr[g.attrId]) { seenAttr[g.attrId] = true; medaled.push(Object.assign({ attrId: g.attrId, goalText: g.goalText || '', completedAt: g.completedAt || 0 }, {})); }
+  });
+  const medals = medaled.length
+    ? medaled.map(m => { const a = getAttr(m.attrId); return '<span class="cert-medal" data-cert-medal="' + esc(a.id) + '"><span class="cm-emoji">' + a.emoji + '</span>' + esc(a.ko) + '</span>'; }).join('')
+    : '<span class="cert-medal none">아직 획득한 메달이 없어요 · 도전하는 중!</span>';
+  const refl = latestReflectionLine(stu.id);
+  const reflHtml = refl ? '<div class="cert-reflect" id="certReflect">💭 “' + esc(refl.text) + '”</div>' : '<div class="cert-reflect none" id="certReflect">💭 아직 성찰을 적지 않았어요.</div>';
+  const medalCount = medaled.length;
+  return '<div class="cert-print" id="certSheet">' +
+    '<div class="cert-border">' +
+      '<div class="cert-top">🌱 IB 학습자상 포트폴리오 · 수료증</div>' +
+      '<h2 class="cert-title">수 료 증 <span>Certificate of IB Learner Profile</span></h2>' +
+      '<div class="cert-avatar" id="certAvatar"><canvas data-avatar="' + esc(stu.charCode || '') + '" data-zoom="full"></canvas></div>' +
+      '<div class="cert-name" id="certName">' + esc(stu.name) + '</div>' +
+      '<div class="cert-meta" id="certMeta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번</div>' +
+      '<p class="cert-line">위 학생은 IB 학습자상 실천 포트폴리오에 꾸준히 참여하고, 아래의 학습자상을 멋지게 실천하였기에 이 수료증을 드립니다.</p>' +
+      '<div class="cert-medals" id="certMedals">' + medals + '</div>' +
+      '<div class="cert-medal-count" id="certMedalCount">🏅 획득 메달 ' + medalCount + '개</div>' +
+      reflHtml +
+      '<div class="cert-foot"><span id="certDate">' + esc(fmtDot(todayStr())) + '</span><span>담임 선생님</span></div>' +
+    '</div>' +
+  '</div>';
+}
+ACTIONS['cert-open'] = function (el) {
+  const sid = el.getAttribute('data-stu') || (session && session.role === 'student' ? session.studentId : '');
+  const stu = getStudent(sid); if (!stu) return;
+  openModal(certHtml(stu) + '<div class="modal-actions cert-actions no-print" style="justify-content:center;">' +
+    '<button type="button" class="btn" data-act="modal-close" id="btnCertClose">닫기</button>' +
+    '<button type="button" class="btn btn-primary" data-act="cert-print" id="btnCertPrint">🖨 수료증 보기/인쇄</button></div>',
+    { cls: 'modal-cert', onOpen: () => paintAvatars() });
+};
+ACTIONS['cert-print'] = function () { try { window.print(); } catch (e) {} };
+
+/* ───────────── 👏 친구 칭찬 도장 ───────────── */
+function renderPraiseModal(stu, mates) {
+  const p = forms.praise || { toId: '', attrId: '', text: '' };
+  const mateOpts = '<option value="">— 같은 반 친구를 골라 주세요 —</option>' + mates.map(m =>
+    '<option value="' + esc(m.id) + '"' + (p.toId === m.id ? ' selected' : '') + '>' + esc(m.num) + '번 ' + esc(m.name) + '</option>').join('');
+  const attrBtns = ATTRS.map(a =>
+    '<button type="button" class="attr-pick' + (p.attrId === a.id ? ' sel' : '') + '" data-act="praise-attr" data-attr="' + a.id + '" id="praiseAttr-' + a.id + '">' +
+      '<span class="attr-dot" style="background:' + a.color + '22">' + a.emoji + '</span>' +
+      '<span class="ap-txt"><span class="ap-ko">' + esc(a.ko) + '</span></span></button>').join('');
+  openModal('<h3 class="modal-title" id="praiseModalTitle">👏 친구 칭찬하기</h3>' +
+    '<p class="modal-sub">' + esc(stu.name) + ' · ' + esc(classLabel(stu)) + ' 같은 반 친구에게 학습자상 칭찬 도장을 찍어 주세요. (자기 자신은 찍을 수 없어요)</p>' +
+    (mates.length ? '<div class="field"><label for="praiseTo">칭찬할 친구</label>' +
+    '<select class="select" id="praiseTo">' + mateOpts + '</select></div>' :
+    '<div class="empty-box" id="praiseNoMates">같은 반에 다른 친구가 아직 없어요.</div>') +
+    '<div class="field" style="margin-top:10px;"><span class="lbl">어떤 학습자상이 멋졌나요?</span>' +
+    '<div class="attr-pick-grid" id="praiseAttrGrid">' + attrBtns + '</div></div>' +
+    '<div class="field" style="margin-top:10px;"><label for="praiseText">짧은 칭찬 한 마디</label>' +
+    '<input class="input" id="praiseText" maxlength="80" placeholder="예: 친구가 힘들 때 먼저 도와줘서 정말 배려하는 사람 같아!" value="' + esc(p.text || '') + '"></div>' +
+    '<div class="err-text" id="praiseErr" style="margin-top:6px;"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
+    '<button type="button" class="btn btn-primary" data-act="praise-send" id="btnPraiseSend">👏 도장 찍기</button></div>');
+}
+function syncPraiseForm() {
+  if (!forms.praise) forms.praise = { toId: '', attrId: '', text: '' };
+  const to = document.getElementById('praiseTo'); if (to) forms.praise.toId = to.value;
+  const tx = document.getElementById('praiseText'); if (tx) forms.praise.text = tx.value;
+}
+ACTIONS['praise-open'] = function () {
+  if (!session || session.role !== 'student') return;
+  const stu = getStudent(session.studentId); if (!stu) return;
+  forms.praise = { toId: '', attrId: '', text: '' };
+  renderPraiseModal(stu, classMatesOf(stu));
+};
+ACTIONS['praise-attr'] = function (el) {
+  const stu = getStudent(session.studentId); if (!stu) return;
+  syncPraiseForm();
+  forms.praise.attrId = el.getAttribute('data-attr');
+  renderPraiseModal(stu, classMatesOf(stu));
+};
+ACTIONS['praise-send'] = function () {
+  if (!session || session.role !== 'student') return;
+  const stu = getStudent(session.studentId); if (!stu) return;
+  syncPraiseForm();
+  const errEl = document.getElementById('praiseErr');
+  const toId = forms.praise.toId, attrId = forms.praise.attrId, text = String(forms.praise.text || '').trim();
+  const to = getStudent(toId);
+  const okMate = to && to.id !== stu.id && classKey(to) === classKey(stu);
+  if (!okMate) { if (errEl) errEl.textContent = '같은 반 친구를 골라 주세요. (자기 자신은 칭찬할 수 없어요)'; return; }
+  if (!attrId || !ATTR_MAP[attrId]) { if (errEl) errEl.textContent = '어떤 학습자상이 멋졌는지 골라 주세요.'; return; }
+  if (!text) { if (errEl) errEl.textContent = '짧은 칭찬 한 마디를 적어 주세요.'; return; }
+  const p = { id: uid('praise_'), studentId: to.id, fromStudentId: stu.id, fromName: stu.name, attrId: attrId, text: text, createdAt: Date.now() };
+  if (!commitEntity('praises', p.id, p)) { if (errEl) errEl.textContent = '도장을 찍지 못했어요. 다시 시도해 주세요.'; return; }
+  forms.praise = { toId: '', attrId: '', text: '' };
+  closeModal();
+  toast(to.name + '에게 👏 칭찬 도장을 찍었어요!', 'ok');
+};
+
 
 /* ═══════════════ 관리자(교사) 모드 ═══════════════ */
 'use strict';
@@ -2778,14 +3406,19 @@ function dashOverviewHtml() {
             '<canvas data-avatar="' + esc(x.s.charCode || '') + '" data-zoom="full"></canvas>' +
             '<div><div class="ir-name">' + esc(x.s.name) + ' <span class="muted" style="font-weight:600;font-size:12px;">' + esc(x.s.num) + '번</span></div>' +
             '<div class="ir-meta">' + (x.last ? '마지막 증거 ' + esc(fmtDot(x.last)) + ' · ' + daysSince(x.last) + '일 전' : '아직 올린 증거가 없어요') + '</div></div>' +
-            '<span class="ir-days">' + (x.last ? daysSince(x.last) + '일째' : '기록 없음') + '</span></div>').join('')
+            '<span class="ir-days">' + (x.last ? daysSince(x.last) + '일째' : '기록 없음') + '</span>' +
+            '<button type="button" class="btn btn-sm btn-soft ir-note-btn" data-act="note-open" data-stu="' + esc(x.s.id) + '" id="btnNote-' + esc(x.s.id) + '">💌 응원 쪽지 보내기</button></div>').join('')
           : '<div class="class-ok">🎉 이 반은 모두 최근 2주 안에 증거를 올렸어요!</div>') +
       '</div></div>';
   });
   const gf = isSchoolAdmin() && gradeOf(ui.gradeFilter) ? gradeOf(ui.gradeFilter) : '';
   if (!classes.length) blocks = '<div class="empty-box"><span class="big">👥</span>' + (gf ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요.<br><b>학생 관리</b> 탭에서 학생을 먼저 등록해 주세요.') + '</div>';
 
-  const top = gradeCardsHtml() + gradeFilterHtml('dashGradeFilter');
+  const top = gradeCardsHtml() + gradeFilterHtml('dashGradeFilter') +
+    '<div class="dash-toolbar" id="dashToolbar">' +
+      '<button type="button" class="btn btn-accent btn-sm" id="btnTvBoard" data-act="tv-open">📺 교실 TV 이달의 실천왕 보드</button>' +
+      '<button type="button" class="btn btn-soft btn-sm" id="btnExportXlsx" data-act="export-xlsx">📊 생기부·상담용 엑셀(.xlsx) 다운로드</button>' +
+    '</div>';
   return top + '<section class="card"><h3 class="card-title">📊 한눈에 보기' + (gf ? ' · ' + gf + '학년' : (isSchoolAdmin() ? ' · 전체' : ' · ' + adminGrade() + '학년')) + '</h3><div class="dash-stats">' +
       '<div class="stat-tile dash-stat"><div><div class="stat-num" id="statTotal">' + total + '</div><div class="stat-lbl">증거 신청 총 건수</div></div></div>' +
       '<div class="stat-tile accepted dash-stat"><div><div class="stat-num" id="statAccepted">' + accepted + '</div><div class="stat-lbl">증거 확인(수락) 건수</div></div></div>' +
@@ -2794,9 +3427,53 @@ function dashOverviewHtml() {
     '<section class="card" id="attrCards"><h3 class="card-title">🌱 학습자상별 신청 인원' + (gf ? ' <span class="badge badge-grade">' + gf + '학년</span>' : '') + '</h3>' +
       '<p class="card-sub" style="margin-bottom:10px;">목표를 신청한 학생 수예요. (같은 학생이 여러 목표를 세워도 한 명으로 셉니다.)</p>' +
       '<div class="attr-cards">' + attrCards + '</div></section>' +
+    attrBalanceHtml() +
     '<section class="card" id="inactiveSection"><h3 class="card-title">⏰ 2주(14일) 이상 증거 신청이 없는 학생</h3>' +
       '<p class="card-sub" style="margin-bottom:10px;">오늘 기준으로 마지막 증거가 14일 이상 지났거나, 아직 증거를 올리지 않은 학생을 학년·반별로 모았어요.</p>' +
       '<div id="inactiveByClass">' + blocks + '</div></section>';
+}
+
+/* ───────────── ⑤ 학습자상 균형 차트 (10가지 신청·완료) ───────────── */
+function attrBalanceHtml() {
+  const goals = scopeGoals();
+  const evs = scopeEvidence();
+  const rows = ATTRS.map(a => {
+    const gs = goals.filter(g => g.attrId === a.id);
+    const accepted = evs.filter(e => (e.attrId || (e.goalId && DB.goals[e.goalId] && DB.goals[e.goalId].attrId)) === a.id && e.status === 'accepted').length;
+    return { a: a, applied: gs.length, done: gs.filter(g => g.completed).length, accepted: accepted };
+  });
+  const maxA = Math.max(1, Math.max.apply(null, rows.map(r => r.applied)));
+  const maxV = Math.max.apply(null, rows.map(r => r.applied));
+  const minV = Math.min.apply(null, rows.map(r => r.applied));
+  const total = rows.reduce((s, r) => s + r.applied, 0);
+  const totalDone = rows.reduce((s, r) => s + r.done, 0);
+  const balanced = maxV === minV;
+  const items = rows.map(r => {
+    const isMax = total > 0 && !balanced && r.applied === maxV && maxV > 0;
+    const isMin = total > 0 && !balanced && r.applied === minV;
+    const aw = r.applied ? Math.max(5, Math.round(r.applied / maxA * 100)) : 0;
+    const dw = r.done ? Math.max(4, Math.round(r.done / maxA * 100)) : 0;
+    return '<div class="balance-row' + (isMax ? ' is-max' : '') + (isMin ? ' is-min' : '') + '" data-attr="' + r.a.id + '" data-applied="' + r.applied + '" data-done="' + r.done + '" data-accepted="' + r.accepted + '">' +
+      '<span class="br-emoji" style="background:' + r.a.color + '22">' + r.a.emoji + '</span>' +
+      '<span class="br-name">' + esc(r.a.ko) + '</span>' +
+      '<span class="br-bar"><i class="br-fill applied" style="width:' + aw + '%;background:' + r.a.color + '"></i>' + (dw ? '<i class="br-fill done" style="width:' + dw + '%"></i>' : '') + '</span>' +
+      '<span class="br-nums"><b>신청 ' + r.applied + '</b> · 완료 ' + r.done + '</span>' +
+      (isMax ? '<span class="br-flag many">많이</span>' : (isMin ? '<span class="br-flag few">적게</span>' : '')) +
+    '</div>';
+  }).join('');
+  let summary = '아직 신청한 목표가 없어서 균형을 볼 수 없어요.';
+  if (total > 0) {
+    const maxNames = rows.filter(r => r.applied === maxV).map(r => r.a.ko);
+    const minNames = rows.filter(r => r.applied === minV).map(r => r.a.ko);
+    summary = balanced
+      ? '10가지 학습자상에 고르게 도전하고 있어요! (모두 ' + maxV + '건)'
+      : '가장 많이 선택한 학습자상: <b>' + esc(maxNames.join(', ')) + '</b> (' + maxV + '건) · 가장 적게 선택한 학습자상: <b>' + esc(minNames.join(', ')) + '</b> (' + minV + '건)';
+  }
+  return '<section class="card" id="attrBalanceSection"><h3 class="card-title">⚖️ 10가지 학습자상 균형 차트' + (isSchoolAdmin() && gradeOf(ui.gradeFilter) ? ' <span class="badge badge-grade">' + gradeOf(ui.gradeFilter) + '학년</span>' : (isSchoolAdmin() ? ' <span class="badge badge-neutral">전체</span>' : '')) + '</h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">막대는 <b>신청한 목표 수</b>, 금색 부분은 <b>완료(메달)한 목표 수</b>예요. 어떤 학습자상에 몰려 있고 어떤 것이 비어 있는지 한눈에 보세요.</p>' +
+    '<div class="balance-legend"><span><i class="lg applied"></i>신청</span><span><i class="lg done"></i>완료(메달)</span><span class="lg-total">전체 신청 ' + total + '건 · 완료 ' + totalDone + '건</span></div>' +
+    '<div class="attr-balance-chart" id="attrBalanceChart" role="img" aria-label="10가지 학습자상별 신청·완료 막대 차트">' + items + '</div>' +
+    '<div class="balance-summary" id="attrBalanceSummary">' + summary + '</div></section>';
 }
 
 /* ───────────── ③ 학생 현황 — 증거 신청 심사 ───────────── */
@@ -2823,8 +3500,8 @@ function dashReviewHtml() {
         '<div class="ri-name">' + esc(e.name) + '</div>' +
         (e.goalTitle ? '<div class="ri-goal tiny muted">' + (e.goalType === 'grade' ? '🏫 학년' : '🌟 개인') + ' · ' + esc(e.attrName || getAttr(e.attrId).ko) + ' · ' + esc(e.goalTitle) + '</div>' : '') +
         '<div class="ri-meta">증거 날짜 ' + esc(fmtDot(e.date)) + ' · 올린 날 ' + esc(fmtDT(e.createdAt)) + '</div></div>' +
-      (evPhotoSrc(e) ? '<button type="button" class="thumb-btn ri-photo" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img src="' + esc(evPhotoSrc(e)) + '" alt="' + esc(e.name) + ' 증거 사진"></button>' : '') +
-      driveLinkHtml(e) +
+      (evPhotoSrc(e) ? '<button type="button" class="thumb-btn ri-photo" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img src="' + esc(evPhotoSrc(e)) + '" alt="' + esc(e.name) + ' 증거 사진">' + (evPhotos(e).length > 1 ? '<span class="ev-multi-count">+' + (evPhotos(e).length - 1) + '</span>' : '') + '</button>' : '') +
+      driveLinkHtml(e) + evLinkAnchorHtml(e) +
       (e.status === 'pending'
         ? '<div class="ri-actions"><button type="button" class="btn btn-primary" data-act="accept-open" data-id="' + esc(e.id) + '" id="btnAccept-' + esc(e.id) + '">✅ 수락</button>' +
           '<button type="button" class="btn btn-red-soft" data-act="reject-open" data-id="' + esc(e.id) + '" id="btnReject-' + esc(e.id) + '">↩️ 미수락</button></div>'
@@ -2838,12 +3515,14 @@ ACTIONS['accept-open'] = function (el) {
   const id = el.getAttribute('data-id');
   const e = DB.evidence[id]; if (!e) return;
   const stu = getStudent(e.studentId);
-  forms.acceptEv = id; forms.acceptEmoji = '';
+  forms.acceptEv = id; forms.acceptEmoji = ''; forms.acceptComment = '';
   openModal('<h3 class="modal-title">어떤 이모티콘을 선물할까요?</h3>' +
     '<p class="modal-sub">' + esc(stu ? stu.name : '학생') + ' · ' + esc(e.name) + '</p>' +
     '<div class="emoji-pick" id="emojiPick">' + ACCEPT_EMOJIS.map(em =>
       '<button type="button" class="emoji-btn" data-act="accept-emoji" data-emoji="' + em + '" aria-label="' + em + '">' + em + '</button>').join('') + '</div>' +
     '<p class="tiny muted">이모티콘을 고르면 학생이 로그인했을 때 크게 보여요.</p>' +
+    '<div class="field" style="margin-top:8px;"><label for="acceptComment">한 줄 칭찬 코멘트 (선택 · 칭찬 스티커북에 붙어요)</label>' +
+    '<input class="input" id="acceptComment" data-bind="acceptComment" maxlength="80" placeholder="예: 스스로 질문을 찾아보는 모습이 정말 멋졌어요!"></div>' +
     '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
     '<button type="button" class="btn btn-primary" data-act="accept-confirm" id="btnAcceptConfirm" disabled>수락 확정</button></div>');
 };
@@ -2854,10 +3533,12 @@ ACTIONS['accept-emoji'] = function (el) {
 };
 ACTIONS['accept-confirm'] = function () {
   const e = DB.evidence[forms.acceptEv]; if (!e || !forms.acceptEmoji) return;
-  const upd = Object.assign({}, e, { status: 'accepted', emoji: forms.acceptEmoji, reason: '', reviewedAt: Date.now(), seen: false });
+  const inp = document.getElementById('acceptComment');
+  const comment = String(inp ? inp.value : (forms.acceptComment || '')).trim();
+  const upd = Object.assign({}, e, { status: 'accepted', emoji: forms.acceptEmoji, praiseComment: comment, reason: '', reviewedAt: Date.now(), seen: false });
   if (!commitEntity('evidence', e.id, upd)) return;
   const em = forms.acceptEmoji;
-  forms.acceptEv = null; forms.acceptEmoji = '';
+  forms.acceptEv = null; forms.acceptEmoji = ''; forms.acceptComment = '';
   closeModal();
   render();
   toast('수락했어요 ' + em, 'ok');
@@ -2952,7 +3633,8 @@ function pfDetailHtml(stu) {
           '<div class="pf-meta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 아이디 ' + esc(stu.username) + '</div>' +
           '<div class="pf-chips"><span class="pf-chip">🌱 목표 ' + goals.length + '개</span>' + (doneCount ? '<span class="pf-chip done">🏁 완료 ' + doneCount + '개</span>' : '') + '<span class="pf-chip">📸 증거 ' + st.total + '건</span>' +
             '<span class="pf-chip accepted">✅ 수락 ' + st.accepted + '건</span>' + (st.pending ? '<span class="pf-chip pending">⏳ 대기 ' + st.pending + '건</span>' : '') +
-            '<span class="pf-chip">🌡️ 온도 ' + temp + '°C</span></div></div></div>' +
+            '<span class="pf-chip">🌡️ 온도 ' + temp + '°C</span></div></div>' +
+        '<div class="pf-head-actions"><button type="button" class="btn btn-sm btn-gold" id="btnPfCertificate" data-act="cert-open" data-stu="' + esc(stu.id) + '">🎓 수료증 보기/인쇄</button></div></div>' +
     '</section>' +
     '<section class="card" style="margin-top:10px;"><div class="seg seg-wrap" id="pfGoalTabs">' +
       '<button type="button" class="' + (kind === 'grade' ? 'sel' : '') + '" data-act="pf-goal-kind" data-pkind="grade">🏫 학년 목표 (' + goals.filter(g => g.kind === 'grade').length + ')</button>' +
@@ -2960,7 +3642,37 @@ function pfDetailHtml(stu) {
     '</div>' + goalCards + '</section>' +
     '<section class="card" style="margin-top:10px;"><h3 class="card-title">📸 실천 증거 목록</h3>' +
       evidenceTableHtml(evs, { tableId: 'pfEvTable', empty: '아직 올린 실천 증거가 없어요.' }) + '</section>' +
-    '<section class="card" style="margin-top:10px;"><h3 class="card-title">✍️ 성찰하기</h3>' + reflectCards + '</section>';
+    '<section class="card" style="margin-top:10px;"><h3 class="card-title">✍️ 성찰하기</h3>' + reflectCards + '</section>' +
+    pfPraiseSectionHtml(stu) + pfNoteSectionHtml(stu);
+}
+function pfPraiseSectionHtml(stu) {
+  const list = getReceivedPraises(stu.id);
+  const rows = list.length ? list.map(p => {
+    const a = getAttr(p.attrId);
+    return '<div class="pf-praise-row" data-praise="' + esc(p.id) + '">' +
+      '<span class="fp-emoji">' + a.emoji + '</span>' +
+      '<div class="pf-praise-body"><div class="fp-from">👏 ' + esc(p.fromName || '친구') + ' <span class="fp-attr">' + esc(a.ko) + '</span> <span class="tiny muted">' + esc(fmtDot(fmtDateStr(p.createdAt))) + '</span></div>' +
+      '<div class="fp-text">' + esc(p.text || '') + '</div></div>' +
+      '<button type="button" class="btn btn-sm btn-red-soft" data-act="praise-del" data-id="' + esc(p.id) + '">🗑 삭제</button></div>';
+  }).join('') : '<div class="empty-box">받은 친구 칭찬 도장이 아직 없어요.</div>';
+  return '<section class="card" id="pfPraiseSection" style="margin-top:10px;"><h3 class="card-title">👏 친구 칭찬 도장 <span class="badge badge-neutral">' + list.length + '개</span></h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">같은 반 친구가 찍어 준 칭찬 도장이에요. 부적절한 도장은 삭제할 수 있어요.</p>' + rows + '</section>';
+}
+ACTIONS['praise-del'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const id = el.getAttribute('data-id');
+  const p = DB.praises ? DB.praises[id] : null; if (!p) return;
+  const upd = Object.assign({}, p, { deleted: true });
+  if (!commitEntity('praises', id, upd)) return;
+  render();
+  toast('친구 칭찬 도장을 삭제했어요', 'ok');
+};
+function pfNoteSectionHtml(stu) {
+  const list = getNotesOf(stu.id);
+  if (!list.length) return '';
+  const rows = list.slice(0, 5).map(n => '<div class="pf-note-row" data-note="' + esc(n.id) + '">💌 ' + esc(n.message) +
+    ' <span class="tiny muted">' + esc(fmtDT(n.createdAt)) + ' · ' + (n.read ? '읽음' : '아직 안 읽음') + '</span></div>').join('');
+  return '<section class="card" id="pfNoteSection" style="margin-top:10px;"><h3 class="card-title">💌 보낸 응원 쪽지 <span class="badge badge-neutral">' + list.length + '개</span></h3>' + rows + '</section>';
 }
 
 /* ───────────── ① 학생 관리 ───────────── */
@@ -3298,7 +4010,7 @@ ACTIONS['attr-save'] = function () {
 
 /* ───────────── 설정 ───────────── */
 const GAS_CODE = [
-  '/** IB 학습자상 포트폴리오 — 증거 사진·내용을 구글 드라이브에 자동 저장 (Google Apps Script) */',
+  '/** IB 학습자상 포트폴리오 — 증거 사진(여러 장)·내용을 구글 드라이브에 자동 저장 (Google Apps Script) */',
   'var ROOT_FOLDER_NAME = "IB 학습자상 포트폴리오";',
   '',
   'function doPost(e) {',
@@ -3318,7 +4030,7 @@ const GAS_CODE = [
   '    if (goalTypeLabel) goalFolder = getOrCreate_(goalFolder, goalTypeLabel);',
   '    if (attrName) goalFolder = getOrCreate_(goalFolder, attrName);',
   '',
-  '    // 같은 학습자상 폴더에 이미 있는 증거사진*.jpg / 증거내용*.txt 파일 개수·마지막 번호를 보고 다음 번호 N을 구한다',
+  '    // 같은 학습자상 폴더에 이미 있는 증거사진*.jpg / 증거내용*.txt 파일에서 다음 번호 N을 구한다',
   '    var nextNo = 1;',
   '    var fileCount = 0;',
   '    var used = {};',
@@ -3333,21 +4045,30 @@ const GAS_CODE = [
   '      }',
   '    }',
   '    if (fileCount + 1 > nextNo) nextNo = fileCount + 1;',
-  '    while (used["증거사진" + nextNo + ".jpg"] || used["증거내용" + nextNo + ".txt"]) nextNo++;',
-  '    var photoName = "증거사진" + nextNo + ".jpg";',
+  '    while (used["증거사진" + nextNo + ".jpg"] || used["증거사진" + nextNo + "-1.jpg"] || used["증거내용" + nextNo + ".txt"]) nextNo++;',
   '    var textName = "증거내용" + nextNo + ".txt";',
   '',
-  '    var photoDriveUrl = "";',
+  '    // 사진: 1장이면 증거사진{N}.jpg, 여러 장이면 증거사진{N}-1.jpg, 증거사진{N}-2.jpg … (최대 5장)',
+  '    var photos = [];',
+  '    if (Array.isArray(data.photosBase64) && data.photosBase64.length) photos = data.photosBase64.slice(0, 5);',
+  '    else if (data.photoBase64) photos = [data.photoBase64];',
+  '    var photoNames = [];',
+  '    var photoUrls = [];',
   '    var driveFileUrl = "";',
-  '    if (data.photoBase64) {',
-  '      var parts = String(data.photoBase64).split(",");',
+  '    for (var i = 0; i < photos.length; i++) {',
+  '      var base = String(photos[i] || "");',
+  '      if (!base) continue;',
+  '      var parts = base.split(",");',
   '      var mime = (parts[0].match(/data:([^;]+);/) || [])[1] || "image/jpeg";',
   '      var bytes = Utilities.base64Decode(parts.length > 1 ? parts[1] : parts[0]);',
+  '      var photoName = photos.length > 1 ? ("증거사진" + nextNo + "-" + (i + 1) + ".jpg") : ("증거사진" + nextNo + ".jpg");',
   '      var photoFile = goalFolder.createFile(Utilities.newBlob(bytes, mime, photoName));',
   '      photoFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
-  '      photoDriveUrl = "https://drive.google.com/thumbnail?id=" + photoFile.getId() + "&sz=w1200";',
-  '      driveFileUrl = photoFile.getUrl();',
+  '      photoUrls.push("https://drive.google.com/thumbnail?id=" + photoFile.getId() + "&sz=w1200");',
+  '      photoNames.push(photoName);',
+  '      if (!driveFileUrl) driveFileUrl = photoFile.getUrl();',
   '    }',
+  '    var photoDriveUrl = photoUrls.length ? photoUrls[0] : "";',
   '',
   '    var lines = [',
   '      "학생: " + data.grade + "학년 " + data.classNum + "반 " + data.number + "번 " + data.name,',
@@ -3356,19 +4077,26 @@ const GAS_CODE = [
   '      "목표 구분: " + goalTypeLabel,',
   '      "학습자상: " + attrName,',
   '      "목표: " + (data.goalTitle || ""),',
-  '      "사진 링크: " + photoDriveUrl',
+  '      "발표·링크: " + (data.linkUrl || "")',
   '    ];',
+  '    if (photoUrls.length) {',
+  '      for (var j = 0; j < photoUrls.length; j++) lines.push("사진 링크(" + (photoNames[j] || ("사진" + (j + 1))) + "): " + photoUrls[j]);',
+  '    } else {',
+  '      lines.push("사진 링크: ");',
+  '    }',
   '    var textFile = goalFolder.createFile(textName, lines.join("\\n"), MimeType.PLAIN_TEXT);',
   '    textFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
   '    if (!driveFileUrl) driveFileUrl = textFile.getUrl();',
   '',
   '    return jsonOut_({',
   '      ok: true,',
+  '      photoDriveUrls: photoUrls,',
   '      photoDriveUrl: photoDriveUrl,',
   '      driveFileUrl: driveFileUrl,',
   '      folderUrl: goalFolder.getUrl(),',
   '      number: nextNo,',
-  '      photoName: photoName,',
+  '      photoNames: photoNames,',
+  '      photoName: photoNames[0] || "",',
   '      textName: textName,',
   '      message: "저장 완료"',
   '    });',
@@ -3390,9 +4118,11 @@ const GAS_CODE = [
 function adminDriveCardHtml() {
   const url = getDriveWebhookUrl();
   const isSet = !!url;
+  const isDefault = driveUrlIsDefault();
   const miniNote = !IS_WEB
     ? '<div class="drive-notice" id="driveMiniNotice">⚠️ 지금은 미니앱 화면이에요. 미니앱에서는 외부 인터넷 연결(fetch)이 차단되어 <b>자동 업로드가 작동하지 않아요.</b> 아래 주소를 저장해 두어도 실제 구글 드라이브 자동 저장은 <b>웹용 호스팅 주소</b>(output/ib-learner-portfolio-web/index.html을 올린 곳)에서 열었을 때 동작합니다.</div>'
-    : '<div class="drive-notice info" id="driveWebNotice">✅ 웹용 호스팅에서 동작하는 기능이에요. 주소를 저장하면 학생이 증거를 올릴 때 학생의 구글 로그인 없이 선생님 드라이브에 자동 저장됩니다.</div>';
+    : '<div class="drive-notice info" id="driveWebNotice">✅ 웹용 호스팅에서 동작하는 기능이에요. 기본 주소가 내장되어 있어 아무것도 넣지 않아도 선생님 드라이브에 자동 저장됩니다. 다른 주소로 바꿀 수도 있고, 비워 두면 사진은 이 기기에만 저장됩니다.</div>';
+  const statusText = isDefault ? '✅ 기본 주소가 자동 적용되어 있어요' : (isSet ? '✅ 주소가 저장되어 있어요' : '아직 주소가 없어요 (사진은 이 기기에 저장)');
   return '<section class="card" id="driveCard"><h3 class="card-title">📁 구글 드라이브 사진·증거 저장 설정</h3>' +
     '<p class="card-sub" style="margin-bottom:8px;">학생이 실천 증거를 올리면 사진과 내용을 선생님 구글 드라이브의 <b>IB 학습자상 포트폴리오 / {학년}학년 {반}반 / {번호}번 {이름} / {개인 또는 학년} / {학습자상 이름}</b> 폴더에 <b>증거사진1.jpg, 증거내용1.txt</b>처럼 번호를 붙여 자동 저장해요. (같은 폴더에 쌓일수록 번호가 1, 2, 3…으로 올라가요) 학생은 따로 구글 로그인을 하지 않아도 됩니다.</p>' +
     miniNote +
@@ -3401,7 +4131,8 @@ function adminDriveCardHtml() {
     '<div class="row" style="margin-top:8px;">' +
       '<button type="button" class="btn btn-primary btn-sm" data-act="set-drive-save" id="btnSetDriveSave">💾 저장</button>' +
       '<button type="button" class="btn btn-soft btn-sm" data-act="drive-test" id="btnDriveTest">🔗 연결 테스트</button>' +
-      '<span class="drive-status-text" id="driveStatusText">' + (isSet ? '✅ 주소가 저장되어 있어요' : '아직 주소가 없어요 (사진은 이 기기에 저장)') + '</span>' +
+      (IS_WEB ? '<button type="button" class="btn btn-soft btn-sm" data-act="set-drive-default" id="btnSetDriveDefault">↺ 기본 주소</button>' : '') +
+      '<span class="drive-status-text" id="driveStatusText">' + statusText + '</span>' +
     '</div>' +
     '<div class="drive-status-text" id="driveStatus" style="margin-top:6px;"></div>' +
     '<ol class="drive-steps" id="driveSteps">' +
@@ -3421,29 +4152,24 @@ function adminSettingsHtml() {
   const s = forms.set || {};
   if (!isSchoolAdmin()) {
     const g = adminGrade();
-    const driveSet = !!getDriveWebhookUrl();
     return '<section class="card" id="gradePwCard"><h3 class="card-title">🔐 ' + g + '학년 관리자 비밀번호 변경</h3>' +
         '<p class="card-sub" style="margin-bottom:8px;">처음 비밀번호는 <b>1234</b>예요. ' + g + '학년 선생님만 아는 번호로 바꿔 주세요.</p>' +
         '<div class="row"><div class="field grow"><label for="newGradePw">새 비밀번호</label><input class="input" id="newGradePw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="새 비밀번호"></div>' +
         '<div class="field grow"><label for="newGradePw2">새 비밀번호 한 번 더</label><input class="input" id="newGradePw2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="다시 입력"></div></div>' +
         '<div class="err-text" id="gradePwErr" style="margin-top:6px;"></div>' +
         '<button type="button" class="btn btn-accent btn-sm" data-act="grade-pw-change" id="btnGradePwSaveSelf">비밀번호 바꾸기</button></section>' +
-      '<section class="card" id="schoolOnlyNotice"><h3 class="card-title">🏫 학교 공통 설정</h3>' +
-        '<p class="card-sub" style="margin-bottom:8px;">구글 드라이브 저장, 여러 기기 연결(Firebase), 전체 데이터 초기화는 <b>학교 전체 관리자</b>만 바꿀 수 있어요.</p>' +
-        '<div class="school-only-list">' +
-          '<div><span>📁 구글 드라이브 저장</span><b>' + (driveSet ? '설정됨' : '설정 안 함') + '</b></div>' +
-          (IS_WEB ? '<div><span>☁️ 여러 기기 연결(Firebase)</span><b>' + (getCloudUrl() ? '연결됨' : '설정 안 함') + '</b></div>' : '') +
-          '<div><span>🗂️ 전체 데이터 초기화</span><b>학교 전체 관리자 전용</b></div>' +
-        '</div></section>';
+      '<section class="card" id="schoolOnlyNotice"><p class="card-sub" style="margin:0;">🔒 구글 드라이브·여러 기기 연결·전체 초기화 같은 학교 공통 설정은 <b>학교 전체 관리자</b>만 바꿀 수 있어요.</p></section>';
   }
   const cloudPart = IS_WEB ? (
     '<section class="card" id="cloudCard"><h3 class="card-title">☁️ 여러 기기 실시간 동기화 (Firebase)</h3>' +
-      '<p class="card-sub" style="margin-bottom:8px;">Firebase Realtime Database 주소를 넣으면 학생 패드와 교사 PC가 같은 기록을 실시간으로 주고받아요. 비워 두면 이 기기의 브라우저에만 저장됩니다.</p>' +
+      '<p class="card-sub" style="margin-bottom:8px;">기본 Firebase 주소가 내장되어 있어 아무것도 넣지 않아도 학생 패드와 교사 PC가 같은 기록을 실시간으로 주고받아요. 다른 주소로 바꿀 수도 있고, 비워서 이 기기의 브라우저에만 저장하게 할 수도 있어요.</p>' +
       '<div class="field"><label for="setCloudUrl">Firebase Realtime Database URL</label>' +
-      '<input class="input" id="setCloudUrl" type="url" inputmode="url" placeholder="https://내프로젝트-default-rtdb.asia-southeast1.firebasedatabase.app" value="' + esc(getCloudUrl()) + '"></div>' +
+      '<input class="input" id="setCloudUrl" type="url" inputmode="url" placeholder="' + esc(DEFAULT_CLOUD_URL) + '" value="' + esc(getCloudUrl()) + '"></div>' +
       '<div class="row" style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" data-act="set-cloud-save" id="btnSetCloudSave">저장하고 연결</button>' +
       '<button type="button" class="btn btn-sm btn-soft" data-act="sync-now" id="btnSyncNow">🔄 지금 동기화</button>' +
-      '<span class="tiny muted" id="syncStatusText"></span></div></section>'
+      '<button type="button" class="btn btn-sm btn-soft" data-act="set-cloud-default" id="btnSetCloudDefault">↺ 기본 주소</button>' +
+      '<span class="tiny muted" id="syncStatusText"></span></div>' +
+      '<p class="tiny muted" id="cloudDefaultNote" style="margin-top:6px;">기본 주소: <code>' + esc(DEFAULT_CLOUD_URL) + '</code></p></section>'
   ) : '';
   const gradePwInputs = GRADES.map(g =>
     '<div class="field"><label for="gradePw' + g + '">' + g + '학년 관리자</label>' +
@@ -3466,15 +4192,27 @@ function adminSettingsHtml() {
       '<button type="button" class="btn btn-danger btn-sm" data-act="reset-all" id="btnResetAll">⚠️ 전체 데이터 초기화</button></section>';
 }
 ACTIONS['set-drive-save'] = function () {
+  if (!isSchoolAdmin()) return;
   const inp = document.getElementById('setDriveUrl');
   const clean = normDriveUrl(inp ? inp.value : '');
   if (clean && !/^https:\/\/\S+$/i.test(clean)) { toast('https:// 로 시작하는 웹 앱 URL을 넣어 주세요', 'err'); return; }
   DB.settings.driveWebhookUrl = clean;
+  DB.settings.driveWebhookUrlCleared = !clean;
   if (!commitSettings()) return;
   render();
   const st = document.getElementById('driveStatus');
-  if (st) { st.className = 'drive-status-text ok'; st.textContent = clean ? '저장됨 · ' + fmtHM(Date.now()) : ''; }
+  if (st) { st.className = 'drive-status-text ok'; st.textContent = clean ? '저장됨 · ' + fmtHM(Date.now()) : (IS_WEB ? '주소를 비웠어요 · 사진은 이 기기에 저장' : ''); }
   toast(clean ? '구글 드라이브 웹 앱 주소를 저장했어요' : '구글 드라이브 주소를 지웠어요', 'ok');
+};
+ACTIONS['set-drive-default'] = function () {
+  if (!isSchoolAdmin()) return;
+  delete DB.settings.driveWebhookUrl;
+  delete DB.settings.driveWebhookUrlCleared;
+  if (!commitSettings()) return;
+  render();
+  const st = document.getElementById('driveStatus');
+  if (st) { st.className = 'drive-status-text ok'; st.textContent = '기본 주소로 되돌렸어요 · ' + fmtHM(Date.now()); }
+  toast('구글 드라이브 기본 주소로 되돌렸어요', 'ok');
 };
 ACTIONS['drive-test'] = async function () {
   const inp = document.getElementById('setDriveUrl');
@@ -3520,11 +4258,18 @@ ACTIONS['drive-code-copy'] = function () {
   toast(text, 'ok');
 };
 ACTIONS['set-cloud-save'] = function () {
+  if (!isSchoolAdmin()) return;
   const inp = document.getElementById('setCloudUrl');
   const clean = saveCloudUrl(inp ? inp.value : '');
   setSyncStatus(clean ? 'syncing' : 'local');
   if (clean) cloudPullOnce(true);
   toast(clean ? '여러 기기 연결을 시작했어요' : '로컬 저장 모드로 바꿨어요', 'ok');
+};
+ACTIONS['set-cloud-default'] = function () {
+  if (!isSchoolAdmin()) return;
+  const url = resetCloudUrlDefault();
+  render();
+  toast(url ? '기본 Firebase 주소로 되돌렸어요' : '기본 주소를 불러오지 못했어요', url ? 'ok' : 'err');
 };
 ACTIONS['admin-pw-save'] = function () {
   if (!isSchoolAdmin()) return;
@@ -3583,6 +4328,222 @@ ACTIONS['reset-all'] = function () {
     render();
     toast('모든 데이터를 지웠어요', 'ok');
   }, true);
+};
+
+/* ───────────── ⑥ 선생님 응원 쪽지 (2주 미신청 학생) ───────────── */
+ACTIONS['note-open'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const stu = getStudent(el.getAttribute('data-stu')); if (!stu) return;
+  forms.note = { stuId: stu.id, message: defaultNoteMessage(stu) };
+  openModal('<h3 class="modal-title">💌 ' + esc(stu.name) + '에게 응원 쪽지 보내기</h3>' +
+    '<p class="modal-sub">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 학생이 다음에 로그인하면 쪽지 팝업이 뜨고, 확인을 누르면 읽음 처리돼요.</p>' +
+    '<div class="field"><label for="noteMessage">쪽지 내용</label><textarea class="textarea" id="noteMessage" maxlength="200">' + esc(forms.note.message) + '</textarea></div>' +
+    '<div class="err-text" id="noteErr"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
+    '<button type="button" class="btn btn-soft" data-act="note-send-default" id="btnNoteDefault">기본 문구로 바로 보내기</button>' +
+    '<button type="button" class="btn btn-primary" data-act="note-send" id="btnNoteSend">💌 쪽지 보내기</button></div>');
+};
+function sendNoteTo(stuId, message) {
+  const stu = getStudent(stuId); if (!stu) return false;
+  const msg = String(message || '').trim();
+  if (!msg) return false;
+  const n = { id: uid('note_'), studentId: stu.id, message: msg, createdAt: Date.now(), read: false, readAt: 0 };
+  return commitEntity('notes', n.id, n);
+}
+ACTIONS['note-send'] = function () {
+  if (!session || session.role !== 'admin' || !forms.note) return;
+  const ta = document.getElementById('noteMessage');
+  const msg = String(ta ? ta.value : (forms.note.message || '')).trim();
+  const errEl = document.getElementById('noteErr');
+  if (!msg) { if (errEl) errEl.textContent = '보낼 쪽지 내용을 적어 주세요.'; return; }
+  const stu = getStudent(forms.note.stuId);
+  if (!sendNoteTo(forms.note.stuId, msg)) return;
+  forms.note = null; closeModal(); render();
+  toast('💌 ' + (stu ? stu.name : '학생') + '에게 응원 쪽지를 보냈어요', 'ok');
+};
+ACTIONS['note-send-default'] = function () {
+  if (!session || session.role !== 'admin' || !forms.note) return;
+  const stu = getStudent(forms.note.stuId);
+  if (!sendNoteTo(forms.note.stuId, defaultNoteMessage(stu))) return;
+  forms.note = null; closeModal(); render();
+  toast('💌 ' + (stu ? stu.name : '학생') + '에게 기본 응원 쪽지를 보냈어요', 'ok');
+};
+
+/* ───────────── ⑦ 생기부·상담용 요약 엑셀(.xlsx) — 외부 CDN 없는 순수 JS OOXML ───────────── */
+const CRC32_TABLE = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[i] = c >>> 0; } return t; })();
+function crc32Bytes(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function xmlEsc(v) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+}
+function xlsxColLetter(n) { let s = ''; n = Number(n) + 1; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const parts = []; const central = []; let offset = 0;
+  const DOS_DATE = ((2026 - 1980) << 9) | (12 << 5) | 19;
+  const w16 = (arr, v) => { arr.push(v & 255, (v >>> 8) & 255); };
+  const w32 = (arr, v) => { arr.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); };
+  files.forEach(f => {
+    const nm = enc.encode(f.name); const data = f.data; const crc = crc32Bytes(data); const sz = data.length;
+    const lh = []; w32(lh, 0x04034b50); w16(lh, 20); w16(lh, 0x0800); w16(lh, 0); w16(lh, 0); w16(lh, DOS_DATE); w32(lh, crc); w32(lh, sz); w32(lh, sz); w16(lh, nm.length); w16(lh, 0);
+    parts.push(new Uint8Array(lh), nm, data);
+    const ch = []; w32(ch, 0x02014b50); w16(ch, 20); w16(ch, 20); w16(ch, 0x0800); w16(ch, 0); w16(ch, 0); w16(ch, DOS_DATE); w32(ch, crc); w32(ch, sz); w32(ch, sz); w16(ch, nm.length); w16(ch, 0); w16(ch, 0); w16(ch, 0); w16(ch, 0); w32(ch, 0); w32(ch, offset);
+    central.push(new Uint8Array(ch), nm);
+    offset += lh.length + nm.length + sz;
+  });
+  let cdSize = 0; central.forEach(c => { cdSize += c.length; });
+  const end = []; w32(end, 0x06054b50); w16(end, 0); w16(end, 0); w16(end, files.length); w16(end, files.length); w32(end, cdSize); w32(end, offset); w16(end, 0);
+  const out = new Uint8Array(offset + cdSize + end.length); let p = 0;
+  parts.concat(central, [new Uint8Array(end)]).forEach(c => { out.set(c, p); p += c.length; });
+  return out;
+}
+function xlsxWorksheet(rows, ncols) {
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="' + Math.max(1, ncols || 1) + '" width="9" customWidth="1"/></cols><sheetData>';
+  rows.forEach((row, r) => {
+    x += '<row r="' + (r + 1) + '">';
+    row.forEach((val, c) => {
+      x += '<c r="' + xlsxColLetter(c) + (r + 1) + '" t="inlineStr"' + (r === 0 ? ' s="1"' : '') + '><is><t xml:space="preserve">' + xmlEsc(val) + '</t></is></c>';
+    });
+    x += '</row>';
+  });
+  return x + '</sheetData></worksheet>';
+}
+function buildXlsxBytes(sheets) {
+  const n = sheets.length;
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const ct = head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  const rels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const wb = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map((s, i) => '<sheet name="' + xmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>';
+  const wbRels = head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') +
+    '<Relationship Id="rId' + (n + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  const styles = head + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>';
+  const enc = new TextEncoder();
+  const files = [
+    { name: '[Content_Types].xml', data: enc.encode(ct) },
+    { name: '_rels/.rels', data: enc.encode(rels) },
+    { name: 'xl/workbook.xml', data: enc.encode(wb) },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(wbRels) },
+    { name: 'xl/styles.xml', data: enc.encode(styles) }
+  ];
+  sheets.forEach((s, i) => files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: enc.encode(xlsxWorksheet(s.rows, s.cols || 1)) }));
+  return zipStore(files);
+}
+function buildExportSheets() {
+  const students = scopeStudents();
+  const header = ['학년', '반', '번호', '이름', '도전 학습자상', '목표', '신청 이유', '실천 방법', '실천 기간', '수락 증거 수', '수락 증거 요약', '성찰 1', '성찰 2', '성찰 3'];
+  const rows = [header];
+  const evRows = [['학년', '반', '번호', '이름', '증거 날짜', '증거 이름', '학습자상', '목표', '사진·링크']];
+  students.forEach(s => {
+    const goals = getGoalsOf(s.id);
+    const evs = getEvidenceOf(s.id);
+    const acc = evs.filter(e => e.status === 'accepted');
+    const attrs = []; const seen = {};
+    goals.forEach(g => { const a = getAttr(g.attrId); if (!seen[g.attrId]) { seen[g.attrId] = true; attrs.push(a.emoji + ' ' + a.ko + (g.completed ? '(메달)' : '(진행 중)')); } });
+    const ref = getReflection(s.id);
+    const q = k => (ref[k] && ref[k].text) ? String(ref[k].text).trim() : '';
+    rows.push([
+      s.grade, s.classNum, s.num, s.name,
+      attrs.join(', '),
+      goals.map(g => '[' + (g.kind === 'grade' ? '학년' : '개인') + '] ' + (g.goalText || '')).join('\n'),
+      goals.map(g => (g.reason || '')).filter(Boolean).join('\n'),
+      goals.map(g => (g.methods || '')).filter(Boolean).join('\n'),
+      goals.map(g => fmtDot(g.start) + ' ~ ' + fmtDot(g.end)).join('\n'),
+      String(acc.length),
+      acc.map(e => fmtDot(e.date) + ' ' + (e.name || '')).join('\n'),
+      q('q1'), q('q2'), q('q3')
+    ]);
+    acc.forEach(e => evRows.push([s.grade, s.classNum, s.num, s.name, fmtDot(e.date), e.name || '', e.attrName || getAttr(e.attrId).ko, e.goalTitle || '', evLinkUrl(e)]));
+  });
+  return [{ name: '학생 요약', rows: rows, cols: header.length }, { name: '수락 증거 목록', rows: evRows, cols: 9 }];
+}
+ACTIONS['export-xlsx'] = function () {
+  if (!session || session.role !== 'admin') return;
+  const sheets = buildExportSheets();
+  const bytes = buildXlsxBytes(sheets);
+  const fname = 'IB_학습자상_생기부상담요약_' + todayStr() + '.xlsx';
+  window.__lastXlsx = { name: fname, size: bytes.length, sheets: sheets.map(s => ({ name: s.name, rows: s.rows.length })) };
+  try {
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fname; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+  } catch (e) {}
+  toast('📊 생기부·상담용 엑셀 파일을 만들었어요 (' + (sheets[0].rows.length - 1) + '명)', 'ok');
+};
+
+/* ───────────── ⑧ 교실 TV용 이달의 실천왕 보드 ───────────── */
+function tvBoardData() {
+  const students = scopeStudents();
+  const ym = monthKeyNow();
+  const evs = scopeEvidence().filter(e => e.status === 'accepted' && String(e.date || '').slice(0, 7) === ym);
+  const countBy = {};
+  evs.forEach(e => { countBy[e.studentId] = (countBy[e.studentId] || 0) + 1; });
+  const medalBy = {};
+  students.forEach(s => { medalBy[s.id] = getGoalsOf(s.id).filter(g => g.completed).length; });
+  const rank = students.map(s => ({ s: s, n: countBy[s.id] || 0, medals: medalBy[s.id] || 0 }))
+    .filter(x => x.n > 0)
+    .sort((a, b) => (b.n - a.n) || (b.medals - a.medals) || (Number(a.s.num) - Number(b.s.num)) || String(a.s.name).localeCompare(String(b.s.name), 'ko'));
+  const classes = scopeClasses().map(c => {
+    const cs = students.filter(s => classKey(s) === c.key);
+    let medals = 0, monthEv = 0;
+    cs.forEach(s => { medals += medalBy[s.id] || 0; monthEv += countBy[s.id] || 0; });
+    return { c: c, medals: medals, monthEv: monthEv, students: cs.length };
+  });
+  return { rank: rank, classes: classes, monthEv: evs.length };
+}
+function tvBoardHtml() {
+  const d = tvBoardData();
+  const now = new Date();
+  const ym = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월';
+  const sc = isSchoolAdmin() ? (gradeOf(ui.gradeFilter) ? gradeOf(ui.gradeFilter) + '학년' : '전체') : adminGrade() + '학년';
+  const top = d.rank.slice(0, 3);
+  const rest = d.rank.slice(3, 10);
+  const podium = top.length ? '<div class="tv-podium" id="tvPodium">' + top.map((x, i) =>
+    '<div class="tv-champ rank' + (i + 1) + '" data-stu="' + esc(x.s.id) + '">' +
+      '<div class="tv-crown">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉') + '</div>' +
+      '<div class="tv-avatar"><canvas data-avatar="' + esc(x.s.charCode || '') + '" data-zoom="full"></canvas></div>' +
+      '<div class="tv-name">' + esc(x.s.name) + '</div>' +
+      '<div class="tv-class">' + esc(classLabel(x.s)) + ' ' + esc(x.s.num) + '번</div>' +
+      '<div class="tv-count">✅ ' + x.n + '건</div>' +
+      '<div class="tv-medals">🏅 메달 ' + x.medals + '개</div>' +
+    '</div>').join('') + '</div>' : '<div class="tv-empty" id="tvPodium">이번 달 아직 수락된 실천 증거가 없어요. 첫 번째 실천왕을 기다려요! 🌱</div>';
+  const restHtml = rest.length ? '<div class="tv-rest" id="tvRanking">' + rest.map((x, i) =>
+    '<div class="tv-rank-item" data-stu="' + esc(x.s.id) + '"><span class="tv-rank-no">' + (i + 4) + '위</span>' +
+      '<canvas data-avatar="' + esc(x.s.charCode || '') + '" data-zoom="full"></canvas>' +
+      '<span class="tv-rank-name">' + esc(x.s.name) + '</span><span class="tv-rank-class">' + esc(classLabel(x.s)) + ' ' + esc(x.s.num) + '번</span>' +
+      '<span class="tv-rank-count">✅ ' + x.n + '건</span><span class="tv-rank-medal">🏅 ' + x.medals + '</span></div>').join('') + '</div>' : '';
+  const classes = d.classes.length ? '<div class="tv-classes" id="tvClassMedals">' + d.classes.map(c =>
+    '<div class="tv-class-card" data-class="' + esc(c.c.key) + '"><div class="tv-class-name">' + esc(c.c.label) + '</div>' +
+      '<div class="tv-class-num">🏅 메달 <b>' + c.medals + '</b>개</div>' +
+      '<div class="tv-class-sub">이번 달 수락 ' + c.monthEv + '건 · 학생 ' + c.students + '명</div></div>').join('') + '</div>' : '';
+  return '<div class="tv-board" id="tvBoard" role="dialog" aria-label="이달의 실천왕 보드">' +
+    '<div class="tv-head"><div class="tv-title">📺 이달의 실천왕 <span>' + ym + ' · ' + esc(sc) + '</span></div>' +
+    '<button type="button" class="btn btn-sm tv-close-btn no-print" data-act="tv-close" id="btnTvClose">✕ 닫기</button></div>' +
+    '<div class="tv-month-total">이번 달 수락된 실천 증거 <b id="tvMonthTotal">' + d.monthEv + '건</b></div>' +
+    podium + restHtml +
+    '<div class="tv-section-title">🏫 반별 메달 현황</div>' + classes +
+    '</div>';
+}
+function refreshTvBoard() {
+  let root = document.getElementById('tvBoardRoot');
+  if (!root) { root = document.createElement('div'); root.id = 'tvBoardRoot'; document.body.appendChild(root); }
+  root.innerHTML = tvBoardHtml();
+  paintAvatars();
+}
+ACTIONS['tv-open'] = function () {
+  if (!session || session.role !== 'admin') return;
+  refreshTvBoard();
+  try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) { const p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+};
+ACTIONS['tv-close'] = function () {
+  const root = document.getElementById('tvBoardRoot');
+  if (root) root.innerHTML = '';
+  try { if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
 };
 
 boot();
