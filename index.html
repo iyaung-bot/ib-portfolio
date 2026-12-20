@@ -2353,6 +2353,299 @@ html[data-theme="neobrutalism"] .hero-mascot { background: #FFFFFF; border: 2px 
   .tv-corner-cheer .brand-mascots { height: 52px; }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   v5 — 학생 5종 · 교사 7종 고도화 스타일
+   (모든 색은 테마 변수 사용 · 인쇄 리포트만 흰 종이 고정색)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 🐣 성장 단계 & 배지 ── */
+.hero-growth { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); color: #fff; max-width: 100%; }
+.hero-growth .hg-emoji { font-size: 26px; line-height: 1; flex: none; }
+.hero-growth .hg-txt { display: flex; flex-direction: column; min-width: 0; }
+.hero-growth .hg-txt b { font-size: 13.5px; font-weight: 800; }
+.hero-growth .hg-txt small { font-size: 11.5px; opacity: 0.85; font-weight: 600; }
+html[data-theme="vercel_mono"] .hero-growth,
+html[data-theme="notion_editorial"] .hero-growth { background: rgba(0, 0, 0, 0.08); }
+.growth-chip { white-space: nowrap; }
+.growth-now { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.card-title .growth-now { margin-left: 8px; }
+.growth-steps { display: flex; align-items: center; gap: 4px; margin: 8px 0 12px; flex-wrap: nowrap; overflow: hidden; }
+.gstep { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px; border-radius: 12px; background: var(--surface-2); color: var(--muted); box-shadow: inset 0 0 0 1px var(--border); min-width: 56px; opacity: 0.6; }
+.gstep.on { opacity: 1; background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary-line); }
+.gstep .gs-emoji { font-size: 20px; line-height: 1; }
+.gstep .gs-lbl { font-size: 11px; font-weight: 700; white-space: nowrap; }
+.gstep-line { flex: 1 1 auto; min-width: 10px; height: 3px; border-radius: 3px; background: var(--surface-4); }
+.gstep-line.on { background: var(--primary); opacity: 0.55; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.g-badge { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); opacity: 0.55; min-width: 0; }
+.g-badge.on { opacity: 1; background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold-line); }
+.g-badge .gb-emoji { font-size: 22px; line-height: 1; flex: none; filter: grayscale(0.6); }
+.g-badge.on .gb-emoji { filter: none; }
+.g-badge .gb-txt { display: flex; flex-direction: column; min-width: 0; }
+.g-badge .gb-txt b { font-size: 13px; font-weight: 800; color: var(--ink); }
+.g-badge .gb-txt small { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* ── 🎙️ 말로 쓰기 & 문장 틀 ── */
+.voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.voice-btn.listening { background: var(--danger-soft); color: var(--danger-ink); box-shadow: inset 0 0 0 1px var(--danger-line); animation: v5pulse 1s ease-in-out infinite; }
+@keyframes v5pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
+.voice-hint { font-size: 11.5px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.voice-hint.ok { color: var(--primary); }
+.voice-hint.warn { color: var(--gold-ink); }
+.starter-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.starter-chips .sc-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); flex: none; }
+.starter-chip { font-size: 12px; padding: 5px 10px; min-height: 32px; white-space: normal; text-align: left; }
+.draft-restored { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--blue-soft); color: var(--blue-ink); border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+.resubmit-banner { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; background: var(--warn-soft); color: var(--warn-ink); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px var(--warn-line); }
+.resubmit-banner .rb-ico { font-size: 20px; line-height: 1.1; flex: none; }
+.resubmit-banner .rb-body { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; font-size: 13px; }
+.resubmit-banner .rb-body b { font-weight: 800; }
+.resubmit-banner .btn { margin-left: auto; }
+.resubmit-row { margin-top: 6px; }
+.ev-submit-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ev-submit-row .btn { flex: 1 1 200px; }
+.draft-state { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+/* ── 💡 좋은 증거 예시 & 3칸 가이드 ── */
+.ev-guide { background: var(--surface-2); border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px var(--border); }
+.ev-guide.empty { padding: 10px 12px; }
+.ev-guide .eg-head { display: flex; align-items: center; gap: 7px; font-size: 13.5px; margin-bottom: 6px; flex-wrap: wrap; }
+.ev-guide .eg-head .attr-dot { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none; }
+.eg-examples { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.eg-examples li { font-size: 12.5px; color: var(--text); line-height: 1.45; }
+.eg-guide-title { margin-bottom: 5px; font-weight: 700; }
+.eg-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.eg-three .field { margin: 0; }
+.eg-three label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.eg-three .input { padding: 8px 10px; font-size: 13px; min-height: 40px; }
+
+/* ── ⚡ 1초 연속 심사 ── */
+.review-item.is-next { box-shadow: 0 0 0 2px var(--primary), 0 10px 24px -12px rgba(27, 107, 69, 0.45); background: var(--primary-soft); }
+.review-preview { display: flex; gap: 12px; align-items: flex-start; background: var(--surface-2); border-radius: 14px; padding: 10px; margin: 8px 0 10px; }
+.review-preview .rv-photo { width: 132px; height: 132px; min-width: 132px; border-radius: 12px; overflow: hidden; border: none; padding: 0; background: var(--surface-3); cursor: zoom-in; display: flex; align-items: center; justify-content: center; }
+.review-preview .rv-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.review-preview .rv-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+.review-preview .rv-name { font-weight: 800; font-size: 15px; overflow-wrap: anywhere; }
+.review-preview .rv-content { font-size: 13px; color: var(--text); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reject-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.reject-preset, .encourage-preset { min-height: 34px; font-size: 12.5px; white-space: normal; text-align: left; }
+.reject-preset.sel { background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary-line); }
+.modal-review .emoji-pick { margin-top: 4px; }
+
+/* ── 📝 생기부·상담 초안 ── */
+.modal.modal-report { max-width: 720px; }
+.modal.modal-report textarea { min-height: 96px; line-height: 1.6; }
+.pf-head-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── 🎯 단체 증거 · 🖨️ 인쇄 · 💌 격려 쪽지 — 학생 선택 칩 ── */
+.pick-box { width: 20px; height: 20px; flex: none; margin: 0 2px 0 0; accent-color: var(--primary); cursor: pointer; }
+.inactive-row.picked { background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary-line); }
+.inactive-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.inactive-actions .btn-primary { margin-left: auto; }
+.bulk-pick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; }
+.bulk-stu-wrap { max-height: 260px; overflow-y: auto; padding: 4px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.bulk-class + .bulk-class { margin-top: 8px; }
+.bulk-class-head { font-size: 12.5px; padding: 4px 6px 2px; }
+.bulk-stu-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 6px; }
+.bulk-stu-chip { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); font-size: 13px; font-weight: 600; cursor: pointer; min-height: 38px; user-select: none; }
+.bulk-stu-chip input { width: 18px; height: 18px; accent-color: var(--primary); margin: 0; cursor: pointer; }
+.bulk-stu-chip small { font-size: 10.5px; font-weight: 700; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 1px 6px; }
+.bulk-stu-chip.sel { background: var(--primary-soft); box-shadow: inset 0 0 0 1.5px var(--primary); color: var(--primary); }
+.bulk-stu-chip.sel small { color: var(--primary); background: var(--surface); }
+.gp-mode-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
+.gp-mode { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-strong); cursor: pointer; min-height: 44px; }
+.gp-mode input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex: none; }
+.gp-mode span { display: flex; flex-direction: column; min-width: 0; }
+.gp-mode b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.gp-mode small { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+.gp-mode.sel { background: var(--primary-soft); box-shadow: inset 0 0 0 1.5px var(--primary); }
+
+/* ── 📊 균형 차트 확장 ── */
+.balance-viz { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(200px, 0.9fr); gap: 14px; align-items: start; }
+.attr-radar-wrap { background: var(--surface-2); border-radius: 16px; padding: 10px 8px; text-align: center; box-shadow: inset 0 0 0 1px var(--border); min-width: 0; }
+.radar-title { font-weight: 700; margin-bottom: 2px; }
+.attr-radar { width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto; }
+.attr-radar .ar-ring { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.attr-radar .ar-axis { stroke: var(--border-strong); stroke-width: 1; }
+.attr-radar .ar-label { font-size: 15px; }
+.attr-radar .ar-poly { transition: opacity 0.2s; }
+.attr-radar .ar-poly.applied { fill: var(--primary); fill-opacity: 0.16; stroke: var(--primary); stroke-width: 2; }
+.attr-radar .ar-poly.accepted { fill: var(--gold); fill-opacity: 0.12; stroke: var(--gold); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.radar-legend { display: flex; justify-content: center; gap: 10px; margin-top: 2px; }
+.balance-legend .lg.accepted, .radar-legend .lg.accepted { background: var(--gold); opacity: 0.55; }
+.br-fill.accepted { background: var(--gold); opacity: 0.45; height: 100%; top: 0; }
+.br-flag.empty { background: var(--surface-3); color: var(--text); }
+.balance-row.is-empty .br-name { opacity: 0.75; }
+.balance-empty { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--warn-ink); background: var(--warn-soft); border-radius: 12px; padding: 8px 10px; }
+.balance-empty.all-covered { color: var(--primary); background: var(--primary-soft); }
+.attr-recommend { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold-line); }
+.attr-recommend .arw-title { font-weight: 800; font-size: 13.5px; color: var(--gold-ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.attr-recommend .arw-body { font-size: 13px; font-weight: 500; color: var(--text); margin-top: 4px; line-height: 1.5; }
+.attr-recommend .arw-ex { margin-top: 4px; }
+
+/* ── 📋 학년 목표 템플릿 ── */
+.attr-tpl-title { margin-top: 10px; font-weight: 700; }
+.attr-tpl-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.attr-tpl-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-2); border-radius: 12px; padding: 8px 10px; box-shadow: inset 0 0 0 1px var(--border); }
+.attr-tpl-item .atp-info { flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; }
+.attr-tpl-item .atp-info b { font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+.attr-tpl-item .atp-info small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.attr-tpl-item .atp-actions { display: flex; gap: 4px; flex: none; }
+
+/* ═════════════ 🖨️ 성장 포트폴리오 A4 리포트 (화면 미리보기 + 인쇄) ═════════════ */
+#growthPrintRoot { position: fixed; inset: 0; z-index: 130; background: #E9ECEF; color: #1D1D1F; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.gp-wrap { min-height: 100%; padding: 14px 12px calc(28px + env(safe-area-inset-bottom)); }
+.gp-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #FFFFFF; color: #1D1D1F; border-radius: 14px; padding: 10px 12px; margin: 0 auto 12px; max-width: 210mm; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14); }
+.gp-toolbar-txt { font-size: 13px; font-weight: 600; }
+.gp-pages { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.gp-page { width: 210mm; max-width: 100%; min-height: 297mm; box-sizing: border-box; background: #FFFFFF; color: #1D1D1F; padding: 11mm 12mm 10mm; border-radius: 6px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); display: flex; flex-direction: column; gap: 12px; font-family: var(--font); }
+.gp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #1B6B45; padding-bottom: 8px; }
+.gp-brand { display: flex; flex-direction: column; gap: 3px; font-size: 10px; font-weight: 700; color: #4A5568; }
+.gp-brand .brand-logos { height: 26px; }
+.gp-head-mid { text-align: right; }
+.gp-doc-title { font-size: 21px; font-weight: 800; color: #0E3B27; letter-spacing: -0.01em; }
+.gp-doc-sub { font-size: 11px; font-weight: 600; color: #4A5568; margin-top: 2px; }
+.gp-who { display: flex; gap: 12px; align-items: stretch; background: #F4F8F5; border: 1px solid #D5E5DB; border-radius: 14px; padding: 10px 12px; }
+.gp-avatar { width: 86px; height: 108px; flex: none; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #E4F0E8 0%, #EFF5F0 58%, #F7F1E7 58%, #F3ECDF 100%); border: 1.5px solid #1B6B45; }
+.gp-avatar canvas { width: 100%; height: 100%; display: block; }
+.gp-who-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gp-name { font-size: 22px; font-weight: 800; color: #111827; line-height: 1.2; }
+.gp-meta { font-size: 12px; font-weight: 600; color: #4A5568; }
+.gp-stage { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: 3px; }
+.gp-stage-emoji { font-size: 20px; line-height: 1; }
+.gp-stage b { color: #1B6B45; font-weight: 800; }
+.gp-muted { color: #6B7280; font-weight: 600; font-size: 11px; }
+.gp-page .growth-steps { margin: 5px 0 0; }
+.gp-page .gstep { background: #FFFFFF; box-shadow: inset 0 0 0 1px #D5E5DB; color: #6B7280; min-width: 46px; padding: 4px 6px; }
+.gp-page .gstep.on { background: #E8F3EC; color: #1B6B45; box-shadow: inset 0 0 0 1px #9CC9B0; }
+.gp-page .gstep-line { background: #E5E7EB; }
+.gp-page .gstep-line.on { background: #1B6B45; opacity: 0.6; }
+.gp-medal-box { flex: 0 1 34%; min-width: 150px; border-left: 1px dashed #CBD5E1; padding-left: 10px; display: flex; flex-direction: column; gap: 3px; }
+.gp-medal-title { font-size: 11.5px; font-weight: 800; color: #0E3B27; }
+.gp-medals, .gp-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.gp-medal, .gp-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 7px; }
+.gp-medal { background: #FBF2E1; color: #8A5A00; border: 1px solid #E6C98A; }
+.gp-badge { background: #E8F3EC; color: #1B6B45; border: 1px solid #9CC9B0; }
+.gp-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.gp-stat { background: #FFFFFF; border: 1px solid #D5E5DB; border-radius: 10px; padding: 6px 4px; text-align: center; display: flex; flex-direction: column; }
+.gp-stat b { font-size: 17px; font-weight: 800; color: #1B6B45; line-height: 1.15; }
+.gp-stat span { font-size: 10px; font-weight: 700; color: #4A5568; }
+.gp-sec h3 { font-size: 13.5px; font-weight: 800; color: #0E3B27; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid #D5E5DB; }
+.gp-goal { border: 1px solid #E5E7EB; border-radius: 10px; padding: 7px 9px; background: #FCFCFD; }
+.gp-goal + .gp-goal { margin-top: 5px; }
+.gp-goal.active { border-color: #9CC9B0; background: #F4F8F5; }
+.gp-goal.done { border-color: #E6C98A; background: #FFFBF3; }
+.gp-goal-head { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: #374151; }
+.gp-tag { font-size: 10px; font-weight: 800; background: #EEF2F7; color: #4A5568; border-radius: 5px; padding: 1px 5px; }
+.gp-pill { font-size: 10px; font-weight: 800; border-radius: 999px; padding: 1px 6px; background: #EEF2F7; color: #4A5568; }
+.gp-pill.done { background: #FBF2E1; color: #8A5A00; }
+.gp-pill.mid { background: #E8F3EC; color: #1B6B45; }
+.gp-goal-date { margin-left: auto; font-size: 10px; font-weight: 600; color: #6B7280; }
+.gp-goal-text { font-size: 12px; font-weight: 600; color: #1F2937; margin-top: 3px; line-height: 1.45; }
+.gp-evs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.gp-ev { display: flex; gap: 7px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 6px; background: #FFFFFF; min-width: 0; }
+.gp-ev.pending { border-style: dashed; border-color: #9CC9B0; }
+.gp-ev-img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; background: #F3F4F6; }
+.gp-ev-noimg { width: 54px; height: 54px; border-radius: 8px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #F3F4F6; }
+.gp-ev-body { min-width: 0; flex: 1 1 auto; }
+.gp-ev-name { font-size: 11.5px; font-weight: 800; color: #111827; overflow-wrap: anywhere; }
+.gp-ev-meta { font-size: 10px; font-weight: 600; color: #6B7280; margin-top: 1px; }
+.gp-ev-content { font-size: 10.5px; color: #374151; margin-top: 2px; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gp-refl { background: #F8FAFC; border-left: 3px solid #1B6B45; border-radius: 0 8px 8px 0; padding: 5px 8px; }
+.gp-refl + .gp-refl { margin-top: 4px; }
+.gp-refl-q { font-size: 10.5px; font-weight: 800; color: #1B6B45; }
+.gp-refl-a { font-size: 11.5px; font-weight: 500; color: #1F2937; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gp-empty { font-size: 11.5px; color: #6B7280; font-weight: 600; border: 1px dashed #D1D5DB; border-radius: 10px; padding: 10px; text-align: center; }
+.gp-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; font-weight: 600; color: #6B7280; border-top: 1px solid #E5E7EB; padding-top: 7px; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff !important; }
+  #growthPrintRoot, #growthPrintRoot * { visibility: visible !important; }
+  #growthPrintRoot { position: static !important; background: #fff !important; overflow: visible !important; display: block !important; }
+  #growthPrintRoot .gp-wrap { padding: 0 !important; }
+  #growthPrintRoot .gp-page { width: 210mm !important; min-height: 297mm !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; page-break-after: always; break-after: page; }
+  #growthPrintRoot .gp-page:last-child { page-break-after: auto; break-after: auto; }
+  #growthPrintRoot .no-print, .gp-toolbar { display: none !important; }
+}
+
+/* ── 반응형 ── */
+@media (max-width: 899px) {
+  .balance-viz { grid-template-columns: 1fr; }
+  .eg-three { grid-template-columns: 1fr; }
+  .gp-mode-row { grid-template-columns: 1fr; }
+  .gp-evs { grid-template-columns: 1fr; }
+  .gp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gp-page { width: 100%; min-height: 0; padding: 14px 12px; gap: 10px; }
+  .gp-who { flex-wrap: wrap; }
+  .gp-medal-box { flex: 1 1 100%; border-left: none; border-top: 1px dashed #CBD5E1; padding-left: 0; padding-top: 6px; }
+  .gp-head { flex-wrap: wrap; }
+  .gp-head-mid { text-align: left; }
+  .card-title .growth-now { margin-left: 0; }
+  .growth-steps { flex-wrap: wrap; }
+  .growth-steps .gstep-line { display: none; }
+}
+@media (max-width: 480px) {
+  .review-preview { flex-direction: column; }
+  .review-preview .rv-photo { width: 100%; height: 180px; min-width: 0; }
+  .inactive-actions .btn-primary { margin-left: 0; flex: 1 1 100%; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v6 — 🎓 학년 진급 & 학년별 IB 학습자상 성취 이력
+   ═══════════════════════════════════════════════════════════════ */
+.promote-scope { margin-bottom: 4px; }
+.modal.modal-promote .promote-names { background: var(--surface-2); border-radius: 12px; padding: 8px 10px; margin: 4px 0 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.promote-custom { margin-top: 8px; }
+
+.grade-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.grade-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); font-size: 14px; font-weight: 700; cursor: pointer; }
+.grade-tab b { font-weight: 800; }
+.grade-tab .gt-now, .grade-tab .gt-past { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.grade-tab .gt-now { background: var(--primary); color: var(--surface); }
+.grade-tab .gt-past { background: var(--surface-4); color: var(--text); }
+.grade-tab.sel { background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.grade-tab.sel .gt-past { background: var(--surface); color: var(--primary); }
+
+.ga-grade { display: flex; flex-direction: column; gap: 10px; }
+.ga-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.ga-stat { display: inline-flex; align-items: baseline; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); font-size: 12px; font-weight: 600; color: var(--text); }
+.ga-stat b { font-size: 14px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ga-stat.ok b { color: var(--primary); }
+.ga-stat.wait b { color: var(--gold-ink); }
+.ga-stat.gold { background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold-line); color: var(--gold-ink); }
+.ga-stat.gold b { color: var(--gold-ink); }
+.ga-empty-note { background: var(--surface-2); border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; color: var(--text); }
+
+.ga-block { background: var(--surface-2); border-radius: 16px; padding: 12px; box-shadow: inset 0 0 0 1px var(--border); }
+.ga-block-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ga-block-title { min-width: 0; }
+.ga-block-title b { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.ga-block-title small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+.ga-sub-title { font-size: 12px; font-weight: 700; color: var(--text); margin: 8px 0 5px; }
+.ga-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 6px; }
+.ga-none { font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 6px 2px; }
+.ga-attr { display: flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 12px; min-width: 0; box-shadow: inset 0 0 0 1px var(--border); background: var(--surface); }
+.ga-attr .ga-emoji { width: 28px; height: 28px; flex: none; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; background: var(--surface-2); }
+.ga-attr .ga-txt { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+.ga-attr .ga-txt b { font-size: 12.5px; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; line-height: 1.25; }
+.ga-attr .ga-txt small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.ga-attr .ga-state { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--surface-3); color: var(--text); }
+.ga-attr.done { background: var(--primary-soft); box-shadow: inset 0 0 0 1.5px var(--primary-line); }
+.ga-attr.done .ga-emoji { background: var(--surface); }
+.ga-attr.done .ga-txt small { color: var(--primary); }
+.ga-attr.done .ga-state { background: var(--primary); color: var(--surface); }
+.ga-attr.need { opacity: 0.92; }
+.ga-attr.need .ga-state { background: var(--gold-soft); color: var(--gold-ink); }
+
+@media (max-width: 899px) {
+  .ga-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .grade-tab { min-height: 42px; padding: 7px 11px; font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .ga-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -2478,7 +2771,8 @@ const K = {
   students: 'ibp_students', goals: 'ibp_goals', evidence: 'ibp_evidence',
   reflections: 'ibp_reflections', praises: 'ibp_praises', notes: 'ibp_notes',
   settings: 'ibp_settings', cloud: 'ibp_cloud_url', pw: 'ibp_pw',
-  photos: 'ibp_local_photos'   // IndexedDB를 쓸 수 없을 때만 쓰는 대체 사진 보관함
+  photos: 'ibp_local_photos',  // IndexedDB를 쓸 수 없을 때만 쓰는 대체 사진 보관함
+  draftEv: 'ibp_draft_ev', draftRef: 'ibp_draft_ref'   // v5: 증거·성찰 글 자동 임시저장(학생별 키에 _학생ID를 붙여 씀)
 };
 
 /* ───────────── 🎨 디자인 테마 11종 (기본 Apple EDU + 10가지 스타일) ─────────────
@@ -2557,12 +2851,23 @@ let ui = {
   pwGrade: '1',
   stuFilter: 'all',
   charTab: 'hair',
+  reviewNextId: '',          // v5: 연속 심사 — 다음에 볼 미심사 증거 id
+  inactiveSel: {},           // v5: 2주 미신청 학생 일괄 격려 쪽지 대상
+  bulkSel: {},               // v5: 단체 증거 등록 대상 학생
+  printSel: {},              // v5: 성장 포트폴리오 일괄 인쇄 대상 학생
+  printMode: 'mid',          // v5: 'final' 완료 결과 중심 | 'mid' 중간 결과 포함
+  printFor: '',              // v5: 개별 인쇄 대상 학생 id(''이면 반 전체 선택)
+  attrCopySrc: '',           // v5: 학년 목표 템플릿 복사 원본 학년
+  attrTplName: '',           // v5: 템플릿 이름 입력값
+  gradeTab: '',              // v6: 학생 홈 학년별 성취 이력에서 고른 학년
+  promoteMode: 'plus',       // v6: 학년 진급 방식('plus' 각 학년 +1 | 'custom' 새 학년·반·번호)
+  evDraftRestored: false, refDraftRestored: false,
   _renderTop: false
 };
 let forms = {
   loginId: '', loginPw: '', stuId: '', stuPw: '',
   apply: { goalText: '', reason: '', methods: '', start: '', end: '' },
-  ev: { date: '', name: '', photo: '', photos: [], linkUrl: '', goalId: '' },
+  ev: { date: '', name: '', content: '', photo: '', photos: [], linkUrl: '', goalId: '', gWhen: '', gWhat: '', gFeel: '', resubmitOf: '', evidenceSeq: '', revisionNo: 0, inheritPhotos: [] },
   ref: {},
   paste: '', pasteParsed: null,
   addStu: { grade: '', classNum: '', num: '', name: '', username: '', password: '' },
@@ -2571,7 +2876,9 @@ let forms = {
   newPw: '', newPw2: '', cloudUrlSet: '',
   char: null, acceptEv: null, acceptEmoji: '', acceptComment: '', rejectEv: null, rejectReason: '',
   goalEdit: null, praise: { toId: '', attrId: '', text: '' }, note: null,
-  evBusy: false, evLastSubmit: null, evNoPhotoDraft: null, entryCode: '', te: null
+  evBusy: false, evLastSubmit: null, evNoPhotoDraft: null, entryCode: '', te: null,
+  bulk: null, inactiveNote: null, growthPrint: null, reportDraft: null, applyBusy: false,
+  promote: null
 };
 const POLL_MS = 12000;   // 3.5초 전체 폴링 → 12초 가벼운 인덱스 확인(탭이 보일 때만)
 let cloud = {
@@ -2778,6 +3085,8 @@ function normalizeSettings() {
   /* 🎨 디자인 테마 — 없으면 기본(default) */
   if (!s.theme || typeof s.theme !== 'object') s.theme = { id: 'default', updatedAt: 0 };
   else { s.theme.id = normalizeThemeId(s.theme.id); s.theme.updatedAt = Number(s.theme.updatedAt) || 0; }
+  /* v5: 학년 목표·실천 예시 템플릿 보관함 */
+  if (!s.attrTemplates || typeof s.attrTemplates !== 'object') s.attrTemplates = {};
   return s;
 }
 /* 학년별 학습자상 설정. 그 학년 설정이 없으면 기존 공통(attrs) 설정으로 폴백 */
@@ -2884,7 +3193,8 @@ function pushPwClass(grade, classNum, hash) { return cloudPush('settings/pw/clas
 
 function alive(list) { return list.filter(x => x && !x.deleted); }
 function getStudents() {
-  return alive(Object.values(DB.students)).sort((a, b) =>
+  /* v6: 졸업 처리된 학생(graduated)은 목록·로그인에서 빠지지만 기록은 그대로 보존된다 */
+  return alive(Object.values(DB.students)).filter(s => !s.graduated).sort((a, b) =>
     (Number(a.grade) - Number(b.grade)) || (Number(a.classNum) - Number(b.classNum)) ||
     (Number(a.num) - Number(b.num)) || String(a.name).localeCompare(String(b.name), 'ko'));
 }
@@ -2930,8 +3240,8 @@ function acceptedEvidenceBySchoolYear(sid, sy) {
   });
   return { months: months, counts: counts };
 }
-function getEvidenceOf(sid) { return alive(Object.values(DB.evidence)).filter(e => e.studentId === sid).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)); }
-function getAllEvidence() { return alive(Object.values(DB.evidence)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
+function getEvidenceOf(sid) { return alive(Object.values(DB.evidence)).filter(e => e.studentId === sid && !e.superseded).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)); }
+function getAllEvidence() { return alive(Object.values(DB.evidence)).filter(e => !e.superseded).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
 function getReflection(sid) {
   const r = DB.reflections[sid];
   return (r && typeof r === 'object') ? r : {};
@@ -3061,7 +3371,7 @@ function studentEvidenceStats(sid) {
 }
 /* 학생 홈 알림: 아직 확인하지 않은 심사 결과 + 읽지 않은 응원 쪽지 */
 function studentUnseenResults(sid) {
-  return alive(Object.values(DB.evidence)).filter(e => e.studentId === sid && e.status !== 'pending' && !e.seen)
+  return alive(Object.values(DB.evidence)).filter(e => e.studentId === sid && !e.superseded && e.status !== 'pending' && !e.seen)
     .sort((a, b) => (a.reviewedAt || 0) - (b.reviewedAt || 0));
 }
 function studentNotifyCount(sid) { return studentUnseenResults(sid).length + getUnreadNotes(sid).length; }
@@ -3742,7 +4052,7 @@ function logout() {
 }
 function initStudentForms() {
   forms.apply = { goalText: '', reason: '', methods: '', start: '', end: '' };
-  forms.ev = { date: todayStr(), name: '', photo: '', photos: [], linkUrl: '', goalId: '' };
+  forms.ev = (typeof freshEvFormV5 === 'function') ? freshEvFormV5() : { date: todayStr(), name: '', content: '', photo: '', photos: [], linkUrl: '', goalId: '', gWhen: '', gWhat: '', gFeel: '', resubmitOf: '', evidenceSeq: '', revisionNo: 0, inheritPhotos: [] };
   forms.ref = {};
   forms.goalEdit = null;
   forms.evBusy = false; forms.evNoPhotoDraft = null;
@@ -3750,6 +4060,10 @@ function initStudentForms() {
   ui.applyAttr = null;
   ui.charTab = 'hair';
   ui.evPage = 1;
+  ui.evDraftRestored = false; ui.refDraftRestored = false;
+  ui.gradeTab = '';
+  /* v5: 이 기기에 자동 임시저장된 증거·성찰 글 복구 */
+  if (session && session.role === 'student' && typeof restoreStudentDraftsV5 === 'function') restoreStudentDraftsV5(session.studentId);
 }
 
 /* ───────────── 🏫 학교 브랜딩 — 전주부설초·IB 월드스쿨 로고, 상록이·누리 ───────────── */
@@ -3949,6 +4263,10 @@ function getPath(obj, path) {
 }
 
 document.addEventListener('click', function (e) {
+  /* 체크박스·라디오(와 그것을 감싼 label) 클릭은 preventDefault로 토글이 막히지 않게 그대로 둔다 — change 이벤트(data-pick-act)에서 처리 */
+  const tgt = e.target;
+  if (tgt && tgt.tagName === 'INPUT' && (tgt.type === 'checkbox' || tgt.type === 'radio')) return;
+  if (tgt && tgt.closest) { const lab = tgt.closest('label'); if (lab && lab.querySelector && lab.querySelector('input[type="checkbox"], input[type="radio"]')) return; }
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const act = el.getAttribute('data-act');
@@ -3968,10 +4286,12 @@ document.addEventListener('input', function (e) {
   if (el.id === 'codeInput') {
     const err = document.getElementById('codeErr'); if (err) err.textContent = '';
   }
+  if (typeof onV5Input === 'function') onV5Input(el);
 });
 document.addEventListener('change', function (e) {
   const el = e.target;
   if (el.dataset && el.dataset.bind) setPath(forms, el.dataset.bind, el.value);
+  if (el.dataset && el.dataset.pickAct && ACTIONS[el.dataset.pickAct]) { ACTIONS[el.dataset.pickAct](el, e); return; }
   const fn = ACTIONS['__change__' + (el.id || '')];
   if (fn) fn(el, e);
 });
@@ -4800,10 +5120,13 @@ function goalCardHtml(g, extraCls, opts) {
       actions = '<div class="mg-actions"><button type="button" class="btn btn-sm btn-soft" data-act="goal-edit-request" data-id="' + esc(g.id) + '" id="btnGoalEditReq-' + esc(g.id) + '">✏️ 수정 요청</button></div>';
     }
   }
-  return '<div class="my-goal-card' + (done ? ' is-done' : '') + (g.editAllowed && !done ? ' is-edit-allowed' : '') + ' ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '" data-completed="' + (done ? '1' : '0') + '" data-edit-requested="' + (g.editRequested ? '1' : '0') + '" data-edit-allowed="' + (g.editAllowed ? '1' : '0') + '">' +
+  const gEvAcc = g.studentId ? getEvidenceOf(g.studentId).filter(e => e.goalId === g.id && e.status === 'accepted').length : 0;
+  const gStage = (typeof growthStageOf === 'function') ? growthStageOf(gEvAcc) : null;
+  return '<div class="my-goal-card' + (done ? ' is-done' : '') + (g.editAllowed && !done ? ' is-edit-allowed' : '') + ' ' + (extraCls || '') + '" data-goal="' + esc(g.id) + '" data-completed="' + (done ? '1' : '0') + '" data-edit-requested="' + (g.editRequested ? '1' : '0') + '" data-edit-allowed="' + (g.editAllowed ? '1' : '0') + '" data-growth-stage="' + (gStage ? gStage.key : '') + '" data-goal-accepted="' + gEvAcc + '">' +
     '<div class="mg-head"><span class="badge ' + (g.kind === 'grade' ? 'badge-grade' : 'badge-personal') + '">' + (g.kind === 'grade' ? '학년 목표' : '개인 목표') + '</span>' +
     '<span class="badge badge-neutral"><span>' + a.emoji + '</span> ' + esc(a.ko) + '</span>' +
     (done ? '<span class="badge badge-done">🏁 완료됨</span>' : '') +
+    (gStage ? '<span class="badge badge-neutral growth-chip" title="이 목표로 수락받은 증거 ' + gEvAcc + '개"><span>' + gStage.emoji + '</span> ' + gStage.label + '</span>' : '') +
     ((g.editCount > 0) ? '<span class="badge badge-neutral">✏️ 수정함</span>' : '') +
     '<span class="mg-period">신청한 날짜 ' + esc(fmtDot(fmtDateStr(g.createdAt))) + (done && g.completedAt ? ' · 완료 ' + esc(fmtDot(fmtDateStr(g.completedAt))) : '') + '</span></div>' +
     '<div class="mg-field"><b>나의 목표</b> ' + esc(g.goalText) + '</div>' +
@@ -4991,6 +5314,7 @@ function studentNotifyHtml(stu) {
     unseen.map(e => '<div class="notify-row" data-result="' + esc(e.id) + '">' +
       '<span class="notify-ico">' + (e.status === 'accepted' ? esc(e.emoji || '🌟') : '🌱') + '</span>' +
       '<div class="notify-body"><div class="notify-title">' + esc(e.name) + '</div><div class="tiny muted">' + (e.status === 'accepted' ? '수락되었습니다!' : '미수락 — 사유를 확인해 보세요') + '</div></div>' +
+      (e.status === 'rejected' ? '<button type="button" class="btn btn-sm btn-accent" data-act="resubmit-start" data-id="' + esc(e.id) + '">✏️ 고쳐서 다시 내기</button> ' : '') +
       '<button type="button" class="btn btn-sm btn-soft" data-act="result-open" data-id="' + esc(e.id) + '">결과 보기</button></div>').join('') + '</div>' : '';
   const notesHtml = notes.length ? '<div class="notify-block" id="homeNotes"><div class="notify-head"><span class="card-title notify-notes-title">선생님 응원 쪽지</span>' + (unread.length ? '<span class="badge badge-pending">안 읽음 ' + unread.length + '</span>' : '<span class="badge badge-neutral">' + notes.length + '개</span>') + '</div>' +
     notes.map(n => '<div class="note-item' + (n.read ? '' : ' is-unread') + '" data-note="' + esc(n.id) + '">' +
@@ -5050,6 +5374,7 @@ function studentHomeHtml(stu) {
         '<div class="ev-mini-list">' + otherLegacy.map(miniEvRowHtml).join('') + '</div></div>' : '');
   }
 
+  const heroStage = (typeof growthStageOf === 'function') ? growthStageOf(st.accepted) : null;
   return '<section class="card hero-card">' +
       '<div class="hero-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '"></canvas></div>' +
       '<div class="hero-info"><div class="hero-eyebrow">MY LEARNER PROFILE</div>' +
@@ -5061,7 +5386,9 @@ function studentHomeHtml(stu) {
       '<button type="button" class="btn btn-gold btn-sm" id="btnCertificate" data-act="cert-open" data-stu="' + esc(stu.id) + '">' + ico('graduation') + ' 수료증 보기/인쇄</button></div></div>' +
       '<div class="hero-side"><div class="hero-mascot">' + brandMascotsHtml('hero-mascot-img', '학교 캐릭터 상록이와 누리') + '</div>' +
       '<div class="hero-medal"><span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeMedalSummary">' + ico('award') + ' 완료 메달 ' + medalCount + '개</span>' +
-      '<span class="hero-ev-count">' + ico('camera') + ' 수락 증거 ' + st.accepted + '건 · 교사 기록 ' + teacherEvCount + '건</span></div></div>' +
+      '<span class="hero-ev-count">' + ico('camera') + ' 수락 증거 ' + st.accepted + '건 · 교사 기록 ' + teacherEvCount + '건</span></div>' +
+      (heroStage ? '<div class="hero-growth" id="heroGrowthStage" data-stage="' + heroStage.key + '" data-accepted="' + st.accepted + '" title="수락 증거가 1·3·5개 쌓일 때마다 성장해요"><span class="hg-emoji">' + heroStage.emoji + '</span><span class="hg-txt"><b>' + heroStage.label + ' 단계</b><small>' + esc(heroStage.next) + '</small></span></div>' : '') +
+      '</div>' +
     '</section>' +
     studentNotifyHtml(stu) +
     '<div class="grid-2">' +
@@ -5074,6 +5401,8 @@ function studentHomeHtml(stu) {
       '</div></section>' +
     '</div>' +
     '<section class="card" id="homeAttrSection"><h3 class="card-title">도전한 학습자상 <span class="medal-summary' + (medalCount ? ' has' : '') + '" id="homeAttrMedalSummary">' + ico('award') + ' 완료 메달 ' + medalCount + '개</span></h3><div class="attr-progress-grid" id="homeAttrProgress">' + attrProgress + '</div></section>' +
+    ((typeof growthBadgeCardHtml === 'function') ? growthBadgeCardHtml(stu) : '') +
+    ((typeof gradeAchieveSectionHtml === 'function') ? gradeAchieveSectionHtml(stu) : '') +
     praiseStickerBookHtml(stu) +
     friendPraiseReceivedHtml(stu) +
     '<section class="card" id="homeGoals"><h3 class="card-title">내가 신청한 목표</h3>' + recentGoals +
@@ -5222,6 +5551,7 @@ ACTIONS['apply-save'] = function () {
   const g = {
     id: uid('goal_'), studentId: stu.id, kind: kind, attrId: ui.applyAttr, goalText: goalText,
     reason: (f.reason || '').trim(), methods: (f.methods || '').trim(), start: f.start, end: f.end,
+    grade: String(stu.grade || ''),   /* v6: 어느 학년에 세운 목표인지 — 진급해도 과거 학년 기록으로 보존 */
     completed: false, completedAt: 0, createdAt: Date.now()
   };
   if (!commitEntity('goals', g.id, g)) { if (err) err.textContent = '저장하지 못했어요. 다시 시도해 주세요.'; return; }
@@ -5240,29 +5570,30 @@ function evidenceTableHtml(evs, opts) {
       '<td class="ev-date">' + esc(fmtDot(e.date)) + '</td>' +
       '<td class="ev-name">' + esc(e.name) + evContentHtml(e) + (opts.hideGoalSub ? '' : evGoalSubHtml(e)) + '</td>' +
       '<td><div class="ev-photo-cell">' + photoThumbHtml(e) + driveLinkHtml(e) + evLinkAnchorHtml(e) + '</div></td>' +
-      '<td>' + evStatusHtml(e) + '</td></tr>').join('') +
+      '<td>' + evStatusHtml(e) + ((opts.allowResubmit && e.status === 'rejected') ? '<div class="resubmit-row"><button type="button" class="btn btn-sm btn-accent" data-act="resubmit-start" data-id="' + esc(e.id) + '" id="btnResubmit-' + esc(e.id) + '">✏️ 고쳐서 다시 내기</button></div>' : '') + '</td></tr>').join('') +
     '</tbody></table></div>';
 }
 
-function evidenceGroupsListHtml(goals, evs) {
+function evidenceGroupsListHtml(goals, evs, extra) {
   const grp = groupEvidenceByGoal(goals, evs);
+  const xo = extra || {};
   const parts = grp.groups.map(g => {
     const gg = g.goal;
     return '<div class="ev-goal-group" data-ev-group="' + esc(gg.id) + '">' +
       evidenceGroupHeadHtml(gg, g.evs.length) +
-      evidenceTableHtml(g.evs, { tableId: 'evTable_' + gg.id, hideGoalSub: true, empty: '아직 이 목표의 증거가 없어요. 위에서 첫 증거를 올려 보세요!' }) + '</div>';
+      evidenceTableHtml(g.evs, Object.assign({ tableId: 'evTable_' + gg.id, hideGoalSub: true, empty: '아직 이 목표의 증거가 없어요. 위에서 첫 증거를 올려 보세요!' }, xo)) + '</div>';
   });
   const teacherLegacy = grp.legacy.filter(e => e.byTeacher);
   const otherLegacy = grp.legacy.filter(e => !e.byTeacher);
   if (teacherLegacy.length) {
     parts.push('<div class="ev-goal-group ev-group-teacher" data-ev-group="teacher">' +
       '<div class="ev-group-head"><span class="badge badge-teacher">👩‍🏫 교사 기록</span><span class="ev-group-title">선생님이 기록해 주신 실천 증거</span><span class="ev-group-count">' + teacherLegacy.length + '건</span></div>' +
-      evidenceTableHtml(teacherLegacy, { tableId: 'evTable_teacher', hideGoalSub: true }) + '</div>');
+      evidenceTableHtml(teacherLegacy, Object.assign({ tableId: 'evTable_teacher', hideGoalSub: true }, xo)) + '</div>');
   }
   if (otherLegacy.length) {
     parts.push('<div class="ev-goal-group ev-group-legacy" data-ev-group="legacy">' +
       '<div class="ev-group-head"><span class="badge badge-neutral">📁 기타 증거</span><span class="ev-group-title">목표와 연결되지 않은 예전 증거</span><span class="ev-group-count">' + otherLegacy.length + '건</span></div>' +
-      evidenceTableHtml(otherLegacy, { tableId: 'evTable_legacy', hideGoalSub: true }) + '</div>');
+      evidenceTableHtml(otherLegacy, Object.assign({ tableId: 'evTable_legacy', hideGoalSub: true }, xo)) + '</div>');
   }
   if (!parts.length) return '<div class="empty-box"><span class="big">📸</span>아직 올린 실천 증거가 없어요. 위에서 첫 증거를 올려 보세요!</div>';
   return '<div id="evList" class="ev-list">' + parts.join('') + '</div>';
@@ -5295,7 +5626,7 @@ function studentEvidenceHtml(stu) {
     return '<section class="card" id="evNoGoalCard"><h3 class="card-title">실천 증거 올리기</h3>' +
       '<div class="empty-box" id="evNoGoalNotice"><span class="big">🌱</span>아직 신청한 목표가 없어요.<br>실천 증거는 <b>목표를 신청한 뒤</b>에 올릴 수 있어요.<br>먼저 <b>신청하기</b>에서 목표를 세워 주세요.' +
       '<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-green-soft" data-act="nav" data-tab="apply" id="btnEvGoApply">' + ico('sprout', 'ico-xs') + ' 목표 신청하러 가기</button></div></div></section>' +
-      (evs.length ? '<section class="card"><h3 class="card-title">실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' + evidenceGroupsListHtml(goals, evs) + '</section>' : '');
+      (evs.length ? '<section class="card"><h3 class="card-title">실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' + evidenceGroupsListHtml(goals, evs, { allowResubmit: true }) + '</section>' : '');
   }
 
   const driveUrl = getDriveWebhookUrl();
@@ -5317,15 +5648,35 @@ function studentEvidenceHtml(stu) {
   if (ui.evPage > pages) ui.evPage = pages;
   if (ui.evPage < 1) ui.evPage = 1;
   const pageEvs = evs.slice((ui.evPage - 1) * PAGE, ui.evPage * PAGE);
+
+  /* v5: 미수락 → 고쳐서 다시 내기 배너 · 임시저장 안내 · 학습자상별 좋은 증거 예시와 3칸 가이드 */
+  const revNo = Number(f.revisionNo) || 1;
+  const resubmitBanner = f.resubmitOf
+    ? '<div class="resubmit-banner" id="resubmitBanner" role="status"><span class="rb-ico">↩️</span><div class="rb-body"><b>미수락된 증거를 고쳐서 다시 내는 중이에요</b>' +
+      '<span class="tiny">' + (f.evidenceSeq ? '원래 드라이브 번호 <b>' + esc(f.evidenceSeq) + '</b>은 그대로 두고 「증거사진' + esc(f.evidenceSeq) + '_수정' + revNo + '」처럼 저장돼요.' : '고친 내용은 원래 번호 뒤에 「_수정' + revNo + '」을 붙여 저장돼요.') + '</span></div>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="resubmit-cancel" id="btnResubmitCancel">그만두기</button></div>'
+    : '';
+  const draftNotice = ui.evDraftRestored
+    ? '<div class="draft-restored" id="evDraftRestored">💾 이 기기에 임시저장된 글을 불러왔어요. <button type="button" class="btn btn-sm btn-ghost" data-act="ev-draft-clear" id="btnEvDraftClear">임시저장 지우기</button></div>'
+    : '';
+  const guideBox = (typeof evGuideBoxHtml === 'function') ? evGuideBoxHtml(f.goalId, goals) : '';
+
   return '<section class="card" id="evFormCard"><h3 class="card-title">실천 증거 올리기</h3>' +
       '<p class="card-sub" style="margin-bottom:12px;">목표를 고르고, 실천한 모습을 사진과 링크로 남겨 선생님께 보여 주세요.</p>' +
+      resubmitBanner + draftNotice +
       '<div class="field ev-goal-field" style="margin-bottom:10px;"><label for="evGoalSelect">목표 선택 <span class="req">*</span></label>' +
         '<select class="select" id="evGoalSelect" data-bind="ev.goalId"><option value="">— 증거를 올릴 목표를 골라 주세요 —</option>' + goalOptions + '</select>' +
         '<span class="tiny muted">고른 목표의 학습자상 폴더에 사진과 내용이 번호를 붙어 저장돼요.</span></div>' +
+      guideBox +
       '<div class="row"><div class="field grow" style="max-width:180px;"><label for="evDate">날짜</label>' +
         '<input class="input" type="date" id="evDate" data-bind="ev.date" value="' + esc(f.date || todayStr()) + '"></div>' +
         '<div class="field grow"><label for="evName">증거 이름</label>' +
         '<input class="input" type="text" id="evName" data-bind="ev.name" maxlength="60" placeholder="예: 도서관에서 책 읽고 질문하기" value="' + esc(f.name) + '"></div></div>' +
+      '<div class="field" style="margin-top:10px;"><label for="evContent">증거 설명 <span class="tiny muted" style="font-weight:600;">(선택 · 말로 써도 돼요)</span></label>' +
+        ((typeof voiceWriteBarHtml === 'function') ? voiceWriteBarHtml('evContent') : '') +
+        '<textarea class="textarea" id="evContent" data-bind="ev.content" maxlength="400" placeholder="무엇을 했는지, 어땠는지 적어 보세요. 예: 도서관에서 궁금한 것을 찾아 질문을 적었다.">' + esc(f.content || '') + '</textarea>' +
+        ((typeof starterChipsHtml === 'function') ? starterChipsHtml('ev', 'evContent') : '') +
+      '</div>' +
       '<div class="field" style="margin-top:10px;"><span class="lbl">증거 사진 첨부하기 <span class="tiny muted" style="font-weight:600;">(최대 ' + MAX_EV_PHOTOS + '장 · 자동 압축)</span></span>' +
         '<div class="photo-add"><div id="evPreviewBox" class="ev-photo-strip">' + prevBox + '</div>' +
           '<label class="btn btn-soft file-btn">📷 사진 고르기<input type="file" id="evPhoto" accept="image/*" multiple></label>' +
@@ -5335,10 +5686,11 @@ function studentEvidenceHtml(stu) {
         '<input class="input" type="url" inputmode="url" id="evLinkUrl" data-bind="ev.linkUrl" placeholder="예: https://padlet.com/… 또는 https://youtu.be/…" value="' + esc(f.linkUrl || '') + '" autocapitalize="off" spellcheck="false">' +
         '<span class="tiny muted">패들렛·발표 영상 주소가 있으면 같이 남겨 주세요. (사진과 함께 드라이브에 기록돼요)</span></div>' +
       '<div class="err-text" id="evErr" style="margin-top:6px;"></div>' +
-      '<button type="button" class="btn btn-primary btn-block" id="btnEvAdd" data-act="ev-add" style="margin-top:4px;">' + ico('check') + ' 확인</button>' +
+      '<div class="ev-submit-row"><button type="button" class="btn btn-primary btn-block" id="btnEvAdd" data-act="ev-add" style="margin-top:4px;">' + ico('check') + (f.resubmitOf ? ' 고쳐서 다시 내기' : ' 확인') + '</button>' +
+        '<span class="draft-state" id="evDraftState">' + (ui.evDraftRestored ? '💾 임시저장 글 불러옴' : '') + '</span></div>' +
     '</section>' +
     '<section class="card" id="evListCard"><h3 class="card-title">실천 증거 목록 <span class="badge badge-neutral">' + evs.length + '건</span></h3>' +
-      resendBar + evidenceGroupsListHtml(goals, pageEvs) + pagerHtml('evPager', ui.evPage, pages, evs.length, 'ev-page') + '</section>';
+      resendBar + evidenceGroupsListHtml(goals, pageEvs, { allowResubmit: true }) + pagerHtml('evPager', ui.evPage, pages, evs.length, 'ev-page') + '</section>';
 }
 ACTIONS['ev-page'] = function (el) {
   const p = Number(el.getAttribute('data-page')) || 1;
@@ -5433,9 +5785,9 @@ ACTIONS['ev-clear-photo'] = function () {
   render();
 };
 const EV_DUP_MS = 5000;
-function evDrivePayload(evId, evDate, evName, linkUrl, stu, goal, photos) {
+function evDrivePayload(evId, evDate, evName, linkUrl, stu, goal, photos, extra) {
   const attr = getAttr(goal.attrId);
-  return {
+  const base = {
     submissionId: evId,
     grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), number: String(stu.num || ''),
     name: stu.name || '', date: evDate, title: evName,
@@ -5444,6 +5796,8 @@ function evDrivePayload(evId, evDate, evName, linkUrl, stu, goal, photos) {
     linkUrl: linkUrl || '',
     photosBase64: photos || [], photoBase64: (photos && photos[0]) || '', photoCount: (photos || []).length
   };
+  /* v5: 증거 설명·원래 번호(evidenceSeq)·수정 차수(revisionNo) — 수정 재제출은 번호를 새로 따지 않고 _수정N을 붙인다 */
+  return Object.assign(base, extra || {});
 }
 ACTIONS['ev-add'] = async function () {
   if (forms.evBusy) return;
@@ -5454,21 +5808,29 @@ ACTIONS['ev-add'] = async function () {
   const goalSel = document.getElementById('evGoalSelect');
   if (goalSel) forms.ev.goalId = goalSel.value;
   const dateInp = document.getElementById('evDate'), nameInp = document.getElementById('evName'), linkInp = document.getElementById('evLinkUrl');
+  const contentInp = document.getElementById('evContent');
   if (dateInp) forms.ev.date = dateInp.value;
   if (nameInp) forms.ev.name = nameInp.value;
   if (linkInp) forms.ev.linkUrl = linkInp.value;
+  if (contentInp) forms.ev.content = contentInp.value;
+  /* 3칸 가이드가 남아 있으면 비어 있는 「증거 설명」에 합쳐 준다 */
+  if (typeof composeGuideDraft === 'function' && !String(forms.ev.content || '').trim()) {
+    const composed = composeGuideDraft(forms.ev);
+    if (composed) forms.ev.content = composed;
+  }
   const goals = getGoalsOf(stu.id);
   const goal = goals.find(g => g.id === forms.ev.goalId) || null;
   if (!goal) { if (err) err.textContent = '먼저 증거를 올릴 목표를 골라 주세요.'; return; }
   const date = forms.ev.date || todayStr();
   const name = (forms.ev.name || '').trim();
+  const content = String(forms.ev.content || '').trim();
   const rawLink = String(forms.ev.linkUrl || '').trim();
   const linkUrl = rawLink ? normHttpUrl(rawLink) : '';
   if (!date) { if (err) err.textContent = '날짜를 골라 주세요.'; return; }
   if (!name) { if (err) err.textContent = '증거 이름을 적어 주세요.'; return; }
   if (linkUrl && !/^https?:\/\/[^\s]+$/i.test(linkUrl)) { if (err) err.textContent = '링크 주소를 확인해 주세요. (예: https://padlet.com/…)'; return; }
   /* 중-3: 같은 내용을 5초 안에 두 번 누르면 한 번만 저장(중복 클릭 방지) */
-  const sig = goal.id + '|' + date + '|' + name + '|' + linkUrl + '|' + ((forms.ev.photos || []).length);
+  const sig = goal.id + '|' + date + '|' + name + '|' + linkUrl + '|' + content + '|' + ((forms.ev.photos || []).length) + '|' + (forms.ev.resubmitOf || '');
   const lastSub = forms.evLastSubmit;
   if (lastSub && lastSub.sig === sig && Date.now() - lastSub.at < EV_DUP_MS) {
     if (err) err.textContent = '방금 같은 증거를 올렸어요. 잠시 뒤에 다시 시도해 주세요.';
@@ -5480,43 +5842,60 @@ ACTIONS['ev-add'] = async function () {
   if (btn) { btn.disabled = true; btn.textContent = '저장하는 중…'; }
   const evId = uid('ev_');
   let localPhotos = (Array.isArray(forms.ev.photos) && forms.ev.photos.length) ? forms.ev.photos.slice(0, MAX_EV_PHOTOS) : (forms.ev.photo ? [forms.ev.photo] : []);
+  const dataPhotos = localPhotos.filter(u => /^data:/i.test(String(u)));
+  /* v5: 수정 재제출 — 원래 번호(evidenceSeq)와 수정 차수(revisionNo)를 유지 */
+  const resubmitOrig = forms.ev.resubmitOf ? DB.evidence[forms.ev.resubmitOf] : null;
+  const evSeq = String(forms.ev.evidenceSeq || (resubmitOrig && resubmitOrig.evidenceSeq) || '');
+  const revNo = resubmitOrig ? (Number(forms.ev.revisionNo) || (Number(resubmitOrig.revisionNo) || 0) + 1) : 0;
+  const inheritPhotos = (resubmitOrig && Array.isArray(forms.ev.inheritPhotos)) ? forms.ev.inheritPhotos.slice() : [];
   let photoDriveUrls = [], photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false, photoPending = false;
+  let driveSeq = evSeq, driveRev = revNo, drivePhotoNames = [], driveTextName = '';
   const driveUrl = getDriveWebhookUrl();
   try {
     if (IS_WEB && driveUrl) {
       try {
         if (btn) btn.textContent = '드라이브에 저장하는 중…';
-        const js = await drivePost(driveUrl, evDrivePayload(evId, date, name, linkUrl, stu, goal, localPhotos));
+        const js = await drivePost(driveUrl, evDrivePayload(evId, date, name, linkUrl, stu, goal, dataPhotos, { content: content, evidenceSeq: evSeq, revisionNo: revNo }));
         if (js.ok === false) throw new Error(js.message || 'drive error');
         if (Array.isArray(js.photoDriveUrls) && js.photoDriveUrls.length) photoDriveUrls = js.photoDriveUrls.filter(Boolean);
         else if (js.photoDriveUrl || js.photoUrl) photoDriveUrls = [String(js.photoDriveUrl || js.photoUrl)];
         photoDriveUrl = photoDriveUrls[0] || '';
         driveFileUrl = String(js.driveFileUrl || js.fileUrl || '');
         driveFolderUrl = String(js.folderUrl || '');
-        if (localPhotos.length && !photoDriveUrl) throw new Error('사진 주소가 응답에 없어요');
+        if (js.number !== undefined && js.number !== null && js.number !== '') driveSeq = String(js.number);
+        if (js.revisionNo !== undefined && js.revisionNo !== null) driveRev = Number(js.revisionNo) || revNo;
+        if (Array.isArray(js.photoNames)) drivePhotoNames = js.photoNames.slice();
+        driveTextName = String(js.textName || '');
+        if (dataPhotos.length && !photoDriveUrl) throw new Error('사진 주소가 응답에 없어요');
         driveSaved = true;
       } catch (e) {
         driveSaved = false; photoDriveUrls = []; photoDriveUrl = ''; driveFileUrl = ''; driveFolderUrl = '';
-        photoPending = localPhotos.length > 0;
+        photoPending = dataPhotos.length > 0;
         if (photoPending) {
           /* 상-3: 실패한 사진(base64)은 Firebase로 보내지 않고 이 기기의 '재전송 대기' 큐에만 둔다 */
-          resendPut({ id: evId, photos: localPhotos.slice(), pending: true, queuedAt: Date.now(), tries: 1 });
+          resendPut({ id: evId, photos: dataPhotos.slice(), pending: true, queuedAt: Date.now(), tries: 1 });
         }
         toast('드라이브 전송에 실패해 사진을 이 기기에 보관했어요. 연결되면 다시 보내요', 'err');
       }
     }
     if (!session || session.role !== 'student') return;
     const useInline = !photoPending && !driveSaved && localPhotos.length > 0;   // 드라이브 없는 로컬 전용 모드
+    /* v5: 수정 재제출인데 새 사진 없이 기존 사진(드라이브 주소)만 이어갈 때는 원래 사진 주소를 그대로 물려받는다 */
+    if (resubmitOrig && !dataPhotos.length && !photoDriveUrl && inheritPhotos.length) {
+      photoDriveUrls = inheritPhotos.slice(); photoDriveUrl = inheritPhotos[0] || '';
+    }
     const ev = {
-      id: evId, studentId: stu.id,
+      id: evId, studentId: stu.id, grade: String(stu.grade || ''),
       goalId: goal.id, goalType: goal.kind, attrId: goal.attrId, attrName: getAttr(goal.attrId).ko, goalTitle: goal.goalText || '',
-      date: date, name: name,
+      date: date, name: name, content: content,
       photo: useInline ? (localPhotos[0] || '') : '',
       photos: useInline ? localPhotos.slice() : [],
       photoDriveUrl: photoDriveUrl, photoDriveUrls: photoDriveUrls,
       driveFileUrl: driveFileUrl, driveFolderUrl: driveFolderUrl,
       photoPending: photoPending,
       linkUrl: linkUrl,
+      evidenceSeq: driveSeq, revisionNo: driveRev, resubmitOf: resubmitOrig ? resubmitOrig.id : '',
+      drivePhotoNames: drivePhotoNames, driveTextName: driveTextName,
       status: 'pending', emoji: '', reason: '', praiseComment: '', reviewedAt: 0, seen: false, createdAt: Date.now()
     };
     let saved = commitEntity('evidence', ev.id, ev);
@@ -5536,21 +5915,30 @@ ACTIONS['ev-add'] = async function () {
         forms.evNoPhotoDraft = Object.assign({}, ev, { photo: '', photos: [] });
         if (err) err.innerHTML = (quota ? '저장 공간이 부족해 사진까지 저장하지 못했어요.' : '저장하지 못했어요.') +
           ' <button type="button" class="btn btn-sm btn-soft" data-act="ev-add-nophoto" id="btnEvSaveNoPhoto">사진 빼고 글·링크만 저장</button>';
-        if (quota && useInline && photoPending) { /* noop */ }
         return;
       }
     }
+    /* v5: 미수락 증거를 고쳐 다시 낸 경우 → 원래 기록은 '수정 재제출됨'으로 정리(목록·통계에서 빠짐) */
+    if (resubmitOrig && resubmitOrig.id) {
+      const curOrig = DB.evidence[resubmitOrig.id];
+      if (curOrig) {
+        const origUpd = Object.assign({}, curOrig, { superseded: true, supersededBy: evId, seen: true, supersededAt: Date.now() });
+        commitEntity('evidence', resubmitOrig.id, origUpd);
+      }
+    }
     if (photoPending && RESEND[evId]) {
-      RESEND[evId].meta = { grade: stu.grade, classNum: stu.classNum, num: stu.num, name: stu.name, date: date, title: name, goalId: goal.id, goalType: goal.kind, goalTypeLabel: goalTypeLabelOf(goal.kind), attrId: goal.attrId, attrName: getAttr(goal.attrId).ko, goalTitle: goal.goalText || '', linkUrl: linkUrl };
+      RESEND[evId].meta = { grade: stu.grade, classNum: stu.classNum, num: stu.num, name: stu.name, date: date, title: name, content: content, goalId: goal.id, goalType: goal.kind, goalTypeLabel: goalTypeLabelOf(goal.kind), attrId: goal.attrId, attrName: getAttr(goal.attrId).ko, goalTitle: goal.goalText || '', linkUrl: linkUrl, evidenceSeq: driveSeq, revisionNo: driveRev };
       resendPut(RESEND[evId]);
     }
     /* 드라이브는 비공개 저장이 원칙 → 사진은 올린 학생 기기의 로컬 보관함에 사본을 남겨 앱 화면에서 보여 준다(재전송 대상 아님) */
-    if (driveSaved && localPhotos.length) resendPut({ id: evId, photos: localPhotos.slice(), pending: false, savedAt: Date.now() });
+    if (driveSaved && dataPhotos.length) resendPut({ id: evId, photos: dataPhotos.slice(), pending: false, savedAt: Date.now() });
     forms.evLastSubmit = { sig: sig, at: Date.now() };
-    forms.ev = { date: todayStr(), name: '', photo: '', photos: [], linkUrl: '', goalId: forms.ev.goalId };
+    forms.ev = (typeof freshEvFormV5 === 'function') ? freshEvFormV5({ goalId: forms.ev.goalId }) : { date: todayStr(), name: '', content: '', photo: '', photos: [], linkUrl: '', goalId: forms.ev.goalId, gWhen: '', gWhat: '', gFeel: '', resubmitOf: '', evidenceSeq: '', revisionNo: 0, inheritPhotos: [] };
+    ui.evDraftRestored = false;
+    if (typeof clearEvDraftV5 === 'function') clearEvDraftV5(stu.id);
     ui.evPage = 1;
     render();
-    toast(driveSaved ? '실천 증거를 올렸어요! 선생님 확인을 기다려요' : (photoPending ? '실천 증거를 올렸어요! 사진은 연결되면 다시 보내요' : '실천 증거를 올렸어요! 선생님 확인을 기다려요'), 'ok');
+    toast(resubmitOrig ? '✏️ 고쳐서 다시 냈어요! 선생님 확인을 기다려요' : (driveSaved ? '실천 증거를 올렸어요! 선생님 확인을 기다려요' : (photoPending ? '실천 증거를 올렸어요! 사진은 연결되면 다시 보내요' : '실천 증거를 올렸어요! 선생님 확인을 기다려요')), 'ok');
   } finally {
     /* 상-4: 실패해도 버튼이 '저장하는 중…' 상태로 잠긴 채 남지 않도록 반드시 복구 */
     forms.evBusy = false;
@@ -5566,7 +5954,10 @@ ACTIONS['ev-add-nophoto'] = function () {
   if (!commitEntity('evidence', ev.id, ev)) { toast('저장하지 못했어요. 다시 시도해 주세요.', 'err'); return; }
   forms.evNoPhotoDraft = null;
   forms.evLastSubmit = { sig: 'nophoto-' + ev.id, at: Date.now() };
-  forms.ev = { date: todayStr(), name: '', photo: '', photos: [], linkUrl: '', goalId: forms.ev.goalId };
+  const goalIdKeep = forms.ev.goalId;
+  forms.ev = (typeof freshEvFormV5 === 'function') ? freshEvFormV5({ goalId: goalIdKeep }) : { date: todayStr(), name: '', content: '', photo: '', photos: [], linkUrl: '', goalId: goalIdKeep, gWhen: '', gWhat: '', gFeel: '', resubmitOf: '', evidenceSeq: '', revisionNo: 0, inheritPhotos: [] };
+  ui.evDraftRestored = false;
+  if (typeof clearEvDraftV5 === 'function') clearEvDraftV5(session.studentId);
   ui.evPage = 1;
   render();
   toast('사진을 빼고 글·링크만 저장했어요', 'ok');
@@ -5640,30 +6031,57 @@ ACTIONS['ev-resend-now'] = function () {
 
 /* ───────────── ⑤ 성찰하기 ───────────── */
 function studentReflectHtml(stu) {
-  const r = getReflection(stu.id);
+  const r = getReflection(stu.id, stu.grade);
   REFLECT_QS.forEach(q => { if (forms.ref[q.key] === undefined) forms.ref[q.key] = (r[q.key] && r[q.key].text) || ''; });
-  return REFLECT_QS.map((q, i) => {
+  const draftNotice = ui.refDraftRestored
+    ? '<div class="draft-restored" id="refDraftRestored">💾 이 기기에 임시저장된 성찰 글을 불러왔어요. <button type="button" class="btn btn-sm btn-ghost" data-act="ref-draft-clear" id="btnRefDraftClear">임시저장 지우기</button></div>'
+    : '';
+  return draftNotice + REFLECT_QS.map((q, i) => {
     const saved = r[q.key];
     const n = i + 1;
     return '<section class="card reflect-card" data-reflect="' + q.key + '">' +
       '<div class="q"><span class="q-num">' + n + '</span>' + esc(q.q) + '</div>' +
+      ((typeof voiceWriteBarHtml === 'function') ? voiceWriteBarHtml('refQ' + n) : '') +
       '<textarea class="textarea" id="refQ' + n + '" data-bind="ref.' + q.key + '" placeholder="자유롭게 적어 보세요.">' + esc(forms.ref[q.key] || '') + '</textarea>' +
+      ((typeof starterChipsHtml === 'function') ? starterChipsHtml('ref', 'refQ' + n, q.key) : '') +
       '<div class="reflect-foot"><button type="button" class="btn btn-primary btn-sm" id="btnRefQ' + n + '" data-act="ref-save" data-q="' + q.key + '" data-n="' + n + '">확인</button>' +
-      '<span class="saved-stamp" id="refQ' + n + 'Status">' + (saved ? '저장됨 · ' + esc(fmtDT(saved.at)) : '') + '</span></div></section>';
+      '<span class="saved-stamp" id="refQ' + n + 'Status">' + (saved ? '저장됨 · ' + esc(fmtDT(saved.at)) : '') + '</span>' +
+      '<span class="draft-state" id="refDraftState' + n + '"></span></div></section>';
   }).join('');
 }
 ACTIONS['ref-save'] = function (el) {
+  if (!session || session.role !== 'student') return;
+  if (el && el.disabled) return;   // v5: 처리 중 중복 클릭 잠금
   const key = el.getAttribute('data-q'), n = el.getAttribute('data-n');
   const ta = document.getElementById('refQ' + n);
   const status = document.getElementById('refQ' + n + 'Status');
   const text = (ta ? ta.value : (forms.ref[key] || '')).trim();
   forms.ref[key] = ta ? ta.value : text;
   if (!text) { if (status) { status.textContent = '내용을 적어 주세요.'; status.style.color = '#d64545'; } return; }
+  if (el) { el.disabled = true; el.textContent = '저장 중…'; }
   const sid = session.studentId;
-  const cur = Object.assign({}, getReflection(sid));
-  cur[key] = { text: text, at: Date.now() };
-  if (!commitEntity('reflections', sid, cur)) return;
-  if (status) { status.textContent = '저장됨 · ' + fmtDT(cur[key].at); status.style.color = ''; }
+  const stu = getStudent(sid);
+  const gKey = String(stu ? stu.grade || '' : '');
+  /* v6: 성찰은 학년별(byGrade[학년])로 보존 — 진급해도 지난 학년 성찰이 덮이지 않는다. 예전 형식은 현재 학년 소유로 옮긴다. */
+  const base = (DB.reflections[sid] && typeof DB.reflections[sid] === 'object') ? Object.assign({}, DB.reflections[sid]) : {};
+  if (!base.byGrade || typeof base.byGrade !== 'object') {
+    const legacy = {};
+    REFLECT_QS.forEach(q => { if (base[q.key] && typeof base[q.key] === 'object') legacy[q.key] = Object.assign({}, base[q.key], { grade: gKey }); });
+    base.byGrade = {};
+    if (Object.keys(legacy).length) base.byGrade[gKey] = legacy;
+    delete base.q1; delete base.q2; delete base.q3;
+  }
+  if (!base.byGrade[gKey] || typeof base.byGrade[gKey] !== 'object') base.byGrade[gKey] = {};
+  base.byGrade[gKey][key] = { text: text, at: Date.now(), grade: gKey };
+  /* 하위 호환: 최신 성찰을 q1~q3에도 미러로 둔다(다른 화면·내보내기가 그대로 읽도록) */
+  base[key] = base.byGrade[gKey][key];
+  base.grade = gKey;
+  delete base.updatedAt;
+  const ok = commitEntity('reflections', sid, base);
+  if (!ok) { if (el) { el.disabled = false; el.textContent = '확인'; } return; }
+  if (typeof clearRefDraftV5 === 'function') clearRefDraftV5(sid);
+  if (status) { status.textContent = '저장됨 · ' + fmtDT(base.byGrade[gKey][key].at); status.style.color = ''; }
+  setTimeout(() => { if (el && document.body.contains(el)) { el.disabled = false; el.textContent = '확인'; } }, 500);
   toast('성찰을 저장했어요 ✍️', 'ok');
 };
 
@@ -5716,8 +6134,12 @@ function showResultPopup(e, remain) {
       '<div class="result-reason" id="resultReason">' + esc(e.reason || '다시 한번 도전해 보세요!') + '</div>' +
       '<div class="result-sub" style="margin-top:8px;">다시 도전할 수 있어요! 💪</div>';
   }
+  const resubmitBtn = (e.status === 'rejected')
+    ? '<button type="button" class="btn btn-accent" data-act="resubmit-start" data-id="' + esc(e.id) + '" id="btnResubmitResult">✏️ 고쳐서 다시 내기</button>'
+    : '';
   openModal(html + '<div class="modal-actions" style="justify-content:center;">' +
     '<button type="button" class="btn" data-act="result-later" id="btnResultLater">나중에 보기</button>' +
+    resubmitBtn +
     '<button type="button" class="btn btn-primary" data-act="result-confirm" data-id="' + esc(e.id) + '" id="btnResultConfirm" style="min-width:140px;">확인</button></div>' +
     (remain > 1 ? '<p class="tiny muted" style="text-align:center;margin-top:6px;">확인할 결과가 더 있어요 (' + (remain - 1) + '개)</p>' : '') +
     '<p class="tiny muted" style="text-align:center;margin-top:6px;">결과는 홈의 선생님 알림 카드에서 언제든 다시 볼 수 있어요.</p>', { locked: false });
@@ -5725,7 +6147,7 @@ function showResultPopup(e, remain) {
 function showNotePopup(n) {
   popupShowing = true;
   openModal('<div class="note-pop-ico">💌</div>' +
-    '<div class="result-title note-title" id="notePopupTitle">선생님의 응원 쪽지</div>' +
+    '<div class="result-title note-title" id="notePopupTitle">' + (n && n.encourage ? '선생님의 격려 쪽지' : '선생님의 응원 쪽지') + '</div>' +
     '<div class="note-pop-msg" id="notePopupMsg">' + esc(n.message || '') + '</div>' +
     '<div class="modal-actions" style="justify-content:center;">' +
     '<button type="button" class="btn" data-act="note-later" id="btnNoteLater">나중에 보기</button>' +
@@ -6039,7 +6461,8 @@ function dashOverviewHtml() {
       '<div class="class-block-head"><span>' + esc(c.label) + '</span><span class="cnt">' + (rows.length ? rows.length + '명 · 2주 이상 없음' : '모두 참여 중') + '</span></div>' +
       '<div class="class-block-body">' +
         (rows.length ? rows.map(x =>
-          '<div class="inactive-row" data-stu="' + esc(x.s.id) + '">' +
+          '<div class="inactive-row' + ((ui.inactiveSel && ui.inactiveSel[x.s.id]) ? ' picked' : '') + '" data-stu="' + esc(x.s.id) + '">' +
+            '<input type="checkbox" class="inactive-pick pick-box" data-pick-act="inactive-toggle" data-stu="' + esc(x.s.id) + '" id="inactivePick-' + esc(x.s.id) + '" aria-label="' + esc(x.s.name) + ' 격려 쪽지 대상 선택"' + ((ui.inactiveSel && ui.inactiveSel[x.s.id]) ? ' checked' : '') + '>' +
             '<canvas data-avatar="' + esc(x.s.charCode || '') + '" data-zoom="full"></canvas>' +
             '<div><div class="ir-name">' + esc(x.s.name) + ' <span class="muted" style="font-weight:600;font-size:12px;">' + esc(x.s.num) + '번</span></div>' +
             '<div class="ir-meta">' + (x.last ? '마지막 증거 ' + esc(fmtDot(x.last)) + ' · ' + daysSince(x.last) + '일 전' : '아직 올린 증거가 없어요') + '</div></div>' +
@@ -6054,6 +6477,9 @@ function dashOverviewHtml() {
   const top = gradeCardsHtml() + '<div class="dash-filters" id="dashFilters">' + gradeFilterHtml('dashGradeFilter') + classFilterHtml('dashClassFilter') + '</div>' +
     '<div class="dash-toolbar" id="dashToolbar">' +
       '<button type="button" class="btn btn-accent btn-sm" id="btnTvBoard" data-act="tv-open">' + ico('monitor') + ' 교실 TV 이달의 실천왕 보드</button>' +
+      '<button type="button" class="btn btn-green-soft btn-sm" id="btnBulkEv" data-act="bulk-ev-open">' + ico('users') + ' 🎯 단체 증거 올리기</button>' +
+      '<button type="button" class="btn btn-soft btn-sm" id="btnPromoteDash" data-act="promote-open">🎓 학년 진급</button>' +
+      '<button type="button" class="btn btn-gold btn-sm" id="btnGrowthPrintOpen" data-act="growth-print-open">' + ico('printer') + ' 🖨️ 성장 포트폴리오 인쇄</button>' +
       '<button type="button" class="btn btn-soft btn-sm" id="btnExportXlsx" data-act="export-xlsx">' + ico('download') + ' 생기부·상담용 엑셀(.xlsx) 다운로드</button>' +
     '</div>';
   const cfNow = schoolClassFilter();
@@ -6069,10 +6495,33 @@ function dashOverviewHtml() {
     attrBalanceHtml() +
     '<section class="card" id="inactiveSection"><h3 class="card-title">2주(14일) 이상 증거 신청이 없는 학생</h3>' +
       '<p class="card-sub" style="margin-bottom:10px;">오늘 기준(서버 시각 보정)으로 마지막 증거가 14일 이상 지났거나, 아직 증거를 올리지 않은 학생을 학년·반별로 모았어요. 기기 시계가 틀려도 기준일은 서버 시각을 따릅니다.</p>' +
-      '<div id="inactiveByClass">' + blocks + '</div></section>';
+      '<div id="inactiveByClass">' + blocks + '</div>' +
+      ((typeof inactiveActionsHtml === 'function') ? inactiveActionsHtml() : '') + '</section>';
 }
 
-/* ───────────── ⑤ 학습자상 균형 차트 (10가지 신청·완료) ───────────── */
+/* ───────────── ⑤ 학습자상 균형 차트 (10가지 쏠림·공백 + 레이더 + 다음 달 추천) ───────────── */
+function attrRadarSvgHtml(rows) {
+  const cx = 130, cy = 130, R = 88;
+  /* 두 계열(신청 목표 수·수락 증거 수)을 각자의 최댓값으로 정규화해 모양이 서로 가리지 않게 한다 */
+  const maxApp = Math.max(1, Math.max.apply(null, rows.map(r => r.applied)));
+  const maxAcc = Math.max(1, Math.max.apply(null, rows.map(r => r.accepted)));
+  const ang = i => (-90 + i * 36) * Math.PI / 180;
+  const ringD = f => ATTRS.map((a, i) => { const an = ang(i); return (i ? 'L' : 'M') + (cx + R * f * Math.cos(an)).toFixed(1) + ' ' + (cy + R * f * Math.sin(an)).toFixed(1); }).join(' ') + ' Z';
+  const polyD = (key, maxKey) => rows.map((r, i) => { const an = ang(i); const rr = R * (Math.max(0, r[key]) / maxKey); return (i ? 'L' : 'M') + (cx + rr * Math.cos(an)).toFixed(1) + ' ' + (cy + rr * Math.sin(an)).toFixed(1); }).join(' ') + ' Z';
+  const axes = ATTRS.map((a, i) => {
+    const an = ang(i);
+    const x = cx + R * Math.cos(an), y = cy + R * Math.sin(an);
+    const lx = cx + (R + 20) * Math.cos(an), ly = cy + (R + 20) * Math.sin(an);
+    return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="ar-axis"/>' +
+      '<text x="' + lx.toFixed(1) + '" y="' + (ly + 5).toFixed(1) + '" text-anchor="middle" class="ar-label"><title>' + esc(a.ko) + '</title>' + a.emoji + '</text>';
+  }).join('');
+  return '<svg class="attr-radar" id="attrRadar" viewBox="0 0 260 260" role="img" aria-label="10가지 학습자상 레이더 차트">' +
+    '<path d="' + ringD(1) + '" class="ar-ring"/><path d="' + ringD(0.66) + '" class="ar-ring"/><path d="' + ringD(0.33) + '" class="ar-ring"/>' +
+    axes +
+    '<path d="' + polyD('applied', maxApp) + '" class="ar-poly applied" data-series="applied"/>' +
+    '<path d="' + polyD('accepted', maxAcc) + '" class="ar-poly accepted" data-series="accepted"/>' +
+    '</svg>';
+}
 function attrBalanceHtml() {
   const goals = scopeGoals();
   const evs = scopeEvidence();
@@ -6081,25 +6530,29 @@ function attrBalanceHtml() {
     const accepted = evs.filter(e => (e.attrId || (e.goalId && DB.goals[e.goalId] && DB.goals[e.goalId].attrId)) === a.id && e.status === 'accepted').length;
     return { a: a, applied: gs.length, done: gs.filter(g => g.completed).length, accepted: accepted };
   });
-  const maxA = Math.max(1, Math.max.apply(null, rows.map(r => r.applied)));
+  const maxA = Math.max(1, Math.max.apply(null, rows.map(r => Math.max(r.applied, r.accepted))));
   const maxV = Math.max.apply(null, rows.map(r => r.applied));
   const minV = Math.min.apply(null, rows.map(r => r.applied));
   const total = rows.reduce((s, r) => s + r.applied, 0);
   const totalDone = rows.reduce((s, r) => s + r.done, 0);
+  const totalAcc = rows.reduce((s, r) => s + r.accepted, 0);
   const balanced = maxV === minV;
   const items = rows.map(r => {
     const isMax = total > 0 && !balanced && r.applied === maxV && maxV > 0;
-    const isMin = total > 0 && !balanced && r.applied === minV;
+    const isEmpty = r.applied === 0;
+    const isMin = total > 0 && !balanced && r.applied === minV && !isEmpty;
     const aw = r.applied ? Math.max(5, Math.round(r.applied / maxA * 100)) : 0;
     const dw = r.done ? Math.max(4, Math.round(r.done / maxA * 100)) : 0;
-    return '<div class="balance-row' + (isMax ? ' is-max' : '') + (isMin ? ' is-min' : '') + '" data-attr="' + r.a.id + '" data-applied="' + r.applied + '" data-done="' + r.done + '" data-accepted="' + r.accepted + '">' +
+    const vw = r.accepted ? Math.max(4, Math.round(r.accepted / maxA * 100)) : 0;
+    return '<div class="balance-row' + (isMax ? ' is-max' : '') + (isMin ? ' is-min' : '') + (isEmpty ? ' is-empty' : '') + '" data-attr="' + r.a.id + '" data-applied="' + r.applied + '" data-done="' + r.done + '" data-accepted="' + r.accepted + '">' +
       '<span class="br-emoji" style="background:' + r.a.color + '22">' + r.a.emoji + '</span>' +
       '<span class="br-name">' + esc(r.a.ko) + '</span>' +
-      '<span class="br-bar"><i class="br-fill applied" style="width:' + aw + '%;background:' + r.a.color + '"></i>' + (dw ? '<i class="br-fill done" style="width:' + dw + '%"></i>' : '') + '</span>' +
-      '<span class="br-nums"><b>신청 ' + r.applied + '</b> · 완료 ' + r.done + '</span>' +
-      (isMax ? '<span class="br-flag many">많이</span>' : (isMin ? '<span class="br-flag few">적게</span>' : '')) +
+      '<span class="br-bar"><i class="br-fill applied" style="width:' + aw + '%;background:' + r.a.color + '"></i>' + (dw ? '<i class="br-fill done" style="width:' + dw + '%"></i>' : '') + (vw ? '<i class="br-fill accepted" style="width:' + vw + '%"></i>' : '') + '</span>' +
+      '<span class="br-nums"><b>신청 ' + r.applied + '</b> · 완료 ' + r.done + ' · 수락 ' + r.accepted + '</span>' +
+      (isMax ? '<span class="br-flag many">많이</span>' : '') + (isEmpty ? '<span class="br-flag empty">비어 있음</span>' : (isMin ? '<span class="br-flag few">적게</span>' : '')) +
     '</div>';
   }).join('');
+  const emptyList = rows.filter(r => r.applied === 0);
   let summary = '아직 신청한 목표가 없어서 균형을 볼 수 없어요.';
   if (total > 0) {
     const maxNames = rows.filter(r => r.applied === maxV).map(r => r.a.ko);
@@ -6108,11 +6561,28 @@ function attrBalanceHtml() {
       ? '10가지 학습자상에 고르게 도전하고 있어요! (모두 ' + maxV + '건)'
       : '가장 많이 선택한 학습자상: <b>' + esc(maxNames.join(', ')) + '</b> (' + maxV + '건) · 가장 적게 선택한 학습자상: <b>' + esc(minNames.join(', ')) + '</b> (' + minV + '건)';
   }
-  return '<section class="card" id="attrBalanceSection"><h3 class="card-title">10가지 학습자상 균형 차트' + (isSchoolAdmin() && gradeOf(ui.gradeFilter) ? ' <span class="badge badge-grade">' + gradeOf(ui.gradeFilter) + '학년</span>' : (isSchoolAdmin() ? ' <span class="badge badge-neutral">전체</span>' : '')) + '</h3>' +
-    '<p class="card-sub" style="margin-bottom:8px;">막대는 <b>신청한 목표 수</b>, 금색 부분은 <b>완료(메달)한 목표 수</b>예요. 어떤 학습자상에 몰려 있고 어떤 것이 비어 있는지 한눈에 보세요.</p>' +
-    '<div class="balance-legend"><span><i class="lg applied"></i>신청</span><span><i class="lg done"></i>완료(메달)</span><span class="lg-total">전체 신청 ' + total + '건 · 완료 ' + totalDone + '건</span></div>' +
-    '<div class="attr-balance-chart" id="attrBalanceChart" role="img" aria-label="10가지 학습자상별 신청·완료 막대 차트">' + items + '</div>' +
-    '<div class="balance-summary" id="attrBalanceSummary">' + summary + '</div></section>';
+  const emptyHtml = emptyList.length
+    ? '<div class="balance-empty" id="attrBalanceEmpty">🕳️ 아직 아무도 신청하지 않은 학습자상 <b>' + emptyList.length + '개</b>: ' + emptyList.map(r => r.a.emoji + ' ' + esc(r.a.ko)).join(', ') + '</div>'
+    : '<div class="balance-empty all-covered" id="attrBalanceEmpty">✅ 10가지 학습자상 모두 신청 기록이 있어요!</div>';
+  /* 다음 달 추천 목표 — 실천이 가장 적은(신청·수락 모두 적은) 학습자상 하나 */
+  const rec = rows.slice().sort((x, y) => (x.applied - y.applied) || (x.accepted - y.accepted) || (ATTRS.findIndex(a => a.id === x.a.id) - ATTRS.findIndex(a => a.id === y.a.id)))[0];
+  const gradeForRec = isSchoolAdmin() ? (schoolGradeFilter() || '') : adminGrade();
+  let recExample = '';
+  if (gradeForRec) { const c = getAttrConf(gradeForRec, rec.a.id); if (c && c.goal) recExample = c.goal; }
+  if (!recExample && typeof GOOD_EV_EXAMPLES !== 'undefined' && GOOD_EV_EXAMPLES[rec.a.id]) recExample = '좋은 증거 예시: ' + GOOD_EV_EXAMPLES[rec.a.id][0];
+  const recHtml = '<div class="attr-recommend" id="attrRecommendation" data-attr="' + rec.a.id + '">' +
+    '<div class="arw-title">📌 다음 달 추천 목표 <span class="badge badge-grade">' + rec.a.emoji + ' ' + esc(rec.a.ko) + '</span></div>' +
+    '<div class="arw-body">지금 이 학습자상은 신청 ' + rec.applied + '건 · 수락 증거 ' + rec.accepted + '건으로 가장 적어요. 다음 달에는 아이들이 한 번씩 도전해 볼 수 있게 안내해 보세요.</div>' +
+    (recExample ? '<div class="arw-ex tiny muted">' + esc(recExample) + '</div>' : '') +
+    '</div>';
+  const scopeBadge = isSchoolAdmin() && gradeOf(ui.gradeFilter) ? ' <span class="badge badge-grade">' + gradeOf(ui.gradeFilter) + '학년</span>' : (isSchoolAdmin() ? ' <span class="badge badge-neutral">전체</span>' : ' <span class="badge badge-grade">' + adminGrade() + '학년 ' + adminClassNum() + '반</span>');
+  return '<section class="card" id="attrBalanceSection"><h3 class="card-title">10가지 학습자상 균형 차트' + scopeBadge + '</h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">막대는 <b>신청한 목표 수</b>, 금색 부분은 <b>완료(메달)한 목표 수</b>, 옅은 선은 <b>수락된 증거 수</b>예요. 어디에 몰려 있고 무엇이 비어 있는지 한눈에 보세요.</p>' +
+    '<div class="balance-legend"><span><i class="lg applied"></i>신청</span><span><i class="lg done"></i>완료(메달)</span><span><i class="lg accepted"></i>수락 증거</span><span class="lg-total">전체 신청 ' + total + '건 · 완료 ' + totalDone + '건 · 수락 ' + totalAcc + '건</span></div>' +
+    '<div class="balance-viz"><div class="attr-balance-chart" id="attrBalanceChart" role="img" aria-label="10가지 학습자상별 신청·완료 막대 차트">' + items + '</div>' +
+      '<div class="attr-radar-wrap"><div class="radar-title tiny muted">레이더로 보기</div>' + attrRadarSvgHtml(rows) +
+        '<div class="radar-legend tiny muted"><span><i class="lg applied"></i>신청</span><span><i class="lg accepted"></i>수락 증거</span></div></div></div>' +
+    '<div class="balance-summary" id="attrBalanceSummary">' + summary + '</div>' + emptyHtml + recHtml + '</section>';
 }
 
 /* ───────────── ③ 학생 현황 — 증거 신청 심사 ───────────── */
@@ -6120,6 +6590,7 @@ const REVIEW_PAGE_SIZE = 20;
 function dashReviewHtml() {
   const all = scopeEvidence();
   const pend = all.filter(e => e.status === 'pending');
+  window.__v5PendingOrder = pend.map(e => e.id);
   const list = (ui.reviewFilter === 'pending' ? pend : all.slice().sort((a, b) => {
     const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
     return pa - pb || (b.createdAt || 0) - (a.createdAt || 0);
@@ -6140,7 +6611,8 @@ function dashReviewHtml() {
   return filters + '<div class="list-summary tiny muted" id="reviewSummary">' + (ui.reviewFilter === 'pending' ? '대기 중' : '전체') + ' ' + list.length + '건' + (pages > 1 ? ' · ' + ui.reviewPage + ' / ' + pages + '쪽' : '') + '</div>' +
     '<div id="reviewList">' + pageList.map(e => {
     const stu = getStudent(e.studentId) || { name: '(삭제된 학생)', grade: '?', classNum: '?', num: '?', charCode: '' };
-    return '<div class="review-item' + (e.status === 'pending' ? ' is-pending' : '') + '" data-ev="' + esc(e.id) + '" data-status="' + esc(e.status) + '">' +
+    const isNext = (ui.reviewNextId === e.id && e.status === 'pending');
+    return '<div class="review-item' + (e.status === 'pending' ? ' is-pending' : '') + (isNext ? ' is-next' : '') + '" id="reviewItem-' + esc(e.id) + '" data-ev="' + esc(e.id) + '" data-status="' + esc(e.status) + '"' + (isNext ? ' data-next="1"' : '') + '>' +
       '<div class="ri-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '" data-zoom="full"></canvas></div>' +
       '<div class="ri-body"><div class="ri-who">' + esc(stu.name) + '<small>' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번</small></div>' +
         '<div class="ri-name">' + esc(e.name) + (e.byTeacher ? ' <span class="badge badge-teacher" data-teacher="1">👩‍🏫 교사 기록</span>' : '') + '</div>' +
@@ -6207,17 +6679,19 @@ ACTIONS['accept-open'] = function (el) {
   const e = DB.evidence[id]; if (!e) return;
   if (e.status !== 'pending') { toast('이미 다른 선생님이 심사 완료한 항목이에요(' + reviewStatusLabel(e.status) + ')', 'err'); render(); return; }
   const stu = getStudent(e.studentId);
+  const pend = scopeEvidence().filter(x => x.status === 'pending').length;
   forms.acceptEv = id; forms.acceptEmoji = ''; forms.acceptComment = '';
   forms.acceptBase = { status: e.status, reviewVersion: Number(e.reviewVersion) || 0 };
   openModal('<h3 class="modal-title">어떤 이모티콘을 선물할까요?</h3>' +
-    '<p class="modal-sub">' + esc(stu ? stu.name : '학생') + ' · ' + esc(e.name) + '</p>' +
+    '<p class="modal-sub">' + esc(stu ? stu.name : '학생') + ' · ' + esc(e.name) + (pend > 1 ? ' <span class="badge badge-pending">남은 미심사 ' + pend + '건</span>' : '') + '</p>' +
+    ((typeof reviewPreviewHtml === 'function') ? reviewPreviewHtml(e) : '') +
     '<div class="emoji-pick" id="emojiPick">' + ACCEPT_EMOJIS.map(em =>
       '<button type="button" class="emoji-btn" data-act="accept-emoji" data-emoji="' + em + '" aria-label="' + em + '">' + em + '</button>').join('') + '</div>' +
-    '<p class="tiny muted">이모티콘을 고르면 학생 화면에 크게 보여요.</p>' +
+    '<p class="tiny muted">이모티콘을 고르면 학생 화면에 크게 보여요. 수락하면 다음 미심사 학생으로 자동으로 넘어가요.</p>' +
     '<div class="field" style="margin-top:8px;"><label for="acceptComment">한 줄 칭찬 코멘트 (선택 · 칭찬 스티커북에 붙어요)</label>' +
     '<input class="input" id="acceptComment" data-bind="acceptComment" maxlength="80" placeholder="예: 스스로 질문을 찾아보는 모습이 정말 멋졌어요!"></div>' +
     '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
-    '<button type="button" class="btn btn-primary" data-act="accept-confirm" id="btnAcceptConfirm" disabled>수락 확정</button></div>');
+    '<button type="button" class="btn btn-primary" data-act="accept-confirm" id="btnAcceptConfirm" disabled>수락 확정</button></div>', { cls: 'modal-review' });
 };
 ACTIONS['accept-emoji'] = function (el) {
   forms.acceptEmoji = el.getAttribute('data-emoji');
@@ -6229,45 +6703,49 @@ ACTIONS['accept-confirm'] = async function () {
   const inp = document.getElementById('acceptComment');
   const comment = String(inp ? inp.value : (forms.acceptComment || '')).trim();
   const btn = document.getElementById('btnAcceptConfirm');
-  if (btn) btn.disabled = true;
+  if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = '수락 중…'; }
   const em = forms.acceptEmoji;
   const expected = forms.acceptBase || { reviewVersion: Number(e.reviewVersion) || 0 };
   const res = await submitReview(e.id, { status: 'accepted', emoji: em, praiseComment: comment, reason: '' }, expected);
   forms.acceptEv = null; forms.acceptEmoji = ''; forms.acceptComment = ''; forms.acceptBase = null;
   closeModal();
-  render();
-  if (!res.ok) { toast(res.msg || '심사하지 못했어요', 'err'); return; }
+  if (!res.ok) { render(); toast(res.msg || '심사하지 못했어요', 'err'); return; }
   toast('수락했어요 ' + em, 'ok');
+  if (typeof advanceReviewAfter === 'function') advanceReviewAfter(e.id); else render();
 };
 ACTIONS['reject-open'] = function (el) {
   const id = el.getAttribute('data-id');
   const e = DB.evidence[id]; if (!e) return;
   if (e.status !== 'pending') { toast('이미 다른 선생님이 심사 완료한 항목이에요(' + reviewStatusLabel(e.status) + ')', 'err'); render(); return; }
   const stu = getStudent(e.studentId);
+  const pend = scopeEvidence().filter(x => x.status === 'pending').length;
   forms.rejectEv = id; forms.rejectReason = '';
   forms.rejectBase = { status: e.status, reviewVersion: Number(e.reviewVersion) || 0 };
+  const presets = (typeof REJECT_PRESETS !== 'undefined' && Array.isArray(REJECT_PRESETS)) ? REJECT_PRESETS : ['사진이 조금 흐려요', '어떤 학습자상인지 한 줄만 더 써 보자', '느낀 점을 추가해 보자'];
   openModal('<h3 class="modal-title">미수락 사유를 적어 주세요</h3>' +
-    '<p class="modal-sub">' + esc(stu ? stu.name : '학생') + ' · ' + esc(e.name) + '</p>' +
+    '<p class="modal-sub">' + esc(stu ? stu.name : '학생') + ' · ' + esc(e.name) + (pend > 1 ? ' <span class="badge badge-pending">남은 미심사 ' + pend + '건</span>' : '') + '</p>' +
+    ((typeof reviewPreviewHtml === 'function') ? reviewPreviewHtml(e) : '') +
+    '<div class="field"><span class="lbl">자주 쓰는 피드백 (누르면 사유에 들어가요)</span><div class="reject-presets" id="rejectPresets">' +
+      presets.map(t => '<button type="button" class="chip reject-preset" data-act="reject-preset" data-text="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div></div>' +
     '<textarea class="textarea" id="rejectReason" data-bind="rejectReason" maxlength="300" placeholder="예: 사진이 흐려서 어떤 활동인지 알기 어려워요. 다시 올려 주세요."></textarea>' +
     '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
     '<button type="button" class="btn btn-danger" data-act="reject-confirm" id="btnRejectConfirm" disabled>미수락 확정</button></div>',
-    { onOpen: () => { const i = document.getElementById('rejectReason'); if (i) i.focus(); } });
+    { onOpen: () => { const i = document.getElementById('rejectReason'); if (i) i.focus(); }, cls: 'modal-review' });
 };
 ACTIONS['reject-confirm'] = async function () {
   const e = DB.evidence[forms.rejectEv]; if (!e) return;
   const reason = (forms.rejectReason || '').trim();
   if (!reason) return;
   const btn = document.getElementById('btnRejectConfirm');
-  if (btn) btn.disabled = true;
+  if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = '처리 중…'; }
   const expected = forms.rejectBase || { reviewVersion: Number(e.reviewVersion) || 0 };
   const res = await submitReview(e.id, { status: 'rejected', emoji: '', reason: reason, praiseComment: '' }, expected);
   forms.rejectEv = null; forms.rejectReason = ''; forms.rejectBase = null;
   closeModal();
-  render();
-  if (!res.ok) { toast(res.msg || '심사하지 못했어요', 'err'); return; }
-  toast('미수락 처리했어요', 'ok');
+  if (!res.ok) { render(); toast(res.msg || '심사하지 못했어요', 'err'); return; }
+  toast('미수락 처리했어요 · 다음 학생으로 넘어갈게요', 'ok');
+  if (typeof advanceReviewAfter === 'function') advanceReviewAfter(e.id); else render();
 };
-
 
 /* ───────────── ③ 학생 현황 — 반별·학생별 포트폴리오 열람 ───────────── */
 function dashPortfolioHtml() {
@@ -6343,6 +6821,8 @@ function pfDetailHtml(stu) {
             '<span class="pf-chip accepted">✅ 수락 ' + st.accepted + '건</span>' + (st.pending ? '<span class="pf-chip pending">⏳ 대기 ' + st.pending + '건</span>' : '') +
             '<span class="pf-chip">🌡️ 온도 ' + temp + '°C</span></div></div>' +
         '<div class="pf-head-actions"><button type="button" class="btn btn-sm btn-green-soft" id="btnPfTeacherEv" data-act="teacher-ev-open" data-stu="' + esc(stu.id) + '">' + ico('clipboard') + ' 교사 증거 기록 추가</button>' +
+          '<button type="button" class="btn btn-sm btn-accent" id="btnPfReportDraft" data-act="report-draft-open" data-stu="' + esc(stu.id) + '">' + ico('pen') + ' 📝 생기부·상담 문장 초안</button>' +
+          '<button type="button" class="btn btn-sm btn-soft" id="btnPfGrowthPrint" data-act="growth-print-open" data-stu="' + esc(stu.id) + '">' + ico('printer') + ' 🖨️ 성장 포트폴리오</button>' +
           '<button type="button" class="btn btn-sm btn-gold" id="btnPfCertificate" data-act="cert-open" data-stu="' + esc(stu.id) + '">' + ico('graduation') + ' 수료증 보기/인쇄</button></div></div>' +
     '</section>' +
     '<section class="card" style="margin-top:10px;"><div class="seg seg-wrap" id="pfGoalTabs">' +
@@ -6504,6 +6984,7 @@ function adminStudentsHtml() {
     : (gAdmin ? '<div class="role-scope-note" id="gradeScopeNote">' + ico('user') + ' <b>' + gAdmin + '학년</b> 학생만 보이고 관리할 수 있어요.</div>' : '');
 
   return '<div class="dash-filters" id="stuFilters">' + gradeFilterHtml('stuGradeFilter') + classFilterHtml('stuClassChips') + '</div>' + scopeNote +
+    ((typeof promoteCardHtml === 'function') ? promoteCardHtml() : '') +
     '<section class="card" id="bulkCard"><h3 class="card-title">학생 일괄 등록 (엑셀·구글시트 붙여넣기 / CSV)</h3>' +
       '<p class="card-sub" style="margin-bottom:8px;">엑셀이나 구글시트에서 표를 복사해 그대로 붙여넣으세요. 한 줄에 <b>학년 · 반 · 번호 · 이름 · 아이디 · 비밀번호</b> 순서(탭 또는 쉼표 구분)면 돼요. 첫 줄이 제목이면 자동으로 건너뜁니다.</p>' +
       '<textarea class="textarea paste-area" id="pasteArea" data-bind="paste" spellcheck="false" placeholder="2	1	1	김하늘	haneul	1234&#10;2	1	2	박지민	jimin	1234">' + esc(forms.paste) + '</textarea>' +
@@ -6691,7 +7172,7 @@ function adminAttrsHtml() {
   const methodRows = f.methods.map((m, i) =>
     '<div class="method-row"><span class="method-num">' + (i + 1) + '</span><input class="input" data-method-idx="' + i + '" value="' + esc(m) + '" placeholder="예: 궁금한 것이 생기면 질문 목록을 만들어 찾아본다" aria-label="실천 방법 예시 ' + (i + 1) + '">' +
     (f.methods.length > 1 ? '<button type="button" class="btn btn-sm btn-ghost" data-act="attr-method-del" data-idx="' + i + '" aria-label="실천 방법 예시 삭제">' + ico('trash', 'ico-xs') + '</button>' : '') + '</div>').join('');
-  return gradeBar + '<div class="attr-layout">' +
+  return gradeBar + ((typeof attrTemplateCardHtml === 'function') ? attrTemplateCardHtml(g) : '') + '<div class="attr-layout">' +
     '<aside class="attr-index" id="attrIndex" aria-label="IB 학습자상 색인">' + index + '</aside>' +
     '<section class="card" id="attrDetail" data-attr-grade="' + g + '">' +
       '<div class="attr-detail-head"><span class="ad-emoji" style="background:' + a.color + '22">' + a.emoji + '</span>' +
@@ -6780,7 +7261,20 @@ function doPost(e) {
       }
       if (fileCount + 1 > nextNo) nextNo = fileCount + 1;
       while (used["증거사진" + nextNo + ".jpg"] || used["증거사진" + nextNo + "-1.jpg"] || used["증거내용" + nextNo + ".txt"]) nextNo++;
-      var textName = "증거내용" + nextNo + ".txt";
+      // v5: 수정 재제출이면 새 번호를 따지 않고 원래 번호(evidenceSeq) 유지 + "_수정N"을 붙인다 (예: 증거사진3-1_수정1.jpg, 증거내용3_수정1.txt)
+      var isRevision = !!(data.evidenceSeq && parseInt(data.evidenceSeq, 10) > 0);
+      var seqNo = isRevision ? parseInt(data.evidenceSeq, 10) : nextNo;
+      var revNo = 0;
+      var revSuffix = "";
+      if (isRevision) {
+        revNo = Math.max(1, parseInt(data.revisionNo, 10) || 1);
+        while (used["증거내용" + seqNo + "_수정" + revNo + ".txt"]) revNo++;
+        revSuffix = "_수정" + revNo;
+      } else if (data.revisionNo && parseInt(data.revisionNo, 10) > 0) {
+        revNo = parseInt(data.revisionNo, 10);
+        revSuffix = "_수정" + revNo;
+      }
+      var textName = "증거내용" + seqNo + revSuffix + ".txt";
 
       // 사진: 1장이면 증거사진{N}.jpg, 여러 장이면 증거사진{N}-1.jpg, 증거사진{N}-2.jpg … (최대 5장)
       var photos = [];
@@ -6795,7 +7289,7 @@ function doPost(e) {
         var parts = base.split(",");
         var mime = (parts[0].match(/data:([^;]+);/) || [])[1] || "image/jpeg";
         var bytes = Utilities.base64Decode(parts.length > 1 ? parts[1] : parts[0]);
-        var photoName = photos.length > 1 ? ("증거사진" + nextNo + "-" + (i + 1) + ".jpg") : ("증거사진" + nextNo + ".jpg");
+        var photoName = (photos.length > 1 ? ("증거사진" + seqNo + "-" + (i + 1)) : ("증거사진" + seqNo)) + revSuffix + ".jpg";
         var photoFile = goalFolder.createFile(Utilities.newBlob(bytes, mime, photoName));
         // 비공개 저장 원칙: 링크 공개 공유(setSharing/ANYONE_WITH_LINK)는 하지 않는다 — 소유자(선생님) 드라이브에만 저장
         photoUrls.push("https://drive.google.com/file/d/" + photoFile.getId() + "/view");
@@ -6809,6 +7303,7 @@ function doPost(e) {
         "학생: " + data.grade + "학년 " + data.classNum + "반 " + data.number + "번 " + data.name,
         "날짜: " + (data.date || ""),
         "증거 이름: " + (data.title || ""),
+        "증거 내용: " + (data.content || ""),
         "목표 구분: " + goalTypeLabel,
         "학습자상: " + attrName,
         "목표: " + (data.goalTitle || ""),
@@ -6828,7 +7323,9 @@ function doPost(e) {
         photoDriveUrl: photoDriveUrl,
         driveFileUrl: driveFileUrl,
         folderUrl: goalFolder.getUrl(),
-        number: nextNo,
+        number: seqNo,
+        evidenceSeq: String(seqNo),
+        revisionNo: revNo,
         photoNames: photoNames,
         photoName: photoNames[0] || "",
         textName: textName,
@@ -7276,11 +7773,11 @@ ACTIONS['note-open'] = function (el) {
     '<button type="button" class="btn btn-soft" data-act="note-send-default" id="btnNoteDefault">기본 문구로 바로 보내기</button>' +
     '<button type="button" class="btn btn-primary" data-act="note-send" id="btnNoteSend">' + ico('mail', 'ico-xs') + ' 쪽지 보내기</button></div>');
 };
-function sendNoteTo(stuId, message) {
+function sendNoteTo(stuId, message, extra) {
   const stu = getStudent(stuId); if (!stu) return false;
   const msg = String(message || '').trim();
   if (!msg) return false;
-  const n = { id: uid('note_'), studentId: stu.id, message: msg, createdAt: Date.now(), read: false, readAt: 0 };
+  const n = Object.assign({ id: uid('note_'), studentId: stu.id, grade: String(stu.grade || ''), message: msg, createdAt: Date.now(), read: false, readAt: 0 }, extra || {});
   return commitEntity('notes', n.id, n);
 }
 ACTIONS['note-send'] = function () {
@@ -7396,7 +7893,13 @@ function buildExportSheets() {
     ]);
     acc.forEach(e => evRows.push([s.grade, s.classNum, s.num, s.name, fmtDot(e.date), e.name || '', e.content || '', e.attrName || getAttr(e.attrId).ko, e.goalTitle || '', e.byTeacher ? ('교사 기록 · ' + (e.teacherName || '')) : '학생', evLinkUrl(e)]));
   });
-  return [{ name: '학생 요약', rows: rows, cols: header.length }, { name: '수락 증거 목록', rows: evRows, cols: 11 }];
+  const draftHeader = ['학년', '반', '번호', '이름', '생활기록부 행동특성 초안', '학부모 상담용 문장 초안'];
+  const draftRows = [draftHeader];
+  students.forEach(s => {
+    const d = (typeof buildReportDraft === 'function') ? buildReportDraft(s) : { behavior: '', counseling: '' };
+    draftRows.push([s.grade, s.classNum, s.num, s.name, d.behavior || '', d.counseling || '']);
+  });
+  return [{ name: '학생 요약', rows: rows, cols: header.length }, { name: '수락 증거 목록', rows: evRows, cols: 11 }, { name: '생기부 문장 초안', rows: draftRows, cols: 6 }];
 }
 ACTIONS['export-xlsx'] = function () {
   if (!session || session.role !== 'admin') return;
@@ -7657,6 +8160,7 @@ ACTIONS['te-save'] = async function () {
     const evId = uid('ev_');
     const localPhotos = (Array.isArray(f.photos) ? f.photos : []).slice(0, MAX_EV_PHOTOS);
     let photoDriveUrls = [], photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false;
+    let teSeq = '';
     const driveUrl = getDriveWebhookUrl();
     if (IS_WEB && driveUrl && localPhotos.length) {
       try {
@@ -7673,6 +8177,7 @@ ACTIONS['te-save'] = async function () {
           photoDriveUrl = photoDriveUrls[0] || '';
           driveFileUrl = String(js.driveFileUrl || js.fileUrl || '');
           driveFolderUrl = String(js.folderUrl || '');
+          if (js.number !== undefined && js.number !== null && js.number !== '') teSeq = String(js.number);
           driveSaved = !!photoDriveUrl;
         }
       } catch (e) { driveSaved = false; photoDriveUrls = []; photoDriveUrl = ''; driveFileUrl = ''; driveFolderUrl = ''; }
@@ -7680,7 +8185,7 @@ ACTIONS['te-save'] = async function () {
     const useInline = !driveSaved && localPhotos.length > 0;
     const now = Date.now();
     const ev = {
-      id: evId, studentId: stu.id,
+      id: evId, studentId: stu.id, grade: String(stu.grade || ''),
       goalId: goalId, goalType: goalType, attrId: attrId, attrName: attrName, goalTitle: goalTitle,
       date: date, name: title, content: content,
       photo: useInline ? (localPhotos[0] || '') : '', photos: useInline ? localPhotos.slice() : [],
@@ -7689,6 +8194,7 @@ ACTIONS['te-save'] = async function () {
       linkUrl: linkUrl,
       status: 'accepted', emoji: '👩‍🏫', reason: '', praiseComment: '',
       byTeacher: true, teacherName: adminRoleLabel(), teacherAccount: adminAccountId(),
+      evidenceSeq: teSeq, revisionNo: 0,
       reviewVersion: 1, reviewedBy: adminRoleLabel(), reviewedAt: now, seen: true, createdAt: now
     };
     if (!commitEntity('evidence', ev.id, ev)) { if (err) err.textContent = '저장하지 못했어요. 다시 시도해 주세요.'; return; }
@@ -7704,6 +8210,1344 @@ ACTIONS['te-save'] = async function () {
     if (b2) { b2.disabled = false; b2.innerHTML = btnHtml; }
   }
 };
+
+/* ═══════════════ v5 — 학생 5종(말로 쓰기·증거 예시·성장 단계·고쳐서 다시 내기·자동 임시저장) + 교사 7종 ═══════════════ */
+'use strict';
+
+/* ───────────── 공통 상수 ───────────── */
+const GOOD_EV_EXAMPLES = {
+  inquirer: ['도서관에서 궁금한 주제의 책을 찾아 읽고 질문 3개 적기', '과학 실험 후 “왜 그럴까?” 질문을 적어 친구와 이야기 나누기', '모르는 낱말을 사전에서 찾아 뜻과 예문 적기'],
+  knowledgeable: ['새로 배운 낱말 5개를 내 말로 설명해 보기', '교과서 내용을 정리해 친구에게 가르쳐 주기', '읽은 책의 핵심 내용을 한 줄로 요약하기'],
+  thinker: ['문제를 푼 방법을 두 가지로 비교해 보기', '친구와 다른 의견을 듣고 “왜 그렇게 생각했는지” 적어 보기', '틀린 문제의 원인을 찾아 다시 풀어 보기'],
+  communicator: ['모둠 발표에서 내가 맡은 부분을 또박또박 말하기', '친구의 이야기를 끝까지 듣고 다시 말해 주기', '패들렛에 내 생각을 그림과 글로 남기기'],
+  principled: ['규칙을 지킨 내 모습을 적기 (줄 서기, 시간 약속 지키기)', '숙제를 스스로 끝까지 해내기', '약속을 지키기 위해 계획표를 만들어 실천하기'],
+  open: ['친구의 다른 의견을 들어 보고 “좋은 점” 한 가지 적기', '새로운 음식·문화·활동에 도전해 보기', '내 생각과 다른 친구의 발표를 존중하며 듣기'],
+  caring: ['친구가 힘들 때 도와준 일 적기', '학급 청소·정리를 먼저 나서서 하기', '감사 편지를 쓰거나 칭찬 한 마디 전하기'],
+  risk: ['어려운 문제에 도전해 끝까지 풀어 보기', '발표 시간에 먼저 손을 들고 내 생각 말하기', '처음 해 보는 활동(줄넘기, 요리, 만들기)에 도전하기'],
+  balanced: ['운동과 공부 시간을 계획대로 나눠 실천하기', '규칙적인 취침·기상 시간을 지키기', '쉬는 시간에 밖에서 놀고, 수업 시간에 집중하기'],
+  reflective: ['오늘 배운 점과 아쉬운 점을 배움 공책에 적기', '내가 한 일을 돌아보고 다음에 바꿀 점 한 가지 적기', '실천 후 “처음과 달라진 점”을 글로 남기기']
+};
+const EV_STARTERS = ['오늘 나는 ___을 했어요', '___할 때 뿌듯했어요', '처음보다 ___가 달라졌어요'];
+const REFLECT_STARTERS = {
+  q1: ['처음에는 ___을 잘 못했어요', '처음에는 ___이 어려웠어요'],
+  q2: ['이제는 ___을 할 수 있게 되었어요', '실천하고 나니 ___이 달라졌어요'],
+  q3: ['다음에는 ___에 도전하고 싶어요', '다음에는 ___을 더 잘하고 싶어요']
+};
+const REJECT_PRESETS = ['사진이 조금 흐려요', '어떤 학습자상인지 한 줄만 더 써 보자', '느낀 점을 추가해 보자', '사진에 활동 모습이 잘 보이게 다시 찍어 보자', '증거 이름을 더 구체적으로 써 보자'];
+const ENCOURAGE_PRESETS = ['이번 주에 사진 한 장만 올려 보자!', '작은 실천 하나만 남겨도 큰 성장이에요. 이번 주에 한 장 올려 볼까? 🌱', '선생님이 너의 실천을 기다리고 있어! 쉬운 것부터 시작해 보자 💪'];
+
+function freshEvFormV5(opts) {
+  opts = opts || {};
+  return { date: todayStr(), name: '', content: '', photo: '', photos: [], linkUrl: '', goalId: opts.goalId || '', gWhen: '', gWhat: '', gFeel: '', resubmitOf: '', evidenceSeq: '', revisionNo: 0, inheritPhotos: [] };
+}
+
+/* ───────────── 🐣 중간 성장 단계(새싹→꽃→열매) & 배지 ───────────── */
+function growthStageOf(count) {
+  const n = Math.max(0, Number(count) || 0);
+  if (n >= 5) return { key: 'fruit', emoji: '🍎', label: '열매', next: '최고 단계 달성! 정말 멋져요', left: 0 };
+  if (n >= 3) return { key: 'flower', emoji: '🌸', label: '꽃', next: '열매까지 ' + (5 - n) + '개', left: 5 - n };
+  if (n >= 1) return { key: 'sprout', emoji: '🌱', label: '새싹', next: '꽃까지 ' + (3 - n) + '개', left: 3 - n };
+  return { key: 'seed', emoji: '🌰', label: '씨앗', next: '첫 증거를 올리면 새싹이 돼요', left: 1 };
+}
+function growthStepsHtml(n) {
+  const steps = [
+    { key: 'seed', emoji: '🌰', label: '씨앗', need: 0 },
+    { key: 'sprout', emoji: '🌱', label: '새싹', need: 1 },
+    { key: 'flower', emoji: '🌸', label: '꽃', need: 3 },
+    { key: 'fruit', emoji: '🍎', label: '열매', need: 5 }
+  ];
+  return '<div class="growth-steps" data-count="' + n + '">' + steps.map((s, i) =>
+    '<span class="gstep' + (n >= s.need ? ' on' : '') + '" data-step="' + s.key + '" data-need="' + s.need + '" title="' + s.label + ' (' + s.need + '개 이상)"><span class="gs-emoji">' + s.emoji + '</span><span class="gs-lbl">' + s.label + '</span></span>' +
+    (i < steps.length - 1 ? '<span class="gstep-line' + (n >= steps[i + 1].need ? ' on' : '') + '"></span>' : '')).join('') + '</div>';
+}
+function evidenceStreakDays(sid) {
+  const set = {};
+  getEvidenceOf(sid).forEach(e => { if (e.status === 'accepted' && e.date) set[e.date] = true; });
+  const dates = Object.keys(set).sort();
+  let best = 0, cur = 0, prev = null;
+  dates.forEach(d => {
+    const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return;
+    const t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    if (prev !== null && Math.round((t - prev) / 86400000) === 1) cur++; else cur = 1;
+    if (cur > best) best = cur;
+    prev = t;
+  });
+  return best;
+}
+function studentBadges(sid) {
+  const evs = getEvidenceOf(sid);
+  const acc = evs.filter(e => e.status === 'accepted');
+  const goals = getGoalsOf(sid);
+  const refl = getReflection(sid);
+  const streak = evidenceStreakDays(sid);
+  const reflAny = REFLECT_QS.some(q => refl[q.key] && String(refl[q.key].text || '').trim());
+  return [
+    { id: 'first', emoji: '🎯', label: '첫 기록', desc: '첫 증거가 수락되었어요', on: acc.length >= 1 },
+    { id: 'three', emoji: '🌸', label: '꽃 피움', desc: '수락 증거 3개', on: acc.length >= 3 },
+    { id: 'five', emoji: '🍎', label: '열매 맺음', desc: '수락 증거 5개', on: acc.length >= 5 },
+    { id: 'streak3', emoji: '🔥', label: '3일 연속', desc: '3일 연속으로 기록했어요', on: streak >= 3 },
+    { id: 'streak7', emoji: '🌈', label: '7일 연속', desc: '7일 연속으로 기록했어요', on: streak >= 7 },
+    { id: 'reflect', emoji: '✍️', label: '성찰 한 번', desc: '성찰을 적었어요', on: reflAny },
+    { id: 'medal', emoji: '🏅', label: '첫 메달', desc: '목표를 완료했어요', on: goals.some(g => g.completed) || studentMedalCount(sid) >= 1 }
+  ];
+}
+function growthBadgeCardHtml(stu) {
+  const acc = getEvidenceOf(stu.id).filter(e => e.status === 'accepted').length;
+  const stg = growthStageOf(acc);
+  const badges = studentBadges(stu.id);
+  const earned = badges.filter(b => b.on).length;
+  return '<section class="card" id="growthBadgeCard"><h3 class="card-title">성장 단계와 배지 <span class="badge badge-neutral" id="badgeCount">' + earned + ' / ' + badges.length + '개</span>' +
+    '<span class="growth-now" id="growthNowBadge" data-stage="' + stg.key + '">' + stg.emoji + ' ' + stg.label + ' 단계</span></h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">선생님이 수락한 증거가 쌓일수록 캐릭터가 자라요. 새싹(1개) → 꽃(3개) → 열매(5개)</p>' +
+    growthStepsHtml(acc) +
+    '<div class="badge-grid" id="growthBadgeGrid">' + badges.map(b =>
+      '<div class="g-badge' + (b.on ? ' on' : '') + '" data-badge="' + b.id + '" data-on="' + (b.on ? '1' : '0') + '"><span class="gb-emoji">' + b.emoji + '</span><span class="gb-txt"><b>' + b.label + '</b><small>' + b.desc + '</small></span></div>').join('') + '</div></section>';
+}
+
+/* ───────────── 🎙️ 말로 쓰기(웹 음성인식) + 문장 틀 ───────────── */
+let v5Voice = { rec: null, targetId: '', active: false, base: '' };
+function v5SpeechCtor() { try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; } }
+function voiceWriteBarHtml(targetId) {
+  return '<div class="voice-bar"><button type="button" class="btn btn-sm btn-soft voice-btn" data-act="voice-toggle" data-target="' + esc(targetId) + '" id="btnVoice-' + esc(targetId) + '" aria-pressed="false">🎙️ 말로 쓰기</button>' +
+    '<span class="voice-hint" id="voiceHint-' + esc(targetId) + '">기기 키보드 마이크 버튼을 눌러도 말로 쓸 수 있어요</span></div>';
+}
+function setVoiceHint(targetId, msg, kind) {
+  const el = document.getElementById('voiceHint-' + targetId);
+  if (el) { el.textContent = msg; el.className = 'voice-hint' + (kind ? ' ' + kind : ''); }
+}
+function voiceUiStop() {
+  try {
+    document.querySelectorAll('.voice-btn.listening').forEach(b => { b.classList.remove('listening'); b.textContent = '🎙️ 말로 쓰기'; b.setAttribute('aria-pressed', 'false'); });
+  } catch (e) {}
+}
+function stopVoice() {
+  const cur = v5Voice;
+  v5Voice = { rec: null, targetId: '', active: false, base: '' };
+  try { if (cur.rec && cur.rec.stop) cur.rec.stop(); } catch (e) {}
+  voiceUiStop();
+}
+function applyVoiceText(targetId, transcript) {
+  const ta = document.getElementById(targetId); if (!ta) return;
+  const base = v5Voice.base || '';
+  const sep = base && !/\s$/.test(base) ? ' ' : '';
+  ta.value = base + sep + transcript;
+  if (ta.dataset && ta.dataset.bind) setPath(forms, ta.dataset.bind, ta.value);
+  saveDraftsV5();
+}
+ACTIONS['voice-toggle'] = function (el) {
+  const targetId = el.getAttribute('data-target');
+  if (v5Voice.active && v5Voice.targetId === targetId) {
+    stopVoice();
+    setVoiceHint(targetId, '멈췄어요. 기기 키보드 마이크 버튼을 눌러도 말로 쓸 수 있어요.', '');
+    return;
+  }
+  if (v5Voice.active) stopVoice();
+  const Ctor = v5SpeechCtor();
+  const ta = document.getElementById(targetId);
+  if (!Ctor) {
+    setVoiceHint(targetId, '이 기기·브라우저에서는 웹 음성인식을 쓸 수 없어요. 기기 키보드의 🎤 마이크 버튼을 눌러 말로 써 보세요!', 'warn');
+    toast('기기 키보드 마이크 버튼으로도 말로 쓸 수 있어요');
+    return;
+  }
+  try {
+    const rec = new Ctor();
+    rec.lang = 'ko-KR'; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+    v5Voice = { rec: rec, targetId: targetId, active: true, base: ta ? String(ta.value || '') : '' };
+    rec.onresult = function (ev) {
+      let txt = '';
+      try { for (let i = ev.resultIndex || 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript; } catch (e) {}
+      if (txt && txt.trim()) applyVoiceText(targetId, txt.trim());
+    };
+    rec.onerror = function (ev) {
+      const code = ev && ev.error ? ev.error : 'error';
+      voiceUiStop(); v5Voice = { rec: null, targetId: '', active: false, base: '' };
+      setVoiceHint(targetId, '음성인식을 쓸 수 없어요(' + code + '). 기기 키보드 마이크 버튼을 눌러도 말로 쓸 수 있어요.', 'warn');
+      toast('음성인식 대신 기기 키보드 마이크 버튼을 눌러 말로 써 보세요');
+    };
+    rec.onend = function () {
+      if (v5Voice.rec === rec) {
+        v5Voice = { rec: null, targetId: '', active: false, base: '' };
+        voiceUiStop();
+        setVoiceHint(targetId, '다 썼어요! 이어서 고치거나 「문장 틀」을 눌러 보세요.', 'ok');
+      }
+    };
+    rec.start();
+    el.textContent = '⏹️ 멈추기'; el.classList.add('listening'); el.setAttribute('aria-pressed', 'true');
+    setVoiceHint(targetId, '듣고 있어요… 말씀해 주세요 (다시 누르면 멈춰요)', 'ok');
+  } catch (e) {
+    v5Voice = { rec: null, targetId: '', active: false, base: '' };
+    voiceUiStop();
+    setVoiceHint(targetId, '음성인식을 시작하지 못했어요. 기기 키보드 마이크 버튼을 눌러도 말로 쓸 수 있어요.', 'warn');
+  }
+};
+function starterChipsHtml(kind, targetId, qKey) {
+  const list = kind === 'ref' ? (REFLECT_STARTERS[qKey] || []) : EV_STARTERS;
+  if (!list.length) return '';
+  return '<div class="starter-chips" data-kind="' + kind + '"><span class="sc-lbl">✏️ 문장 틀</span>' +
+    list.map(t => '<button type="button" class="chip starter-chip" data-act="starter-insert" data-target="' + esc(targetId) + '" data-text="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>';
+}
+ACTIONS['starter-insert'] = function (el) {
+  const targetId = el.getAttribute('data-target'); const text = el.getAttribute('data-text') || '';
+  const ta = document.getElementById(targetId); if (!ta) return;
+  const cur = String(ta.value || '');
+  ta.value = cur.trim() ? (cur.replace(/\s+$/, '') + '\n' + text) : text;
+  if (ta.dataset && ta.dataset.bind) setPath(forms, ta.dataset.bind, ta.value);
+  try { ta.focus(); } catch (e) {}
+  const idx = ta.value.lastIndexOf('___');
+  if (idx >= 0 && ta.setSelectionRange) { try { ta.setSelectionRange(idx, idx + 3); } catch (e) {} }
+  saveDraftsV5();
+  toast('문장 틀을 넣었어요. ___ 부분만 바꿔 보세요', 'ok');
+};
+
+/* ───────────── 💾 자동 임시저장(localStorage) ───────────── */
+function draftKey(kind, sid) { return (kind === 'ref' ? K.draftRef : K.draftEv) + '_' + sid; }
+function saveDraftsV5() {
+  if (!session || session.role !== 'student') return;
+  const sid = session.studentId;
+  try {
+    const ev = forms.ev || {};
+    const hasEv = !!(String(ev.name || '').trim() || String(ev.content || '').trim() || String(ev.linkUrl || '').trim() || String(ev.gWhen || '').trim() || String(ev.gWhat || '').trim() || String(ev.gFeel || '').trim());
+    if (hasEv) localStorage.setItem(draftKey('ev', sid), JSON.stringify({ date: ev.date || todayStr(), name: ev.name || '', content: ev.content || '', linkUrl: ev.linkUrl || '', goalId: ev.goalId || '', gWhen: ev.gWhen || '', gWhat: ev.gWhat || '', gFeel: ev.gFeel || '', at: Date.now() }));
+    else localStorage.removeItem(draftKey('ev', sid));
+    const ref = forms.ref || {};
+    const hasRef = REFLECT_QS.some(q => String(ref[q.key] || '').trim());
+    if (hasRef) localStorage.setItem(draftKey('ref', sid), JSON.stringify({ q1: ref.q1 || '', q2: ref.q2 || '', q3: ref.q3 || '', at: Date.now() }));
+    else localStorage.removeItem(draftKey('ref', sid));
+    const st = document.getElementById('evDraftState');
+    if (st && hasEv) st.textContent = '💾 임시저장됨 · ' + fmtHM(Date.now());
+    REFLECT_QS.forEach((q, i) => { const rs = document.getElementById('refDraftState' + (i + 1)); if (rs && hasRef) rs.textContent = '💾 임시저장됨'; });
+  } catch (e) {}
+}
+function onV5Input(el) {
+  const bind = (el && el.dataset && el.dataset.bind) || '';
+  if (bind.indexOf('ev.') === 0 || bind.indexOf('ref.') === 0) saveDraftsV5();
+}
+function restoreStudentDraftsV5(sid) {
+  try {
+    const raw = localStorage.getItem(draftKey('ev', sid));
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && typeof d === 'object' && (d.name || d.content || d.linkUrl || d.gWhen || d.gWhat || d.gFeel)) {
+        forms.ev = Object.assign(freshEvFormV5({ goalId: d.goalId || '' }), { date: d.date || todayStr(), name: d.name || '', content: d.content || '', linkUrl: d.linkUrl || '', gWhen: d.gWhen || '', gWhat: d.gWhat || '', gFeel: d.gFeel || '' });
+        ui.evDraftRestored = true;
+      }
+    }
+    const raw2 = localStorage.getItem(draftKey('ref', sid));
+    if (raw2) {
+      const d2 = JSON.parse(raw2);
+      if (d2 && typeof d2 === 'object' && REFLECT_QS.some(q => String(d2[q.key] || '').trim())) {
+        REFLECT_QS.forEach(q => { forms.ref[q.key] = String(d2[q.key] || ''); });
+        ui.refDraftRestored = true;
+      }
+    }
+  } catch (e) {}
+}
+function clearEvDraftV5(sid) { try { localStorage.removeItem(draftKey('ev', sid)); } catch (e) {} }
+function clearRefDraftV5(sid) { try { localStorage.removeItem(draftKey('ref', sid)); } catch (e) {} }
+ACTIONS['ev-draft-clear'] = function () {
+  if (!session || session.role !== 'student') return;
+  clearEvDraftV5(session.studentId);
+  forms.ev = freshEvFormV5({ goalId: forms.ev.goalId || '' });
+  ui.evDraftRestored = false;
+  render();
+  toast('임시저장 글을 지웠어요');
+};
+ACTIONS['ref-draft-clear'] = function () {
+  if (!session || session.role !== 'student') return;
+  clearRefDraftV5(session.studentId);
+  forms.ref = {};
+  ui.refDraftRestored = false;
+  render();
+  toast('임시저장 글을 지웠어요');
+};
+
+/* ───────────── 💡 학습자상별 좋은 증거 예시 & 3칸 가이드 ───────────── */
+function evGuideBoxHtml(goalId, goals) {
+  const g = (goals || []).find(x => x.id === goalId);
+  if (!g) return '<div class="ev-guide empty" id="evGuideBox"><span class="tiny muted">목표를 고르면 그 학습자상에 맞는 <b>좋은 증거 예시</b>와 <b>언제 · 무엇을 · 느낀 점</b> 3칸 가이드가 여기에 나타나요.</span></div>';
+  const a = getAttr(g.attrId);
+  const ex = GOOD_EV_EXAMPLES[a.id] || [];
+  const f = forms.ev;
+  return '<div class="ev-guide" id="evGuideBox" data-attr="' + a.id + '">' +
+    '<div class="eg-head"><span class="attr-dot" style="background:' + a.color + '22">' + a.emoji + '</span><b>' + esc(a.ko) + '</b> <span class="tiny muted">좋은 증거 예시</span></div>' +
+    '<ul class="eg-examples" id="evGuideExamples">' + ex.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+    '<div class="eg-guide-title tiny muted">3칸만 적으면 설명이 완성돼요 (선택)</div>' +
+    '<div class="eg-three">' +
+      '<div class="field"><label for="evGWhen">언제</label><input class="input" id="evGWhen" data-bind="ev.gWhen" maxlength="60" placeholder="예: 화요일 과학 시간" value="' + esc(f.gWhen || '') + '"></div>' +
+      '<div class="field"><label for="evGWhat">무엇을</label><input class="input" id="evGWhat" data-bind="ev.gWhat" maxlength="80" placeholder="예: 실험하고 질문 3개 적기" value="' + esc(f.gWhat || '') + '"></div>' +
+      '<div class="field"><label for="evGFeel">느낀 점</label><input class="input" id="evGFeel" data-bind="ev.gFeel" maxlength="80" placeholder="예: 궁금증이 풀려서 뿌듯했어요" value="' + esc(f.gFeel || '') + '"></div>' +
+    '</div>' +
+    '<button type="button" class="btn btn-sm btn-soft" data-act="ev-guide-fill" id="btnEvGuideFill">이 3칸을 증거 설명에 넣기</button>' +
+  '</div>';
+}
+function composeGuideDraft(f) {
+  const w = String(f.gWhen || '').trim(), wh = String(f.gWhat || '').trim(), fe = String(f.gFeel || '').trim();
+  if (!w && !wh && !fe) return '';
+  const parts = [];
+  if (w) parts.push('언제: ' + w);
+  if (wh) parts.push('무엇을: ' + wh);
+  if (fe) parts.push('느낀 점: ' + fe);
+  return parts.join(' / ');
+}
+ACTIONS['ev-guide-fill'] = function () {
+  const composed = composeGuideDraft(forms.ev);
+  if (!composed) { toast('언제·무엇을·느낀 점 중 한 칸 이상 적어 주세요'); return; }
+  forms.ev.content = composed;
+  const ta = document.getElementById('evContent'); if (ta) ta.value = composed;
+  saveDraftsV5();
+  toast('3칸 가이드를 증거 설명에 넣었어요 ✍️', 'ok');
+};
+ACTIONS['__change__evGoalSelect'] = function (el) {
+  forms.ev.goalId = el.value || '';
+  saveDraftsV5();
+  render();
+};
+
+/* ───────────── 🔁 미수락 → 고쳐서 바로 다시 내기 ───────────── */
+ACTIONS['resubmit-start'] = function (el) {
+  if (!session || session.role !== 'student') return;
+  const id = el.getAttribute('data-id');
+  const e = DB.evidence[id];
+  if (!e || e.studentId !== session.studentId) return;
+  const lp = localPendingPhotos(id);
+  const dataPhotos = lp.length ? lp.slice() : evPhotos(e).filter(u => /^data:/i.test(String(u))).slice();
+  if (e.status === 'rejected' && !e.seen) commitEntity('evidence', id, Object.assign({}, e, { seen: true }));
+  forms.ev = {
+    date: e.date || todayStr(), name: e.name || '', content: e.content || '', linkUrl: e.linkUrl || '',
+    photo: dataPhotos[0] || '', photos: dataPhotos, goalId: e.goalId || '',
+    gWhen: '', gWhat: '', gFeel: '',
+    resubmitOf: e.id, evidenceSeq: String(e.evidenceSeq || ''), revisionNo: (Number(e.revisionNo) || 0) + 1,
+    inheritPhotos: dataPhotos.length ? [] : evPhotos(e).filter(u => /^https?:/i.test(String(u))).slice()
+  };
+  popupShowing = false;
+  closeModal();
+  ui.tab = 'evidence'; ui.evPage = 1; ui.evDraftRestored = false;
+  ui._renderTop = true;
+  render();
+  const f = document.getElementById('evFormCard');
+  if (f && f.scrollIntoView) { try { f.scrollIntoView({ block: 'start' }); } catch (err) {} }
+  toast('✏️ 미수락된 증거를 불러왔어요. 고쳐서 다시 내 보세요', 'ok');
+};
+ACTIONS['resubmit-cancel'] = function () {
+  forms.ev = freshEvFormV5();
+  ui.evDraftRestored = false;
+  ui._renderTop = true;
+  render();
+  toast('다시 내기를 그만뒀어요');
+};
+
+/* ───────────── ⚡ 1초 연속 심사 & 자주 쓰는 피드백 ───────────── */
+function reviewPreviewHtml(e) {
+  const src = evPhotoSrc(e);
+  const n = evPhotos(e).length;
+  return '<div class="review-preview" id="reviewPreview" data-ev="' + esc(e.id) + '">' +
+    (src
+      ? '<button type="button" class="thumb-btn rv-photo" data-act="zoom-ev" data-id="' + esc(e.id) + '" aria-label="증거 사진 크게 보기"><img src="' + esc(src) + '" alt="' + esc(e.name) + ' 증거 사진">' + (n > 1 ? '<span class="ev-multi-count">+' + (n - 1) + '</span>' : '') + '</button>'
+      : '<div class="photo-prev-empty rv-photo" style="font-size:11px;">사진<br>' + (e.photoPending ? '전송 대기' : '없음') + '</div>') +
+    '<div class="rv-body"><div class="rv-name">' + esc(e.name) + '</div>' +
+      (e.content ? '<div class="rv-content">' + esc(e.content) + '</div>' : '') +
+      evGoalSubHtml(e) +
+      '<div class="tiny muted">증거 날짜 ' + esc(fmtDot(e.date)) + '</div>' +
+      evLinkAnchorHtml(e) +
+    '</div></div>';
+}
+ACTIONS['reject-preset'] = function (el) {
+  const txt = String(el.getAttribute('data-text') || '').trim(); if (!txt) return;
+  const ta = document.getElementById('rejectReason'); if (!ta) return;
+  const cur = String(ta.value || '').trim();
+  if (cur.split(/\s*\n\s*/).indexOf(txt) < 0) ta.value = cur ? (cur + '\n' + txt) : txt;
+  forms.rejectReason = ta.value;
+  const btn = document.getElementById('btnRejectConfirm'); if (btn) btn.disabled = !ta.value.trim();
+  el.classList.add('sel');
+};
+function advanceReviewAfter(evId) {
+  const pend = scopeEvidence().filter(e => e.status === 'pending');
+  if (!pend.length) { ui.reviewNextId = ''; render(); return; }
+  const order = window.__v5PendingOrder || [];
+  const pi = order.indexOf(evId);
+  let target = null;
+  if (pi >= 0) {
+    for (let i = pi + 1; i < order.length; i++) {
+      const f = pend.find(x => x.id === order[i]);
+      if (f) { target = f; break; }
+    }
+  }
+  if (!target) target = pend[0];
+  ui.reviewNextId = target.id;
+  const all = scopeEvidence();
+  const list = (ui.reviewFilter === 'pending' ? pend : all.slice().sort((a, b) => {
+    const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
+    return pa - pb || (b.createdAt || 0) - (a.createdAt || 0);
+  }));
+  const idx = list.findIndex(x => x.id === target.id);
+  if (idx >= 0) ui.reviewPage = Math.max(1, Math.floor(idx / REVIEW_PAGE_SIZE) + 1);
+  render();
+  const stu = getStudent(target.studentId);
+  toast('⚡ 다음 미심사: ' + (stu ? stu.name + ' · ' : '') + target.name, 'ok');
+  setTimeout(function () {
+    const el = document.getElementById('reviewItem-' + target.id);
+    if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    const b = document.getElementById('btnAccept-' + target.id);
+    if (b && b.focus) { try { b.focus(); } catch (e) {} }
+  }, 50);
+}
+
+/* ───────────── 📝 생기부·학부모 상담 문장 초안 ───────────── */
+function buildReportDraft(stu) {
+  if (!stu) return { behavior: '', counseling: '' };
+  const name = stu.name || '학생';
+  const goals = getGoalsOf(stu.id);
+  const evs = getEvidenceOf(stu.id);
+  const acc = evs.filter(e => e.status === 'accepted');
+  const pending = evs.filter(e => e.status === 'pending');
+  const refl = getReflection(stu.id);
+  const qtxt = k => String((refl[k] && refl[k].text) || '').trim().replace(/\s+/g, ' ');
+  const attrCount = {}, attrAcc = {};
+  goals.forEach(g => { attrCount[g.attrId] = (attrCount[g.attrId] || 0) + 1; });
+  acc.forEach(e => { const aid = e.attrId || (e.goalId && DB.goals[e.goalId] && DB.goals[e.goalId].attrId) || ''; if (aid) attrAcc[aid] = (attrAcc[aid] || 0) + 1; });
+  const attrIds = Array.from(new Set(Object.keys(attrCount).concat(Object.keys(attrAcc))));
+  attrIds.sort((a, b) => ((attrAcc[b] || 0) - (attrAcc[a] || 0)) || ((attrCount[b] || 0) - (attrCount[a] || 0)));
+  const topAttrs = attrIds.slice(0, 3).map(id => getAttr(id));
+  const doneGoals = goals.filter(g => g.completed);
+  const activeGoals = goals.filter(g => !g.completed);
+  const awardTitles = (studentMedalAttrIds(stu.id) || []).map(id => getAttr(id));
+  const evTitles = acc.slice(0, 3).map(e => e.name).filter(Boolean);
+  let behavior = '';
+  if (!goals.length && !acc.length) {
+    behavior = name + ' 학생은 아직 IB 학습자상 목표를 신청하기 전 단계입니다. 관심 있는 학습자상을 함께 찾아보고, 작은 실천 증거 한 장부터 시작해 보기를 권장합니다.';
+  } else {
+    const attrTxt = topAttrs.length ? topAttrs.map(a => a.ko).join('·') : getAttr('inquirer').ko;
+    behavior = name + ' 학생은 IB 학습자상 ' + attrTxt + '을(를) 중심으로 ' + goals.length + '개의 목표를 세우고, 실천 증거 ' + acc.length + '건을 꾸준히 기록하며 자기 성장을 스스로 관리하였습니다.';
+    if (doneGoals.length) behavior += ' 특히 ' + doneGoals.slice(0, 2).map(x => '「' + (x.goalText || '') + '」').join(', ') + ' 목표를 끝까지 완수하며 ' + getAttr(doneGoals[0].attrId).ko + '의 자세를 몸소 보여 주었습니다.';
+    if (activeGoals.length) behavior += ' 현재는 「' + (activeGoals[0].goalText || '') + '」 목표를 실천하며 ' + getAttr(activeGoals[0].attrId).ko + '으로 한 걸음 더 성장하고 있습니다.';
+    if (evTitles.length) behavior += ' ' + evTitles.join(', ') + ' 등의 실천 활동에서 배움을 구체적으로 남겼습니다.';
+    if (awardTitles.length) behavior += ' ' + awardTitles.slice(0, 3).map(a => a.ko).join(', ') + ' 학습자상 메달을 획득하였습니다.';
+    if (qtxt('q2')) behavior += ' 성찰에서 “‘' + qtxt('q2').replace(/^“|”$/g, '').slice(0, 80) + '”라고 돌아보며 변화를 자각하였습니다.';
+    behavior += ' 앞으로도 자신의 배움을 주도하고 친구와 함께 나누는 모습을 기대합니다.';
+  }
+  let counseling = '';
+  if (!goals.length && !acc.length) {
+    counseling = name + ' 학생은 아직 포트폴리오 기록을 시작하지 않았어요. 가정에서도 관심 있는 학습자상 하나를 골라 함께 이야기 나눠 주시면 좋겠습니다.';
+  } else {
+    counseling = name + ' 학생은 ' + (topAttrs.length ? topAttrs.map(a => a.emoji + ' ' + a.ko).join(', ') : '여러 학습자상') + '에 특히 관심과 강점을 보이고 있습니다.';
+    if (acc.length) counseling += ' 지금까지 실천 증거 ' + acc.length + '건을 올렸고, 그중 ' + acc.slice(0, 2).map(e => '「' + (e.name || '') + '」').join(', ') + ' 활동에 특히 즐겁게 참여했습니다.';
+    if (activeGoals.length) counseling += ' 진행 중인 「' + (activeGoals[0].goalText || '') + '」 목표는 가정에서도 격려해 주시면 좋겠습니다.';
+    if (qtxt('q1')) counseling += ' 아이는 “‘' + qtxt('q1').replace(/^“|”$/g, '').slice(0, 80) + '”라고 처음 모습을 돌아보았고,';
+    if (qtxt('q3')) counseling += ' 앞으로는 “‘' + qtxt('q3').replace(/^“|”$/g, '').slice(0, 80) + '”라는 목표를 이야기했습니다.';
+    else if (!qtxt('q1')) counseling += ' 앞으로도 실천 증거를 꾸준히 남겨 성장 과정을 함께 지켜봐 주시면 좋겠습니다.';
+    if (pending.length) counseling += ' 현재 선생님 확인을 기다리는 증거 ' + pending.length + '건이 있습니다.';
+  }
+  return { behavior: behavior.trim(), counseling: counseling.trim() };
+}
+function reportDraftHtml(stu) {
+  const d = buildReportDraft(stu);
+  return '<h3 class="modal-title" id="reportDraftTitle">📝 ' + esc(stu.name) + ' 생기부·학부모 상담 문장 초안</h3>' +
+    '<p class="modal-sub">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번 · 누적 학습자상·목표·증거·성찰을 모아 만든 초안이에요. 선생님이 다듬어서 사용해 주세요.</p>' +
+    '<div class="field"><label for="reportBehavior">생활기록부 행동특성 초안</label>' +
+      '<textarea class="textarea" id="reportBehavior" rows="5">' + esc(d.behavior) + '</textarea>' +
+      '<div class="row" style="margin-top:6px;"><button type="button" class="btn btn-sm btn-primary" data-act="report-copy" data-kind="behavior" id="btnCopyBehavior">📋 행동특성 복사</button></div></div>' +
+    '<div class="field" style="margin-top:10px;"><label for="reportCounsel">학부모 상담용 문장 초안</label>' +
+      '<textarea class="textarea" id="reportCounsel" rows="4">' + esc(d.counseling) + '</textarea>' +
+      '<div class="row" style="margin-top:6px;"><button type="button" class="btn btn-sm btn-primary" data-act="report-copy" data-kind="counsel" id="btnCopyCounsel">📋 상담용 문장 복사</button>' +
+      '<span class="tiny muted" id="reportCopyMsg"></span></div></div>' +
+    '<p class="tiny muted" style="margin-top:8px;">💡 엑셀(.xlsx) 다운로드의 「생기부 문장 초안」 시트에도 모든 학생의 초안이 함께 들어가요.</p>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close" id="btnReportClose">닫기</button></div>';
+}
+ACTIONS['report-draft-open'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const stu = getStudent(el.getAttribute('data-stu')); if (!stu || !studentInAdminScope(stu)) return;
+  forms.reportDraft = { stuId: stu.id };
+  openModal(reportDraftHtml(stu), { wide: true, cls: 'modal-report' });
+};
+function v5CopyText(text, taId, msgId) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { const pr = navigator.clipboard.writeText(text); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
+  try {
+    const ta = document.getElementById(taId);
+    if (ta) { ta.focus(); if (ta.select) ta.select(); if (document.execCommand) document.execCommand('copy'); }
+  } catch (e) {}
+  window.__v5LastCopied = text;
+  const m = document.getElementById(msgId || 'reportCopyMsg'); if (m) m.textContent = '복사했어요 ✓';
+}
+ACTIONS['report-copy'] = function (el) {
+  const kind = el.getAttribute('data-kind');
+  const taId = kind === 'counsel' ? 'reportCounsel' : 'reportBehavior';
+  const ta = document.getElementById(taId);
+  v5CopyText(ta ? ta.value : '', taId, 'reportCopyMsg');
+  toast(kind === 'counsel' ? '상담용 문장을 복사했어요 📋' : '행동특성 문장을 복사했어요 📋', 'ok');
+};
+
+/* ───────────── 🎯 학급 단체 활동 '일괄 증거' 등록 ───────────── */
+function bulkEvDefault() { return { attrId: 'inquirer', title: '', content: '', date: todayStr(), photos: [], acceptNow: true, busy: false }; }
+function bulkSelCountInScope() { const ids = scopeStudentIds(); return Object.keys(ui.bulkSel || {}).filter(id => ui.bulkSel[id] && ids[id]).length; }
+function bulkStuChipsHtml() {
+  const students = scopeStudents();
+  const groups = {};
+  students.forEach(s => { const k = classKey(s); (groups[k] = groups[k] || []).push(s); });
+  return Object.keys(groups).map(k => '<div class="bulk-class" data-class="' + esc(k) + '"><div class="bulk-class-head"><b>' + esc(groups[k][0].grade + '학년 ' + groups[k][0].classNum + '반') + '</b> <span class="tiny muted">' + groups[k].length + '명</span></div><div class="bulk-stu-grid">' +
+    groups[k].map(s => '<label class="bulk-stu-chip' + (ui.bulkSel[s.id] ? ' sel' : '') + '" data-stu-chip="' + esc(s.id) + '"><input type="checkbox" class="bulk-pick" data-pick-act="bulk-toggle" data-stu="' + esc(s.id) + '"' + (ui.bulkSel[s.id] ? ' checked' : '') + '><span>' + esc(s.num) + '번 ' + esc(s.name) + '</span><small>선택</small></label>').join('') +
+  '</div></div>').join('');
+}
+function bulkEvModalHtml() {
+  const f = forms.bulk || bulkEvDefault();
+  const photos = Array.isArray(f.photos) ? f.photos : [];
+  const selN = bulkSelCountInScope();
+  return '<h3 class="modal-title" id="bulkEvTitle">🎯 단체 활동 증거 일괄 등록</h3>' +
+    '<p class="modal-sub">체험학습·학급 회의처럼 함께한 활동을 한 번에 여러 학생(또는 전체)의 포트폴리오에 넣어요.</p>' +
+    '<div class="te-grid">' +
+      '<div class="field"><label for="bulkAttr">학습자상 <span class="req">*</span></label><select class="select" id="bulkAttr" data-bind="bulk.attrId">' + ATTRS.map(a => '<option value="' + a.id + '"' + (f.attrId === a.id ? ' selected' : '') + '>' + a.emoji + ' ' + esc(a.ko) + '</option>').join('') + '</select></div>' +
+      '<div class="field"><label for="bulkDate">활동 날짜</label><input class="input" type="date" id="bulkDate" data-bind="bulk.date" value="' + esc(f.date || todayStr()) + '"></div>' +
+    '</div>' +
+    '<div class="field" style="margin-top:10px;"><label for="bulkTitle">활동 제목 <span class="req">*</span></label><input class="input" id="bulkTitle" data-bind="bulk.title" maxlength="60" placeholder="예: 가을 체험학습 — 생태공원 탐구" value="' + esc(f.title || '') + '"></div>' +
+    '<div class="field" style="margin-top:10px;"><label for="bulkContent">활동 설명 (선택)</label><textarea class="textarea" id="bulkContent" data-bind="bulk.content" maxlength="400" placeholder="어떤 활동이었는지 적어 주세요.">' + esc(f.content || '') + '</textarea></div>' +
+    '<div class="field" style="margin-top:10px;"><span class="lbl">활동 사진 (선택 · 최대 ' + MAX_EV_PHOTOS + '장 · 자동 압축)</span>' +
+      '<div class="photo-add"><div id="bulkPreviewBox" class="ev-photo-strip">' + tePhotoBoxHtml(photos) + '</div>' +
+        '<label class="btn btn-soft file-btn">' + ico('image') + ' 사진 고르기<input type="file" id="bulkPhoto" accept="image/*" multiple></label>' +
+        (photos.length ? '<button type="button" class="btn btn-sm btn-ghost" id="btnBulkClearPhotos" data-act="bulk-clear-photos">사진 모두 빼기</button>' : '') +
+      '</div></div>' +
+    '<label class="entry-toggle" for="bulkAcceptNow" style="margin-top:10px;"><input type="checkbox" id="bulkAcceptNow"' + (f.acceptNow !== false ? ' checked' : '') + '> <span>수락 상태로 바로 반영 (끄면 「대기」 상태로 들어가 선생님이 심사해요)</span></label>' +
+    '<div class="bulk-pick-head"><span class="lbl">대상 학생 <span class="badge badge-grade" id="bulkSelCount">선택 ' + selN + '명</span></span>' +
+      '<div class="row"><button type="button" class="btn btn-sm btn-soft" data-act="bulk-select-all" id="btnBulkSelectAll">전체선택</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" data-act="bulk-select-none" id="btnBulkSelectNone">전체 해제</button></div></div>' +
+    '<div class="bulk-stu-wrap" id="bulkStuList">' + bulkStuChipsHtml() + '</div>' +
+    '<div class="err-text" id="bulkErr" style="margin-top:6px;"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close" id="btnBulkCancel">취소</button>' +
+      '<button type="button" class="btn btn-primary" data-act="bulk-ev-save" id="btnBulkEvSave">' + ico('check') + ' 선택한 학생에게 일괄 등록</button></div>' +
+    '<div class="tiny muted" id="bulkStatus" style="margin-top:4px;"></div>';
+}
+ACTIONS['bulk-ev-open'] = function () {
+  if (!session || session.role !== 'admin') return;
+  if (!scopeStudents().length) { toast('먼저 학생을 등록해 주세요', 'err'); return; }
+  if (!forms.bulk) forms.bulk = bulkEvDefault();
+  if (!forms.bulk.date) forms.bulk.date = todayStr();
+  ui.bulkSel = ui.bulkSel || {};
+  const ids = scopeStudentIds();
+  Object.keys(ui.bulkSel).forEach(id => { if (!ids[id]) delete ui.bulkSel[id]; });
+  openModal(bulkEvModalHtml(), { wide: true, cls: 'modal-bulk' });
+};
+function bulkCapture() {
+  if (!forms.bulk) return;
+  const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  const a = v('bulkAttr'); if (a !== undefined) forms.bulk.attrId = a;
+  const d = v('bulkDate'); if (d !== undefined) forms.bulk.date = d;
+  const t = v('bulkTitle'); if (t !== undefined) forms.bulk.title = t;
+  const c = v('bulkContent'); if (c !== undefined) forms.bulk.content = c;
+  const ac = document.getElementById('bulkAcceptNow'); if (ac) forms.bulk.acceptNow = !!ac.checked;
+}
+ACTIONS['bulk-toggle'] = function (el) {
+  const id = el.getAttribute('data-stu');
+  ui.bulkSel = ui.bulkSel || {};
+  if (el.checked) ui.bulkSel[id] = true; else delete ui.bulkSel[id];
+  const chip = el.closest ? el.closest('.bulk-stu-chip') : null; if (chip) chip.classList.toggle('sel', !!el.checked);
+  const cnt = document.getElementById('bulkSelCount'); if (cnt) cnt.textContent = '선택 ' + bulkSelCountInScope() + '명';
+};
+ACTIONS['bulk-select-all'] = function () {
+  ui.bulkSel = ui.bulkSel || {};
+  scopeStudents().forEach(s => { ui.bulkSel[s.id] = true; });
+  document.querySelectorAll('#bulkStuList .bulk-pick').forEach(cb => { cb.checked = true; const chip = cb.closest ? cb.closest('.bulk-stu-chip') : null; if (chip) chip.classList.add('sel'); });
+  const cnt = document.getElementById('bulkSelCount'); if (cnt) cnt.textContent = '선택 ' + bulkSelCountInScope() + '명';
+};
+ACTIONS['bulk-select-none'] = function () {
+  ui.bulkSel = {};
+  document.querySelectorAll('#bulkStuList .bulk-pick').forEach(cb => { cb.checked = false; const chip = cb.closest ? cb.closest('.bulk-stu-chip') : null; if (chip) chip.classList.remove('sel'); });
+  const cnt = document.getElementById('bulkSelCount'); if (cnt) cnt.textContent = '선택 0명';
+};
+ACTIONS['__change__bulkPhoto'] = function (el) {
+  const files = el.files ? Array.from(el.files) : [];
+  if (!files.length || !forms.bulk) return;
+  const errEl = document.getElementById('bulkErr'); if (errEl) errEl.textContent = '';
+  if (!Array.isArray(forms.bulk.photos)) forms.bulk.photos = [];
+  const room = MAX_EV_PHOTOS - forms.bulk.photos.length;
+  if (room <= 0) { if (errEl) errEl.textContent = '활동 사진은 최대 ' + MAX_EV_PHOTOS + '장까지 첨부할 수 있어요.'; try { el.value = ''; } catch (e) {} return; }
+  const pick = files.slice(0, room);
+  Promise.all(pick.map(f => processPhotoFile(f).catch(() => null))).then(urls => {
+    const good = urls.filter(Boolean);
+    if (!good.length) { if (errEl) errEl.textContent = '사진을 읽지 못했어요. 다른 사진을 골라 주세요.'; return; }
+    forms.bulk.photos = forms.bulk.photos.concat(good);
+    const box = document.getElementById('bulkPreviewBox'); if (box) box.innerHTML = tePhotoBoxHtml(forms.bulk.photos);
+    const holder = box && box.parentElement;
+    if (holder && !document.getElementById('btnBulkClearPhotos')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm btn-ghost'; b.id = 'btnBulkClearPhotos';
+      b.setAttribute('data-act', 'bulk-clear-photos'); b.textContent = '사진 모두 빼기';
+      holder.appendChild(b);
+    }
+    try { el.value = ''; } catch (e) {}
+    toast(good.length > 1 ? '사진 ' + good.length + '장을 첨부했어요' : '사진을 첨부했어요', 'ok');
+  }).catch(() => { if (errEl) errEl.textContent = '사진을 읽지 못했어요. 다른 사진을 골라 주세요.'; });
+};
+ACTIONS['bulk-remove-photo'] = function (el) {
+  if (!forms.bulk || !Array.isArray(forms.bulk.photos)) return;
+  forms.bulk.photos.splice(Number(el.getAttribute('data-idx')) || 0, 1);
+  const box = document.getElementById('bulkPreviewBox'); if (box) box.innerHTML = tePhotoBoxHtml(forms.bulk.photos);
+};
+ACTIONS['bulk-clear-photos'] = function () {
+  if (!forms.bulk) return;
+  forms.bulk.photos = [];
+  const box = document.getElementById('bulkPreviewBox'); if (box) box.innerHTML = tePhotoBoxHtml(forms.bulk.photos);
+  const b = document.getElementById('btnBulkClearPhotos'); if (b) b.remove();
+};
+ACTIONS['bulk-ev-save'] = async function () {
+  if (!session || session.role !== 'admin' || !forms.bulk || forms.bulk.busy) return;
+  const err = document.getElementById('bulkErr'); if (err) err.textContent = '';
+  bulkCapture();
+  const f = forms.bulk;
+  const attrId = ATTR_MAP[f.attrId] ? f.attrId : '';
+  const title = String(f.title || '').trim();
+  const content = String(f.content || '').trim();
+  const date = f.date || todayStr();
+  if (!attrId) { if (err) err.textContent = '학습자상을 골라 주세요.'; return; }
+  if (!title) { if (err) err.textContent = '활동 제목을 적어 주세요.'; return; }
+  const ids = Object.keys(ui.bulkSel || {}).filter(id => ui.bulkSel[id] && studentInAdminScope(getStudent(id)));
+  if (!ids.length) { if (err) err.textContent = '증거를 등록할 학생을 체크해 주세요. (전체선택 버튼으로 모두 고를 수 있어요)'; return; }
+  const btn = document.getElementById('btnBulkEvSave'); const btnHtml = btn ? btn.innerHTML : '';
+  const stEl = document.getElementById('bulkStatus');
+  forms.bulk.busy = true; if (btn) { btn.disabled = true; btn.textContent = '등록하는 중…'; }
+  const a = getAttr(attrId); const attrName = a.ko;
+  const photos = (Array.isArray(f.photos) ? f.photos : []).slice(0, MAX_EV_PHOTOS);
+  const acceptNow = f.acceptNow !== false;
+  const driveUrl = getDriveWebhookUrl();
+  let okN = 0, failN = 0;
+  try {
+    for (let i = 0; i < ids.length; i++) {
+      const stu = getStudent(ids[i]); if (!stu) { failN++; continue; }
+      if (stEl) stEl.textContent = '저장 중… ' + (i + 1) + ' / ' + ids.length + '명 (' + stu.name + ')';
+      const evId = uid('ev_');
+      let photoDriveUrls = [], photoDriveUrl = '', driveFileUrl = '', driveFolderUrl = '', driveSaved = false, evSeq = '';
+      if (IS_WEB && driveUrl && photos.length) {
+        try {
+          const js = await drivePost(driveUrl, {
+            submissionId: evId, grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), number: String(stu.num || ''), name: stu.name || '',
+            date: date, title: title, content: content, goalId: '', goalType: 'teacher', goalTypeLabel: '단체 활동',
+            attrId: attrId, attrName: attrName, goalTitle: '', linkUrl: '',
+            photosBase64: photos, photoBase64: photos[0] || '', photoCount: photos.length, teacher: adminRoleLabel(), bulk: true
+          });
+          if (js.ok !== false) {
+            if (Array.isArray(js.photoDriveUrls) && js.photoDriveUrls.length) photoDriveUrls = js.photoDriveUrls.filter(Boolean);
+            else if (js.photoDriveUrl || js.photoUrl) photoDriveUrls = [String(js.photoDriveUrl || js.photoUrl)];
+            photoDriveUrl = photoDriveUrls[0] || '';
+            driveFileUrl = String(js.driveFileUrl || js.fileUrl || '');
+            driveFolderUrl = String(js.folderUrl || '');
+            if (js.number !== undefined && js.number !== null && js.number !== '') evSeq = String(js.number);
+            driveSaved = !!photoDriveUrl;
+          }
+        } catch (e) { driveSaved = false; photoDriveUrls = []; photoDriveUrl = ''; driveFileUrl = ''; driveFolderUrl = ''; }
+      }
+      const useInline = !driveSaved && photos.length > 0;
+      const now = Date.now() + i;
+      const ev = {
+        id: evId, studentId: stu.id, grade: String(stu.grade || ''),
+        goalId: '', goalType: 'teacher', attrId: attrId, attrName: attrName, goalTitle: '',
+        date: date, name: title, content: content,
+        photo: useInline ? (photos[0] || '') : '', photos: useInline ? photos.slice() : [],
+        photoDriveUrl: photoDriveUrl, photoDriveUrls: photoDriveUrls, driveFileUrl: driveFileUrl, driveFolderUrl: driveFolderUrl, photoPending: false,
+        linkUrl: '',
+        status: acceptNow ? 'accepted' : 'pending', emoji: acceptNow ? '👩‍🏫' : '', reason: '', praiseComment: '',
+        byTeacher: true, bulk: true, teacherName: adminRoleLabel(), teacherAccount: adminAccountId(),
+        evidenceSeq: evSeq, revisionNo: 0,
+        reviewVersion: acceptNow ? 1 : 0, reviewedBy: acceptNow ? adminRoleLabel() : '', reviewedAt: acceptNow ? now : 0,
+        seen: true, createdAt: now
+      };
+      if (commitEntity('evidence', ev.id, ev)) { okN++; if (driveSaved && photos.length) resendPut({ id: evId, photos: photos.slice(), pending: false, savedAt: now }); }
+      else failN++;
+    }
+    forms.bulk = bulkEvDefault();
+    ui.bulkSel = {};
+    closeModal();
+    render();
+    toast('🎯 단체 증거를 ' + okN + '명에게 등록했어요' + (failN ? ' (' + failN + '명 실패)' : ''), okN ? 'ok' : 'err');
+  } finally {
+    if (forms.bulk) forms.bulk.busy = false;
+  }
+};
+
+/* ───────────── 💌 2주 미신청 학생 일괄 격려 쪽지 ───────────── */
+function inactiveSelIds() {
+  const ids = {};
+  scopeStudents().forEach(s => { const last = studentLastEvidenceDate(s.id); if (!last || daysSince(last) >= 14) ids[s.id] = true; });
+  return Object.keys(ui.inactiveSel || {}).filter(id => ui.inactiveSel[id] && ids[id]);
+}
+function inactiveActionsHtml() {
+  const n = inactiveSelIds().length;
+  return '<div class="inactive-actions" id="inactiveActions">' +
+    '<button type="button" class="btn btn-sm btn-soft" data-act="inactive-select-all" id="btnInactiveAll">전체선택</button>' +
+    '<button type="button" class="btn btn-sm btn-ghost" data-act="inactive-select-none" id="btnInactiveNone">선택 해제</button>' +
+    '<span class="tiny muted" id="inactiveSelCount">선택 ' + n + '명</span>' +
+    '<button type="button" class="btn btn-sm btn-primary" data-act="inactive-note-open" id="btnInactiveNote"' + (n ? '' : ' disabled') + '>💌 선택한 학생에게 격려 쪽지 보내기</button>' +
+  '</div>';
+}
+function refreshInactiveBar() {
+  const n = inactiveSelIds().length;
+  const c = document.getElementById('inactiveSelCount'); if (c) c.textContent = '선택 ' + n + '명';
+  const b = document.getElementById('btnInactiveNote'); if (b) b.disabled = !n;
+}
+ACTIONS['inactive-toggle'] = function (el) {
+  const id = el.getAttribute('data-stu'); ui.inactiveSel = ui.inactiveSel || {};
+  if (el.checked) ui.inactiveSel[id] = true; else delete ui.inactiveSel[id];
+  const row = el.closest ? el.closest('.inactive-row') : null; if (row) row.classList.toggle('picked', !!el.checked);
+  refreshInactiveBar();
+};
+ACTIONS['inactive-select-all'] = function () {
+  ui.inactiveSel = ui.inactiveSel || {};
+  document.querySelectorAll('.inactive-pick').forEach(cb => { cb.checked = true; ui.inactiveSel[cb.getAttribute('data-stu')] = true; const row = cb.closest ? cb.closest('.inactive-row') : null; if (row) row.classList.add('picked'); });
+  refreshInactiveBar();
+};
+ACTIONS['inactive-select-none'] = function () {
+  ui.inactiveSel = {};
+  document.querySelectorAll('.inactive-pick').forEach(cb => { cb.checked = false; const row = cb.closest ? cb.closest('.inactive-row') : null; if (row) row.classList.remove('picked'); });
+  refreshInactiveBar();
+};
+ACTIONS['inactive-note-open'] = function () {
+  if (!session || session.role !== 'admin') return;
+  const ids = inactiveSelIds();
+  if (!ids.length) { toast('쪽지를 보낼 학생을 먼저 체크해 주세요', 'err'); return; }
+  forms.inactiveNote = { ids: ids, message: ENCOURAGE_PRESETS[0] };
+  const names = ids.map(id => (getStudent(id) || {}).name || '').filter(Boolean);
+  openModal('<h3 class="modal-title" id="inactiveNoteTitle">💌 2주 미신청 학생 격려 쪽지 <span class="badge badge-grade">' + ids.length + '명</span></h3>' +
+    '<p class="modal-sub">' + esc(names.slice(0, 6).join(', ')) + (ids.length > 6 ? ' 외 ' + (ids.length - 6) + '명' : '') + ' · 학생이 로그인하면 따뜻한 격려 팝업이 떠요.</p>' +
+    '<div class="field"><span class="lbl">자주 쓰는 격려 문구</span><div class="reject-presets" id="encouragePresets">' +
+      ENCOURAGE_PRESETS.map(t => '<button type="button" class="chip encourage-preset" data-act="inactive-note-preset" data-text="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div></div>' +
+    '<div class="field" style="margin-top:8px;"><label for="inactiveNoteMsg">쪽지 내용</label><textarea class="textarea" id="inactiveNoteMsg" maxlength="200">' + esc(forms.inactiveNote.message) + '</textarea></div>' +
+    '<div class="err-text" id="inactiveNoteErr"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">취소</button>' +
+    '<button type="button" class="btn btn-primary" data-act="inactive-note-send" id="btnInactiveNoteSend">' + ico('mail', 'ico-xs') + ' ' + ids.length + '명에게 격려 쪽지 보내기</button></div>');
+};
+ACTIONS['inactive-note-preset'] = function (el) {
+  const t = el.getAttribute('data-text') || '';
+  const ta = document.getElementById('inactiveNoteMsg'); if (ta) ta.value = t;
+  if (forms.inactiveNote) forms.inactiveNote.message = t;
+};
+ACTIONS['inactive-note-send'] = function (el) {
+  if (!session || session.role !== 'admin' || !forms.inactiveNote) return;
+  const ta = document.getElementById('inactiveNoteMsg');
+  const msg = String(ta ? ta.value : (forms.inactiveNote.message || '')).trim();
+  const errEl = document.getElementById('inactiveNoteErr');
+  if (!msg) { if (errEl) errEl.textContent = '보낼 쪽지 내용을 적어 주세요.'; return; }
+  if (el && el.disabled) return;
+  if (el) { el.disabled = true; el.textContent = '보내는 중…'; }
+  let okN = 0;
+  forms.inactiveNote.ids.forEach(id => { if (sendNoteTo(id, msg, { encourage: true })) okN++; });
+  forms.inactiveNote = null; ui.inactiveSel = {};
+  closeModal();
+  render();
+  toast('💌 ' + okN + '명에게 격려 쪽지를 보냈어요', 'ok');
+};
+
+/* ───────────── 📋 학년 목표·실천 예시 템플릿 복사 ───────────── */
+function attrTemplateCardHtml(g) {
+  const tpls = (DB.settings && DB.settings.attrTemplates && typeof DB.settings.attrTemplates === 'object') ? DB.settings.attrTemplates : {};
+  const tplList = Object.keys(tpls).map(k => tpls[k]).filter(t => t && typeof t === 'object').sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+  const gradesWithConf = GRADES.filter(x => x !== g && attrConfCount(x) > 0);
+  const src = gradeOf(ui.attrCopySrc) || '';
+  const srcPart = isSchoolAdmin()
+    ? (gradesWithConf.length
+      ? '<div class="row attr-copy-row" style="align-items:flex-end;gap:8px;"><div class="field grow" style="max-width:240px;"><label for="attrCopySrc">다른 학년에서 복사해 오기</label><select class="select" id="attrCopySrc">' +
+          '<option value="">— 원본 학년을 고르세요 —</option>' + gradesWithConf.map(x => '<option value="' + x + '"' + (src === x ? ' selected' : '') + '>' + x + '학년 (' + attrConfCount(x) + '/10 설정됨)</option>').join('') +
+        '</select></div>' +
+        '<button type="button" class="btn btn-sm btn-primary" data-act="attr-copy-grade" id="btnAttrCopyGrade"' + (src ? '' : ' disabled') + '>📋 ' + g + '학년으로 복사</button></div>'
+      : '<p class="tiny muted">복사해 올 수 있는 다른 학년 설정이 아직 없어요. 학년 목표를 먼저 설정해 주세요.</p>')
+    : '';
+  const listHtml = tplList.length
+    ? '<div class="attr-tpl-list" id="attrTplList">' + tplList.map(t =>
+        '<div class="attr-tpl-item" data-tpl="' + esc(t.id) + '"><div class="atp-info"><b>' + esc(t.name) + '</b><small>' + esc(String(t.grade || '?')) + '학년 · 학습자상 ' + Object.keys(t.attrs || {}).length + '개 · ' + esc(fmtDot(fmtDateStr(t.createdAt))) + '</small></div>' +
+        '<div class="atp-actions"><button type="button" class="btn btn-sm btn-primary" data-act="attr-tpl-load" data-id="' + esc(t.id) + '" id="btnTplLoad-' + esc(t.id) + '">불러오기</button>' +
+        '<button type="button" class="btn btn-sm btn-red-soft" data-act="attr-tpl-del" data-id="' + esc(t.id) + '" id="btnTplDel-' + esc(t.id) + '">' + ico('trash', 'ico-xs') + ' 삭제</button></div></div>').join('') + '</div>'
+    : '<p class="tiny muted" id="attrTplEmpty">아직 저장된 템플릿이 없어요. 지금 ' + g + '학년 설정을 템플릿으로 저장해 두면 다른 학년이나 다음 학기에 한 번에 불러올 수 있어요.</p>';
+  return '<section class="card" id="attrTemplateCard"><h3 class="card-title">📋 학년 목표·실천 예시 템플릿 복사</h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">설정해 둔 학년 목표·이유·실천 예시·기간 세트를 다른 학년이나 다음 학기용으로 버튼 한 번에 복사·불러오기 할 수 있어요.</p>' +
+    srcPart +
+    '<div class="row attr-tpl-save-row" style="align-items:flex-end;gap:8px;margin-top:8px;"><div class="field grow" style="max-width:280px;"><label for="attrTplName">지금 ' + g + '학년 설정을 템플릿으로 저장</label>' +
+      '<input class="input" id="attrTplName" maxlength="40" placeholder="예: 2학년 1학기 목표 세트" value="' + esc(ui.attrTplName || '') + '"></div>' +
+      '<button type="button" class="btn btn-sm btn-green-soft" data-act="attr-tpl-save" id="btnAttrTplSave">💾 템플릿으로 저장</button></div>' +
+    '<div class="attr-tpl-title tiny muted">저장된 템플릿 ' + tplList.length + '개</div>' + listHtml +
+  '</section>';
+}
+ACTIONS['__change__attrCopySrc'] = function (el) {
+  ui.attrCopySrc = gradeOf(el.value) || '';
+  render();
+};
+ACTIONS['attr-copy-grade'] = function () {
+  if (!isSchoolAdmin()) return;
+  const src = gradeOf(ui.attrCopySrc), g = curAttrGrade();
+  if (!src || src === g) { toast('복사해 올 학년을 골라 주세요', 'err'); return; }
+  const srcConfs = ATTRS.map(a => ({ id: a.id, conf: getAttrConf(src, a.id) })).filter(x => x.conf && x.conf.goal);
+  if (!srcConfs.length) { toast(src + '학년에 설정된 목표가 없어요', 'err'); return; }
+  confirmModal(src + '학년 설정 복사', src + '학년의 학습자상 목표 ' + srcConfs.length + '개(목표·이유·실천 예시·기간)를 ' + g + '학년으로 복사해요.\n' + g + '학년에 이미 설정된 같은 학습자상은 이 내용으로 바뀝니다.', '복사', () => {
+    srcConfs.forEach(x => {
+      const c = x.conf;
+      const conf = setAttrConf(g, x.id, { goal: c.goal || '', reason: c.reason || '', methods: Array.isArray(c.methods) ? c.methods.slice() : [], start: c.start || '', end: c.end || '' });
+      pushAttrConf(g, x.id, conf);
+    });
+    commitSettings();
+    loadAttrForm(ui.attrSel);
+    render();
+    toast('📋 ' + src + '학년 설정 ' + srcConfs.length + '개를 ' + g + '학년으로 복사했어요', 'ok');
+  });
+};
+ACTIONS['attr-tpl-save'] = function () {
+  if (!session || session.role !== 'admin') return;
+  const inp = document.getElementById('attrTplName');
+  const g = curAttrGrade();
+  const typed = String(inp && inp.value ? inp.value : '').trim();
+  const name = typed || (g + '학년 목표 세트 (' + fmtDot(todayStr()) + ')');
+  const attrs = {};
+  ATTRS.forEach(a => { const c = getAttrConf(g, a.id); if (c && c.goal) attrs[a.id] = { goal: c.goal, reason: c.reason || '', methods: Array.isArray(c.methods) ? c.methods.slice() : [], start: c.start || '', end: c.end || '' }; });
+  if (!Object.keys(attrs).length) { toast(g + '학년에 저장된 학습자상 목표가 없어요. 먼저 목표를 설정해 주세요', 'err'); return; }
+  if (!DB.settings.attrTemplates || typeof DB.settings.attrTemplates !== 'object') DB.settings.attrTemplates = {};
+  const id = uid('tpl_');
+  DB.settings.attrTemplates[id] = { id: id, name: name, grade: g, createdAt: Date.now(), attrs: attrs };
+  commitSettings();
+  if (IS_WEB && cloud.url) cloudPush('settings/attrTemplates', DB.settings.attrTemplates);
+  ui.attrTplName = '';
+  render();
+  toast('📋 「' + name + '」 템플릿으로 저장했어요 (' + Object.keys(attrs).length + '개 학습자상)', 'ok');
+};
+ACTIONS['attr-tpl-load'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const id = el.getAttribute('data-id');
+  const t = DB.settings && DB.settings.attrTemplates ? DB.settings.attrTemplates[id] : null;
+  if (!t) return;
+  const g = curAttrGrade();
+  const n = Object.keys(t.attrs || {}).length;
+  confirmModal('템플릿 불러오기', '「' + t.name + '」(' + t.grade + '학년 · ' + n + '개)을(를) ' + g + '학년 목표로 불러와요.\n' + g + '학년에 이미 설정된 같은 학습자상 목표는 이 내용으로 바뀝니다.', '불러오기', () => {
+    Object.keys(t.attrs || {}).forEach(aid => {
+      if (!ATTR_MAP[aid]) return;
+      const c = t.attrs[aid];
+      const conf = setAttrConf(g, aid, { goal: c.goal || '', reason: c.reason || '', methods: Array.isArray(c.methods) ? c.methods.slice() : [], start: c.start || '', end: c.end || '' });
+      pushAttrConf(g, aid, conf);
+    });
+    commitSettings();
+    loadAttrForm(ui.attrSel);
+    render();
+    toast('📋 ' + g + '학년에 템플릿을 불러왔어요', 'ok');
+  });
+};
+ACTIONS['attr-tpl-del'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const id = el.getAttribute('data-id');
+  const t = DB.settings && DB.settings.attrTemplates ? DB.settings.attrTemplates[id] : null;
+  if (!t) return;
+  confirmModal('템플릿 삭제', '「' + t.name + '」 템플릿을 삭제할까요?', '삭제', () => {
+    delete DB.settings.attrTemplates[id];
+    commitSettings();
+    if (IS_WEB && cloud.url) cloudPush('settings/attrTemplates', DB.settings.attrTemplates);
+    render();
+    toast('템플릿을 삭제했어요', 'ok');
+  }, true);
+};
+
+/* ───────────── 🖨️ 반 전체 성장 포트폴리오(A4) 일괄 인쇄 — 중간 결과 포함 ───────────── */
+function growthPrintCandidates() {
+  if (ui.printFor) { const s = getStudent(ui.printFor); return (s && studentInAdminScope(s)) ? [s] : []; }
+  const students = scopeStudents();
+  return students.filter(s => ui.printSel && ui.printSel[s.id]);
+}
+function growthPrintOptionsHtml(presetStu) {
+  const students = scopeStudents();
+  const single = presetStu ? getStudent(presetStu) : null;
+  const mode = ui.printMode === 'final' ? 'final' : 'mid';
+  const selCount = single ? 1 : students.filter(s => ui.printSel && ui.printSel[s.id]).length;
+  const groups = {};
+  students.forEach(s => { const k = classKey(s); (groups[k] = groups[k] || []).push(s); });
+  const picker = single ? '' : '<div class="bulk-pick-head"><span class="lbl">인쇄할 학생 <span class="badge badge-grade" id="gpSelCount">' + selCount + '명 선택</span></span>' +
+    '<div class="row"><button type="button" class="btn btn-sm btn-soft" data-act="print-select-all" id="btnPrintSelectAll">전체선택</button>' +
+    '<button type="button" class="btn btn-sm btn-ghost" data-act="print-select-none" id="btnPrintSelectNone">전체 해제</button></div></div>' +
+    '<div class="bulk-stu-wrap" id="gpStuList">' + Object.keys(groups).map(k => '<div class="bulk-class" data-class="' + esc(k) + '"><div class="bulk-class-head"><b>' + esc(groups[k][0].grade + '학년 ' + groups[k][0].classNum + '반') + '</b> <span class="tiny muted">' + groups[k].length + '명</span></div><div class="bulk-stu-grid">' +
+    groups[k].map(s => '<label class="bulk-stu-chip' + (ui.printSel[s.id] ? ' sel' : '') + '" data-stu-chip="' + esc(s.id) + '"><input type="checkbox" class="print-pick" data-pick-act="print-toggle" data-stu="' + esc(s.id) + '"' + (ui.printSel[s.id] ? ' checked' : '') + '><span>' + esc(s.num) + '번 ' + esc(s.name) + '</span><small>선택</small></label>').join('') + '</div></div>').join('') + '</div>';
+  return '<h3 class="modal-title" id="growthPrintTitle">🖨️ 성장 포트폴리오 A4 인쇄' + (single ? ' · ' + esc(single.name) : '') + '</h3>' +
+    '<p class="modal-sub">' + (single ? esc(classLabel(single)) + ' ' + esc(single.num) + '번 학생의 성장 기록을 A4 한 장으로 정리해요.' : '반 전체(또는 선택한 학생)의 캐릭터·메달·성장 단계·대표 증거·성찰을 A4 페이지로 모아 인쇄하거나 PDF로 저장해요.') + '</p>' +
+    '<div class="gp-mode-row" role="radiogroup" aria-label="인쇄 내용 선택">' +
+      '<label class="gp-mode' + (mode === 'mid' ? ' sel' : '') + '" for="gpModeMid"><input type="radio" name="gpMode" id="gpModeMid" value="mid" data-pick-act="gp-mode"' + (mode === 'mid' ? ' checked' : '') + '><span><b>🌱 중간 결과 포함</b><small>진행 중인 목표·확인 대기 중인 증거·현재 성장 단계까지 모두 담아요</small></span></label>' +
+      '<label class="gp-mode' + (mode === 'final' ? ' sel' : '') + '" for="gpModeFinal"><input type="radio" name="gpMode" id="gpModeFinal" value="final" data-pick-act="gp-mode"' + (mode === 'final' ? ' checked' : '') + '><span><b>🏁 완료 결과 중심</b><small>완료한 목표·수락된 증거·획득 메달만 담아요</small></span></label>' +
+    '</div>' + picker +
+    '<div class="err-text" id="gpErr"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">닫기</button>' +
+      '<button type="button" class="btn btn-primary" data-act="growth-print-go" id="btnGrowthPrintGo">' + ico('printer') + ' A4 리포트 인쇄 / PDF 저장</button></div>';
+}
+ACTIONS['growth-print-open'] = function (el) {
+  if (!session || session.role !== 'admin') return;
+  const pst = el && el.getAttribute ? (el.getAttribute('data-stu') || '') : '';
+  if (!scopeStudents().length) { toast('먼저 학생을 등록해 주세요', 'err'); return; }
+  ui.printFor = pst || '';
+  if (!pst) {
+    ui.printSel = ui.printSel || {};
+    const ids = scopeStudentIds();
+    Object.keys(ui.printSel).forEach(id => { if (!ids[id]) delete ui.printSel[id]; });
+    if (!Object.keys(ui.printSel).length) scopeStudents().forEach(s => { ui.printSel[s.id] = true; });
+  }
+  if (!ui.printMode) ui.printMode = 'mid';
+  openModal(growthPrintOptionsHtml(pst), { wide: true, cls: 'modal-growprint' });
+};
+ACTIONS['gp-mode'] = function (el) {
+  ui.printMode = el.value === 'final' ? 'final' : 'mid';
+  document.querySelectorAll('.gp-mode').forEach(l => l.classList.toggle('sel', l.contains(el)));
+};
+function refreshPrintSelCount() {
+  const c = document.getElementById('gpSelCount'); if (!c) return;
+  const ids = scopeStudentIds();
+  c.textContent = Object.keys(ui.printSel || {}).filter(id => ui.printSel[id] && ids[id]).length + '명 선택';
+}
+ACTIONS['print-toggle'] = function (el) {
+  const id = el.getAttribute('data-stu'); ui.printSel = ui.printSel || {};
+  if (el.checked) ui.printSel[id] = true; else delete ui.printSel[id];
+  const chip = el.closest ? el.closest('.bulk-stu-chip') : null; if (chip) chip.classList.toggle('sel', !!el.checked);
+  refreshPrintSelCount();
+};
+ACTIONS['print-select-all'] = function () {
+  ui.printSel = ui.printSel || {};
+  scopeStudents().forEach(s => { ui.printSel[s.id] = true; });
+  document.querySelectorAll('#gpStuList .print-pick').forEach(cb => { cb.checked = true; const ch = cb.closest ? cb.closest('.bulk-stu-chip') : null; if (ch) ch.classList.add('sel'); });
+  refreshPrintSelCount();
+};
+ACTIONS['print-select-none'] = function () {
+  ui.printSel = {};
+  document.querySelectorAll('#gpStuList .print-pick').forEach(cb => { cb.checked = false; const ch = cb.closest ? cb.closest('.bulk-stu-chip') : null; if (ch) ch.classList.remove('sel'); });
+  refreshPrintSelCount();
+};
+ACTIONS['growth-print-go'] = function () {
+  const students = growthPrintCandidates();
+  const errEl = document.getElementById('gpErr');
+  if (!students.length) { if (errEl) errEl.textContent = '인쇄할 학생을 한 명 이상 체크해 주세요.'; return; }
+  const mode = ui.printMode === 'final' ? 'final' : 'mid';
+  closeModal();
+  showGrowthPrint(students, mode);
+};
+ACTIONS['growth-print-call'] = function () { try { window.print(); } catch (e) {} };
+function showGrowthPrint(students, mode) {
+  let root = document.getElementById('growthPrintRoot');
+  if (!root) { root = document.createElement('div'); root.id = 'growthPrintRoot'; document.body.appendChild(root); }
+  root.innerHTML = growthPortfolioHtml(students, mode);
+  window.__v5LastPrint = { count: students.length, mode: mode, ids: students.map(s => s.id) };
+  try { paintAvatars(); } catch (e) {}
+  setTimeout(function () { try { window.print(); } catch (e) {} }, 250);
+}
+ACTIONS['growth-print-close'] = function () {
+  const root = document.getElementById('growthPrintRoot');
+  if (root && root.parentNode) root.parentNode.removeChild(root);
+  window.__v5LastPrint = null;
+};
+function growthPageHtml(stu, mid) {
+  const goals = getGoalsOf(stu.id);
+  const evs = getEvidenceOf(stu.id);
+  const acc = evs.filter(e => e.status === 'accepted');
+  const pend = evs.filter(e => e.status === 'pending');
+  const doneGoals = goals.filter(g => g.completed);
+  const activeGoals = goals.filter(g => !g.completed);
+  const shownGoals = mid ? goals : doneGoals;
+  /* 중간 결과 포함 모드: 수락 증거와 함께 확인 대기 중인 증거도 대표 증거에 넣는다 */
+  const shownEvs = mid ? acc.slice(0, 3).concat(pend.slice(0, 2)).slice(0, 4) : acc.slice(0, 3);
+  const stg = growthStageOf(acc.length);
+  const medals = studentMedalAttrIds(stu.id).map(id => getAttr(id));
+  const badges = studentBadges(stu.id).filter(b => b.on);
+  const refl = getReflection(stu.id);
+  const reflRows = REFLECT_QS.map(q => {
+    const r = refl[q.key];
+    return (r && String(r.text || '').trim()) ? '<div class="gp-refl"><div class="gp-refl-q">' + esc(q.q) + '</div><div class="gp-refl-a">' + esc(String(r.text).trim()) + '</div></div>' : '';
+  }).join('');
+  const goalRows = shownGoals.length ? shownGoals.map(g => {
+    const a = getAttr(g.attrId);
+    return '<div class="gp-goal' + (g.completed ? ' done' : ' active') + '" data-goal-status="' + (g.completed ? 'done' : 'active') + '"><div class="gp-goal-head"><span class="gp-tag">' + (g.kind === 'grade' ? '학년' : '개인') + '</span><span>' + a.emoji + ' ' + esc(a.ko) + '</span>' + (g.completed ? '<span class="gp-pill done">🏁 완료</span>' : '<span class="gp-pill mid">🌱 진행 중</span>') + '<span class="gp-goal-date">' + fmtDot(g.start) + ' ~ ' + fmtDot(g.end) + '</span></div><div class="gp-goal-text">' + esc(g.goalText || '') + '</div></div>';
+  }).join('') : '<div class="gp-empty">' + (mid ? '아직 신청한 목표가 없어요.' : '완료한 목표가 아직 없어요. (중간 결과 포함으로 인쇄하면 진행 중인 목표도 볼 수 있어요)') + '</div>';
+  const evRows = shownEvs.length ? shownEvs.map(e => {
+    const a = getAttr(e.attrId);
+    const src = evPhotoSrc(e);
+    return '<div class="gp-ev' + (e.status === 'pending' ? ' pending' : '') + '" data-status="' + esc(e.status) + '">' +
+      (src ? '<img class="gp-ev-img" src="' + esc(src) + '" alt="">' : '<div class="gp-ev-noimg">' + a.emoji + '</div>') +
+      '<div class="gp-ev-body"><div class="gp-ev-name">' + esc(e.name) + (e.status === 'pending' ? ' <span class="gp-pill mid">⏳ 확인 대기</span>' : '') + (e.byTeacher ? ' <span class="gp-pill">👩‍🏫 교사 기록</span>' : '') + '</div>' +
+      '<div class="gp-ev-meta">' + fmtDot(e.date) + ' · ' + a.emoji + ' ' + esc(a.ko) + '</div>' +
+      (e.content ? '<div class="gp-ev-content">' + esc(e.content) + '</div>' : '') + '</div></div>';
+  }).join('') : '<div class="gp-empty">' + (mid ? '아직 올린 증거가 없어요.' : '수락된 증거가 아직 없어요.') + '</div>';
+  const badgeHtml = badges.length ? badges.map(b => '<span class="gp-badge">' + b.emoji + ' ' + esc(b.label) + '</span>').join('') : '<span class="gp-muted">아직 획득한 배지가 없어요</span>';
+  const medalHtml = medals.length ? medals.map(a => '<span class="gp-medal">' + a.emoji + ' ' + esc(a.ko) + '</span>').join('') : '<span class="gp-muted">아직 획득한 메달이 없어요</span>';
+  return '<section class="gp-page" data-stu="' + esc(stu.id) + '" data-mode="' + (mid ? 'mid' : 'final') + '">' +
+    '<header class="gp-head"><div class="gp-brand">' + brandLogosHtml('bl-gp') + '<span>전주교육대학교전주부설초등학교 · IB World School</span></div>' +
+      '<div class="gp-head-mid"><div class="gp-doc-title">IB 학습자상 성장 포트폴리오</div><div class="gp-doc-sub">' + (mid ? '🌱 중간 결과 포함 (현재 진행 중인 성장까지)' : '🏁 완료 결과 중심') + ' · ' + esc(fmtDot(todayStr())) + ' 기준</div></div></header>' +
+    '<div class="gp-who"><div class="gp-avatar"><canvas data-avatar="' + esc(stu.charCode || '') + '" data-zoom="full"></canvas></div>' +
+      '<div class="gp-who-txt"><div class="gp-name">' + esc(stu.name) + '</div><div class="gp-meta">' + esc(classLabel(stu)) + ' ' + esc(stu.num) + '번</div>' +
+        '<div class="gp-stage" data-stage="' + stg.key + '"><span class="gp-stage-emoji">' + stg.emoji + '</span><b>' + stg.label + ' 단계</b><span class="gp-muted">수락 증거 ' + acc.length + '건' + (mid && pend.length ? ' · 확인 대기 ' + pend.length + '건' : '') + '</span></div>' +
+        growthStepsHtml(acc.length) +
+      '</div>' +
+      '<div class="gp-medal-box"><div class="gp-medal-title">🏅 메달 ' + medals.length + '개</div><div class="gp-medals">' + medalHtml + '</div>' +
+        '<div class="gp-medal-title" style="margin-top:6px;">🎖️ 성장 배지</div><div class="gp-badges">' + badgeHtml + '</div></div>' +
+    '</div>' +
+    '<div class="gp-stats"><div class="gp-stat"><b>' + goals.length + '</b><span>세운 목표</span></div><div class="gp-stat"><b>' + doneGoals.length + '</b><span>완료한 목표</span></div><div class="gp-stat"><b>' + acc.length + '</b><span>수락 증거</span></div><div class="gp-stat"><b>' + (mid ? activeGoals.length : 0) + '</b><span>진행 중 목표</span></div><div class="gp-stat"><b>' + (mid ? pend.length : 0) + '</b><span>대기 증거</span></div></div>' +
+    '<div class="gp-sec"><h3>🌱 목표와 실천</h3>' + goalRows + '</div>' +
+    '<div class="gp-sec"><h3>📸 대표 실천 증거</h3><div class="gp-evs">' + evRows + '</div></div>' +
+    '<div class="gp-sec"><h3>💭 성찰</h3>' + (reflRows || '<div class="gp-empty">아직 성찰을 적지 않았어요.</div>') + '</div>' +
+    '<footer class="gp-foot"><span>전주교육대학교전주부설초등학교</span><span>담임 선생님 ________</span></footer>' +
+  '</section>';
+}
+function growthPortfolioHtml(students, mode) {
+  const mid = mode !== 'final';
+  return '<div class="gp-wrap" id="growthPrintInner" data-mode="' + (mid ? 'mid' : 'final') + '">' +
+    '<div class="gp-toolbar no-print"><div class="gp-toolbar-txt"><b>🖨️ 성장 포트폴리오 미리보기</b> · ' + students.length + '명 · ' + (mid ? '중간 결과 포함' : '완료 결과 중심') + '</div>' +
+      '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-act="growth-print-call" id="btnGpPrintAgain">🖨️ 인쇄 / PDF 저장</button>' +
+      '<button type="button" class="btn btn-sm" data-act="growth-print-close" id="btnGpClose">✕ 닫기</button></div></div>' +
+    '<div class="gp-pages">' + students.map(s => growthPageHtml(s, mid)).join('') + '</div></div>';
+}
+
+/* ───────────── 제출·확인 버튼 중복 클릭 잠금(동기 액션 공통) ───────────── */
+['apply-save', 'praise-send', 'goal-edit-save', 'attr-save'].forEach(function (name) {
+  const orig = ACTIONS[name];
+  if (typeof orig !== 'function') return;
+  ACTIONS[name] = function (el) {
+    if (el && el.disabled) return;
+    if (el) el.disabled = true;
+    try { return orig(el); }
+    finally { if (el && document.body.contains(el)) { try { el.disabled = false; } catch (e) {} } }
+  };
+});
+
+/* ═══════════════ v6 — 🎓 학년 진급(과거 학년 기록 보존) & 학년별 IB 학습자상 성취 이력 ═══════════════ */
+'use strict';
+
+/* ───────────── 학년 인식 공통 도우미 ───────────── */
+function recGradeOf(rec, stu) {
+  if (rec && rec.grade !== undefined && rec.grade !== null && String(rec.grade) !== '') return String(rec.grade);
+  return stu ? String(stu.grade || '') : '';
+}
+function goalsOfGrade(sid, grade) {
+  const stu = getStudent(sid);
+  return getGoalsOf(sid).filter(g => recGradeOf(g, stu) === String(grade));
+}
+function evidenceOfGrade(sid, grade) {
+  const stu = getStudent(sid);
+  return getEvidenceOf(sid).filter(e => recGradeOf(e, stu) === String(grade));
+}
+/* 학년별 성찰: byGrade[학년] 우선, 예전 형식은 학년 표시가 있는 것만 */
+function getReflection(sid, grade) {
+  const r = DB.reflections[sid];
+  if (!r || typeof r !== 'object') return {};
+  const hasBy = r.byGrade && typeof r.byGrade === 'object';
+  const want = (grade !== undefined && grade !== null && String(grade) !== '') ? String(grade) : '';
+  if (hasBy) {
+    if (want) { const b = r.byGrade[want]; return (b && typeof b === 'object') ? b : {}; }
+    const out = {};
+    Object.keys(r.byGrade).sort().forEach(gk => {
+      const m = r.byGrade[gk];
+      if (m && typeof m === 'object') REFLECT_QS.forEach(q => { if (m[q.key]) out[q.key] = m[q.key]; });
+    });
+    if (Object.keys(out).length) return out;
+    /* byGrade가 비어 있으면 레거시 미러(q1~q3)로 폴백 */
+  }
+  if (!want) return r;
+  const out = {};
+  REFLECT_QS.forEach(q => {
+    const e = r[q.key];
+    if (e && typeof e === 'object' && (!e.grade || String(e.grade) === want)) out[q.key] = e;
+  });
+  return out;
+}
+function studentGradeHistory(sid) {
+  const stu = getStudent(sid);
+  if (!stu) return [];
+  const set = {};
+  const add = g => { const v = String(g == null ? '' : g).replace(/[^0-9]/g, ''); if (/^[1-6]$/.test(v)) set[v] = true; };
+  add(stu.grade);
+  (stu.gradeHistory || []).forEach(h => { if (h) { add(h.grade); add(h.toGrade); } });
+  getGoalsOf(sid).forEach(g => { if (g.grade) add(g.grade); });
+  getEvidenceOf(sid).forEach(e => { if (e.grade) add(e.grade); });
+  const r = DB.reflections[sid];
+  if (r && r.byGrade && typeof r.byGrade === 'object') Object.keys(r.byGrade).forEach(add);
+  Object.values(DB.praises || {}).forEach(p => { if (p && p.studentId === sid && !p.deleted && p.grade) add(p.grade); });
+  return Object.keys(set).sort((a, b) => Number(a) - Number(b));
+}
+function evidenceStreakDaysOf(list) {
+  const set = {};
+  (list || []).forEach(e => { if (e.status === 'accepted' && e.date) set[e.date] = true; });
+  const dates = Object.keys(set).sort();
+  let best = 0, cur = 0, prev = null;
+  dates.forEach(d => {
+    const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return;
+    const t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+    if (prev !== null && Math.round((t - prev) / 86400000) === 1) cur++; else cur = 1;
+    if (cur > best) best = cur;
+    prev = t;
+  });
+  return best;
+}
+function evidenceStreakDays(sid) { return evidenceStreakDaysOf(getEvidenceOf(sid)); }
+/* v5 studentBadges 확장: grade를 주면 그 학년 기록만으로 배지를 계산 */
+function studentBadges(sid, grade) {
+  const hasG = grade !== undefined && grade !== null && String(grade) !== '';
+  const evs = hasG ? evidenceOfGrade(sid, grade) : getEvidenceOf(sid);
+  const acc = evs.filter(e => e.status === 'accepted');
+  const goals = hasG ? goalsOfGrade(sid, grade) : getGoalsOf(sid);
+  const refl = hasG ? getReflection(sid, grade) : getReflection(sid);
+  const streak = evidenceStreakDaysOf(acc);
+  const reflAny = REFLECT_QS.some(q => refl[q.key] && String(refl[q.key].text || '').trim());
+  const medalN = hasG ? studentMedalAttrIdsGrade(sid, grade).length : studentMedalCount(sid);
+  return [
+    { id: 'first', emoji: '🎯', label: '첫 기록', desc: '첫 증거가 수락되었어요', on: acc.length >= 1 },
+    { id: 'three', emoji: '🌸', label: '꽃 피움', desc: '수락 증거 3개', on: acc.length >= 3 },
+    { id: 'five', emoji: '🍎', label: '열매 맺음', desc: '수락 증거 5개', on: acc.length >= 5 },
+    { id: 'streak3', emoji: '🔥', label: '3일 연속', desc: '3일 연속으로 기록했어요', on: streak >= 3 },
+    { id: 'streak7', emoji: '🌈', label: '7일 연속', desc: '7일 연속으로 기록했어요', on: streak >= 7 },
+    { id: 'reflect', emoji: '✍️', label: '성찰 한 번', desc: '성찰을 적었어요', on: reflAny },
+    { id: 'medal', emoji: '🏅', label: '첫 메달', desc: '목표를 완료했어요', on: goals.some(g => g.completed) || medalN >= 1 }
+  ];
+}
+function studentMedalAttrIdsGrade(sid, grade) {
+  const set = {};
+  goalsOfGrade(sid, grade).forEach(g => { if (g.completed && g.attrId) set[g.attrId] = true; });
+  evidenceOfGrade(sid, grade).forEach(e => { if (e.status === 'accepted' && e.byTeacher && e.attrId) set[e.attrId] = true; });
+  return Object.keys(set);
+}
+function gradeAttrAchievement(sid, grade) {
+  const goals = goalsOfGrade(sid, grade);
+  const evs = evidenceOfGrade(sid, grade);
+  const acc = evs.filter(e => e.status === 'accepted');
+  const out = {
+    grade: String(grade),
+    common: { done: [], need: [] }, personal: { done: [], need: [] },
+    teacherMedals: [],
+    stats: { goals: goals.length, done: goals.filter(g => g.completed).length, accepted: acc.length, pending: evs.filter(e => e.status === 'pending').length }
+  };
+  ATTRS.forEach(a => {
+    const teacherMedal = acc.some(e => e.byTeacher && e.attrId === a.id);
+    const gradeGoalDone = goals.some(g => g.kind === 'grade' && g.attrId === a.id && g.completed);
+    const personalDone = goals.some(g => g.kind === 'personal' && g.attrId === a.id && g.completed);
+    const commonDone = gradeGoalDone || teacherMedal;
+    (commonDone ? out.common.done : out.common.need).push(a.id);
+    (personalDone ? out.personal.done : out.personal.need).push(a.id);
+    if (teacherMedal && !gradeGoalDone) out.teacherMedals.push(a.id);
+  });
+  return out;
+}
+
+/* ───────────── 학생 홈 — 학년별 IB 학습자상 성취 이력 (공통/개인 분리) ───────────── */
+function gradeAchieveBlockHtml(ach, kind) {
+  const isCommon = kind === 'grade';
+  const doneIds = isCommon ? ach.common.done : ach.personal.done;
+  const needIds = isCommon ? ach.common.need : ach.personal.need;
+  const title = isCommon ? '🏫 학년 공통 목표' : '🌟 개인 목표';
+  const sub = isCommon ? '선생님이 정한 학년 목표(와 교사 기록)로 성취한 학습자상' : '내가 세운 개인 목표로 성취한 학습자상';
+  const chip = id => {
+    const a = getAttr(id);
+    const done = doneIds.indexOf(id) >= 0;
+    return '<div class="ga-attr ' + (done ? 'done' : 'need') + '" data-attr="' + id + '" data-done="' + (done ? '1' : '0') + '" style="--attr-color:' + a.color + '">' +
+      '<span class="ga-emoji">' + a.emoji + '</span><span class="ga-txt"><b>' + esc(a.ko) + '</b><small>' + (done ? '✓ 성취 완료' : '앞으로 성취') + '</small></span>' +
+      '<span class="ga-state" aria-hidden="true">' + (done ? '✓' : '→') + '</span></div>';
+  };
+  return '<div class="ga-block" data-kind="' + kind + '">' +
+    '<div class="ga-block-head"><div class="ga-block-title"><b>' + title + '</b> <small>' + sub + '</small></div>' +
+      '<span class="badge ' + (doneIds.length === 10 ? 'badge-accepted' : 'badge-neutral') + '" data-done-count="' + doneIds.length + '" id="gaDoneCount-' + kind + '">성취 ' + doneIds.length + ' / 10</span></div>' +
+    '<div class="ga-sub-title">✅ 성취한 학습자상 (' + doneIds.length + '개)</div>' +
+    (doneIds.length ? '<div class="ga-grid" data-state="done">' + doneIds.map(chip).join('') + '</div>' : '<div class="ga-none">아직 성취한 학습자상이 없어요.</div>') +
+    '<div class="ga-sub-title">🌱 아직 모자라서 앞으로 성취해야 할 학습자상 (' + needIds.length + '개)</div>' +
+    '<div class="ga-grid" data-state="need">' + needIds.map(chip).join('') + '</div>' +
+  '</div>';
+}
+function gradeAchieveSectionHtml(stu) {
+  const grades = studentGradeHistory(stu.id);
+  if (!grades.length) grades.push(String(stu.grade || ''));
+  if (!ui.gradeTab || grades.indexOf(String(ui.gradeTab)) < 0) ui.gradeTab = String(stu.grade || grades[grades.length - 1]);
+  const cur = String(ui.gradeTab);
+  const ach = gradeAttrAchievement(stu.id, cur);
+  const medals = studentMedalAttrIdsGrade(stu.id, cur);
+  const badges = studentBadges(stu.id, cur).filter(b => b.on).length;
+  const hasAny = ach.stats.goals > 0 || ach.stats.accepted > 0 || ach.stats.pending > 0;
+  return '<section class="card" id="gradeAchieveSection" data-grade="' + esc(cur) + '">' +
+    '<h3 class="card-title">학년별 IB 학습자상 성취 이력 <span class="badge badge-neutral">' + grades.length + '개 학년</span></h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">학년마다 <b>학년 공통 목표</b>와 <b>개인 목표</b>로 어떤 학습자상을 성취했고, 무엇이 아직 남았는지 볼 수 있어요. 진급해도 지난 학년 기록은 그대로 보존돼요.</p>' +
+    '<div class="grade-tabs" id="gradeAchieveTabs" role="tablist" aria-label="학년별 성취 이력">' +
+      grades.map(g => '<button type="button" class="grade-tab' + (g === cur ? ' sel' : '') + '" data-act="grade-tab" data-grade="' + g + '" id="gradeTab-' + g + '" role="tab" aria-selected="' + (g === cur) + '">' +
+        '<b>' + g + '학년</b>' + (g === String(stu.grade) ? '<span class="gt-now">현재</span>' : '<span class="gt-past">지난 기록</span>') + '</button>').join('') +
+    '</div>' +
+    '<div class="ga-grade" data-grade="' + esc(cur) + '">' +
+      '<div class="ga-stats" id="gaStats">' +
+        '<span class="ga-stat">목표 <b>' + ach.stats.goals + '</b>개</span>' +
+        '<span class="ga-stat">완료 <b>' + ach.stats.done + '</b>개</span>' +
+        '<span class="ga-stat ok">수락 증거 <b>' + ach.stats.accepted + '</b>건</span>' +
+        (ach.stats.pending ? '<span class="ga-stat wait">확인 대기 <b>' + ach.stats.pending + '</b>건</span>' : '') +
+        '<span class="ga-stat gold">메달 <b>' + medals.length + '</b>개</span>' +
+        '<span class="ga-stat gold">배지 <b>' + badges + '</b>개</span>' +
+      '</div>' +
+      (hasAny ? '' : '<div class="ga-empty-note" id="gaEmptyNote">' + esc(cur) + '학년에는 아직 이 포트폴리오에 기록이 없어요. 아래에서 앞으로 성취해야 할 학습자상을 확인해 보세요.</div>') +
+      gradeAchieveBlockHtml(ach, 'grade') +
+      gradeAchieveBlockHtml(ach, 'personal') +
+    '</div></section>';
+}
+ACTIONS['grade-tab'] = function (el) {
+  ui.gradeTab = String(el.getAttribute('data-grade') || '');
+  render();
+  const sec = document.getElementById('gradeAchieveSection');
+  if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ block: 'start' }); } catch (e) {} }
+};
+
+/* ───────────── 🎓 학년 진급 ───────────── */
+function promoteCardHtml() {
+  const students = scopeStudents();
+  const gf = isSchoolAdmin() && gradeOf(ui.gradeFilter) ? gradeOf(ui.gradeFilter) : '';
+  const cf = schoolClassFilter();
+  const scopeTxt = isSchoolAdmin() ? (gf ? gf + '학년' + (cf ? ' ' + cf + '반' : '') : '전체') : (adminGrade() + '학년 ' + adminClassNum() + '반');
+  const gset = {};
+  students.forEach(s => { gset[String(s.grade)] = (gset[String(s.grade)] || 0) + 1; });
+  const breakdown = Object.keys(gset).sort().map(g => g + '학년 ' + gset[g] + '명').join(' · ');
+  return '<section class="card" id="promoteCard"><h3 class="card-title">🎓 학년 진급</h3>' +
+    '<p class="card-sub" style="margin-bottom:8px;">학년 말에 학생들을 다음 학년(또는 새 학년·반·번호)으로 일괄 진급해요. <b>진급해도 지난 학년의 목표·증거·성찰·메달·배지·스티커 기록은 학년 정보와 함께 그대로 보존</b>되고 학생 화면의 학년별 성취 이력에서 다시 볼 수 있어요.</p>' +
+    '<div class="promote-scope tiny muted" id="promoteScopeInfo">지금 범위: <b>' + esc(scopeTxt) + '</b> · ' + students.length + '명' + (breakdown ? ' (' + esc(breakdown) + ')' : '') + '</div>' +
+    '<button type="button" class="btn btn-green-soft btn-sm" data-act="promote-open" id="btnPromoteOpen" style="margin-top:6px;">🎓 학년 진급</button></section>';
+}
+function promotePreviewHtml() {
+  const students = scopeStudents();
+  const mode = ui.promoteMode === 'custom' ? 'custom' : 'plus';
+  const hasSix = students.some(s => Number(s.grade) >= 6);
+  const names = students.slice(0, 8).map(s => s.name + ' (' + s.grade + '학년 ' + s.classNum + '반 ' + s.num + '번)').join(', ') + (students.length > 8 ? ' 외 ' + (students.length - 8) + '명' : '');
+  const gradeOpts = GRADES.map(g => '<option value="' + g + '">' + g + '학년</option>').join('');
+  return '<h3 class="modal-title" id="promoteTitle">🎓 학년 진급</h3>' +
+    '<p class="modal-sub">지금 범위의 학생 <b>' + students.length + '명</b>을(를) 진급해요. 진급해도 지난 학년의 목표·증거·성찰·메달·배지·스티커는 학년 정보와 함께 그대로 보존돼요.</p>' +
+    '<div class="promote-names tiny muted" id="promoteNames">' + esc(names) + '</div>' +
+    '<div class="gp-mode-row promote-mode-row" role="radiogroup" aria-label="진급 방식">' +
+      '<label class="gp-mode' + (mode === 'plus' ? ' sel' : '') + '" for="promoteModePlus"><input type="radio" name="promoteMode" id="promoteModePlus" value="plus" data-pick-act="promote-mode"' + (mode === 'plus' ? ' checked' : '') + '><span><b>⬆️ 각 학년 +1 진급</b><small>1→2, 2→3 … 5→6학년으로 반·번호는 그대로 올려요</small></span></label>' +
+      '<label class="gp-mode' + (mode === 'custom' ? ' sel' : '') + '" for="promoteModeCustom"><input type="radio" name="promoteMode" id="promoteModeCustom" value="custom" data-pick-act="promote-mode"' + (mode === 'custom' ? ' checked' : '') + '><span><b>✏️ 새 학년·반·번호로 일괄 진급</b><small>대상 학생 전원을 내가 정한 학년·반·번호로 옮겨요</small></span></label>' +
+    '</div>' +
+    (mode === 'plus'
+      ? '<label class="entry-toggle" for="promoteGraduate" style="margin-top:8px;"><input type="checkbox" id="promoteGraduate"' + (hasSix ? '' : '') + '> <span>6학년은 <b>졸업 처리</b>해요 (목록·로그인에서 빠지고 기록은 보존돼요)</span></label>'
+      : '<div class="promote-custom" id="promoteCustomBox"><div class="te-grid">' +
+          '<div class="field"><label for="promoteGrade">새 학년 <span class="req">*</span></label><select class="select" id="promoteGrade">' + gradeOpts + '</select></div>' +
+          '<div class="field"><label for="promoteClass">새 반 <span class="tiny muted">(비우면 기존 반 유지)</span></label><input class="input" id="promoteClass" inputmode="numeric" placeholder="예: 1"></div>' +
+        '</div>' +
+        '<div class="field" style="margin-top:8px;"><label for="promoteNumMode">번호</label><select class="select" id="promoteNumMode"><option value="keep">기존 번호 유지</option><option value="reassign">현재 번호 순서대로 1번부터 다시 매기기</option></select></div></div>') +
+    '<div class="err-text" id="promoteErr"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn" data-act="modal-close" id="btnPromoteCancel">취소</button>' +
+      '<button type="button" class="btn btn-primary" data-act="promote-review" id="btnPromoteReview">🎓 진급 확인</button></div>';
+}
+ACTIONS['promote-open'] = function () {
+  if (!session || session.role !== 'admin') return;
+  const students = scopeStudents();
+  if (!students.length) { toast('진급할 학생이 없어요. 먼저 학생을 등록해 주세요', 'err'); return; }
+  ui.promoteMode = 'plus';
+  openModal(promotePreviewHtml(), { wide: true, cls: 'modal-promote' });
+};
+ACTIONS['promote-mode'] = function (el) {
+  ui.promoteMode = el.value === 'custom' ? 'custom' : 'plus';
+  const g0 = document.getElementById('promoteGraduate');
+  const keepGrad = !!(g0 && g0.checked);
+  openModal(promotePreviewHtml(), { wide: true, cls: 'modal-promote' });
+  if (keepGrad) { const g2 = document.getElementById('promoteGraduate'); if (g2) g2.checked = true; }
+};
+ACTIONS['promote-review'] = function () {
+  if (!session || session.role !== 'admin') return;
+  const students = scopeStudents();
+  if (!students.length) return;
+  const errEl = document.getElementById('promoteErr'); if (errEl) errEl.textContent = '';
+  const mode = ui.promoteMode === 'custom' ? 'custom' : 'plus';
+  const plan = [];
+  if (mode === 'plus') {
+    const gradEl = document.getElementById('promoteGraduate');
+    const grad = !!(gradEl && gradEl.checked);
+    students.forEach(s => {
+      const g = Number(s.grade) || 0;
+      if (g >= 6) { if (grad) plan.push({ s: s, action: 'graduate' }); else plan.push({ s: s, action: 'stay' }); }
+      else plan.push({ s: s, action: 'promote', newGrade: String(g + 1), newClass: String(s.classNum || ''), newNum: String(s.num || '') });
+    });
+  } else {
+    const gEl = document.getElementById('promoteGrade');
+    const cEl = document.getElementById('promoteClass');
+    const nM = document.getElementById('promoteNumMode');
+    const ng = gradeOf(gEl ? gEl.value : '');
+    const ncRaw = String(cEl ? cEl.value : '').replace(/[^0-9]/g, '');
+    const numMode = nM ? nM.value : 'keep';
+    if (!ng) { if (errEl) errEl.textContent = '새 학년을 골라 주세요.'; return; }
+    const groups = {};
+    students.forEach(s => { const c = ncRaw || String(s.classNum || ''); (groups[c] = groups[c] || []).push(s); });
+    Object.keys(groups).forEach(c => {
+      groups[c].sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0) || String(a.name).localeCompare(String(b.name), 'ko')).forEach((s, i) => {
+        plan.push({ s: s, action: 'promote', newGrade: ng, newClass: c, newNum: numMode === 'reassign' ? String(i + 1) : String(s.num || '') });
+      });
+    });
+  }
+  const prom = plan.filter(p => p.action === 'promote');
+  const grad = plan.filter(p => p.action === 'graduate');
+  const stay = plan.filter(p => p.action === 'stay');
+  let msg = '';
+  if (mode === 'plus') msg = '각 학년을 +1 진급해요.\n' + prom.slice(0, 6).map(p => '· ' + p.s.name + ': ' + p.s.grade + '학년 → ' + p.newGrade + '학년').join('\n') + (prom.length > 6 ? '\n· 외 ' + (prom.length - 6) + '명' : '');
+  else msg = '새 학년·반·번호로 일괄 진급해요.\n' + prom.slice(0, 6).map(p => '· ' + p.s.name + ': ' + p.s.grade + '학년 ' + p.s.classNum + '반 ' + p.s.num + '번 → ' + p.newGrade + '학년 ' + p.newClass + '반 ' + p.newNum + '번').join('\n') + (prom.length > 6 ? '\n· 외 ' + (prom.length - 6) + '명' : '');
+  if (grad.length) msg += '\n· 6학년 ' + grad.length + '명은 졸업 처리돼요.';
+  if (stay.length) msg += '\n· 6학년 ' + stay.length + '명은 그대로 남아요.';
+  if (!prom.length && !grad.length) { if (errEl) errEl.textContent = '진급하거나 졸업 처리할 학생이 없어요.'; return; }
+  msg += '\n\n지난 학년 목표·증거·성찰·메달·배지·스티커는 학년 정보와 함께 그대로 보존돼요.';
+  window.__v6PromotePlan = plan;
+  confirmModal('🎓 학년 진급을 실행할까요?', msg, '진급하기', () => { applyPromotePlan(window.__v6PromotePlan || []); }, false);
+};
+/* 진급 전에 과거 기록에 학년(grade) 정보를 확실히 새겨 둔다(예전 기록은 진급 전 학년 소유로) */
+function backfillGradeForStudent(stu, oldGrade) {
+  const og = String(oldGrade || '');
+  getGoalsOf(stu.id).forEach(g => { if (!g.grade) commitEntity('goals', g.id, Object.assign({}, g, { grade: og })); });
+  getEvidenceOf(stu.id).forEach(e => { if (!e.grade) commitEntity('evidence', e.id, Object.assign({}, e, { grade: og })); });
+  const r = DB.reflections[stu.id];
+  if (r && typeof r === 'object' && !(r.byGrade && typeof r.byGrade === 'object')) {
+    const legacy = {};
+    REFLECT_QS.forEach(q => { if (r[q.key] && typeof r[q.key] === 'object' && String(r[q.key].text || '').trim()) legacy[q.key] = Object.assign({}, r[q.key], { grade: og }); });
+    if (Object.keys(legacy).length) {
+      const up = { byGrade: {} };
+      up.byGrade[og] = legacy;
+      REFLECT_QS.forEach(q => { if (legacy[q.key]) up[q.key] = legacy[q.key]; });
+      up.grade = og;
+      commitEntity('reflections', stu.id, up);
+    }
+  } else if (r && r.byGrade && typeof r.byGrade === 'object') {
+    let ch = false;
+    const up = Object.assign({}, r, { byGrade: Object.assign({}, r.byGrade) });
+    Object.keys(up.byGrade).forEach(gk => {
+      const m = up.byGrade[gk];
+      if (m && typeof m === 'object') {
+        const m2 = {};
+        REFLECT_QS.forEach(q => { if (m[q.key]) m2[q.key] = Object.assign({ grade: gk }, m[q.key]); });
+        if (JSON.stringify(m2) !== JSON.stringify(m)) ch = true;
+        up.byGrade[gk] = m2;
+      }
+    });
+    if (ch) { delete up.updatedAt; commitEntity('reflections', stu.id, up); }
+  }
+  Object.values(DB.praises || {}).forEach(p => { if (p && p.studentId === stu.id && !p.deleted && !p.grade) commitEntity('praises', p.id, Object.assign({}, p, { grade: og })); });
+  Object.values(DB.notes || {}).forEach(n => { if (n && n.studentId === stu.id && !n.deleted && !n.grade) commitEntity('notes', n.id, Object.assign({}, n, { grade: og })); });
+}
+function applyPromotePlan(plan) {
+  let promN = 0, gradN = 0;
+  const gSet = {}, cSet = {};
+  plan.forEach(p => {
+    const cur = getStudent(p.s.id);
+    if (!cur || cur.graduated) return;
+    const oldGrade = String(cur.grade || '');
+    const hist = Array.isArray(cur.gradeHistory) ? cur.gradeHistory.slice() : [];
+    if (p.action === 'promote') {
+      backfillGradeForStudent(cur, oldGrade);
+      hist.push({ grade: oldGrade, classNum: String(cur.classNum || ''), num: String(cur.num || ''), at: Date.now(), toGrade: String(p.newGrade), toClass: String(p.newClass), toNum: String(p.newNum) });
+      const upd = Object.assign({}, cur, { grade: String(p.newGrade), classNum: String(p.newClass), num: String(p.newNum), gradeHistory: hist, promotedAt: Date.now() });
+      if (commitEntity('students', cur.id, upd)) { promN++; gSet[String(p.newGrade)] = true; cSet[String(p.newClass)] = true; }
+    } else if (p.action === 'graduate') {
+      backfillGradeForStudent(cur, oldGrade);
+      hist.push({ grade: oldGrade, classNum: String(cur.classNum || ''), num: String(cur.num || ''), at: Date.now(), graduated: true });
+      const upd = Object.assign({}, cur, { graduated: true, graduatedAt: Date.now(), gradeHistory: hist });
+      if (commitEntity('students', cur.id, upd)) gradN++;
+    }
+  });
+  if (promN) backfillOrphanRecordsGrade();
+  /* 학급 관리자가 자기 반을 진급시킨 경우: 관리 세션도 새 학년·반으로 따라간다 */
+  if (isClassAdmin()) {
+    const gKeys = Object.keys(gSet), cKeys = Object.keys(cSet);
+    if (gKeys.length === 1 && cKeys.length === 1) { session.grade = gKeys[0]; session.classNum = cKeys[0]; saveSession(); }
+  }
+  if (isSchoolAdmin()) { /* 학년 필터가 옛 학년에 머물면 빈 화면이 되므로 초기화 */ }
+  ui.gradeFilter = isClassAdmin() ? ui.gradeFilter : 'all';
+  ui.classFilter = 'all'; ui.pfClass = 'all'; ui.pfStu = null; ui.stuFilter = 'all';
+  document.getElementById('modalRoot').innerHTML = '';
+  render();
+  toast('🎓 학년 진급 완료 — ' + promN + '명 진급' + (gradN ? ' · 졸업 ' + gradN + '명' : ''), 'ok');
+}
+/* 진급 후에도 학년 정보가 비어 있는 기록이 남지 않도록(예: 방금 승격된 학생의 새 기록 전 과거분) — 학생의 gradeHistory 첫 학년으로 보정 */
+function backfillOrphanRecordsGrade() {
+  Object.values(DB.goals || {}).forEach(g => {
+    if (!g || g.deleted || g.grade) return;
+    const s = DB.students[g.studentId];
+    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) { const og = s.gradeHistory[0].grade; if (og && String(og) !== String(s.grade)) commitEntity('goals', g.id, Object.assign({}, g, { grade: String(og) })); }
+  });
+  Object.values(DB.evidence || {}).forEach(e => {
+    if (!e || e.deleted || e.grade) return;
+    const s = DB.students[e.studentId];
+    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) { const og = s.gradeHistory[0].grade; if (og && String(og) !== String(s.grade)) commitEntity('evidence', e.id, Object.assign({}, e, { grade: String(og) })); }
+  });
+}
 
 boot();
 
