@@ -951,7 +951,8 @@ b, strong { font-weight: 700; }
 .cert-actions { margin-top: 12px; }
 @media print {
   body { background: #fff !important; }
-  body * { visibility: hidden !important; }
+  /* v9: body * { visibility: hidden } 은 앱 레이아웃 상자를 남겨 첫 장이 백지로 나왔다 → 앱 본문 루트를 display:none 으로 숨긴다 */
+  body > #root, body > #toastRoot, #bottomNav, #sidebar, #appHeader, #mainView { display: none !important; }
   #certSheet, #certSheet * { visibility: visible !important; }
   #modalRoot, #modalRoot * { visibility: visible !important; }
   .modal-backdrop { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; overflow: visible !important; }
@@ -2557,16 +2558,55 @@ html[data-theme="notion_editorial"] .hero-growth { background: rgba(0, 0, 0, 0.0
 .gp-refl-a { font-size: 11.5px; font-weight: 500; color: #1F2937; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .gp-empty { font-size: 11.5px; color: #6B7280; font-weight: 600; border: 1px dashed #D1D5DB; border-radius: 10px; padding: 10px; text-align: center; }
 .gp-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; font-size: 10.5px; font-weight: 600; color: #6B7280; border-top: 1px solid #E5E7EB; padding-top: 7px; }
+.gp-sec h3 .gp-h-more { font-size: 10.5px; font-weight: 700; color: #6B7280; margin-left: 6px; }
+.gp-goal-more { font-size: 10.5px; font-weight: 700; color: #4A5568; background: #F1F5F9; border: 1px dashed #CBD5E1; border-radius: 8px; padding: 4px 8px; margin-top: 5px; text-align: center; }
 
 @media print {
   @page { size: A4 portrait; margin: 0; }
-  body { background: #fff !important; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* v9: 앱 본문 루트를 display:none 으로 숨겨 첫 장 백지 페이지를 없앤다(성장 포트폴리오 인쇄 중에는 모달·토스트도 숨김) */
+  body > #root, body > #toastRoot { display: none !important; }
+  body.gp-print-open > #modalRoot, body.gp-print-open > #toastRoot, body.gp-print-open > #root { display: none !important; }
   #growthPrintRoot, #growthPrintRoot * { visibility: visible !important; }
-  #growthPrintRoot { position: static !important; background: #fff !important; overflow: visible !important; display: block !important; }
+  #growthPrintRoot { position: static !important; inset: auto !important; background: #fff !important; overflow: visible !important; display: block !important; }
   #growthPrintRoot .gp-wrap { padding: 0 !important; }
-  #growthPrintRoot .gp-page { width: 210mm !important; min-height: 297mm !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; page-break-after: always; break-after: page; }
+  #growthPrintRoot .gp-pages { display: block !important; }
+  /* v9: 1인 정확히 A4 1쪽 — 페이지 높이를 고정하고 내용을 압축해 1년치 누적 학생도 한 장에 담는다 */
+  #growthPrintRoot .gp-page { width: 210mm !important; height: 296.5mm !important; min-height: 0 !important; max-height: 296.5mm !important; overflow: hidden !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 8mm 10mm 6mm !important; gap: 5px !important; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
   #growthPrintRoot .gp-page:last-child { page-break-after: auto; break-after: auto; }
   #growthPrintRoot .no-print, .gp-toolbar { display: none !important; }
+  #growthPrintRoot .gp-head { padding-bottom: 5px; flex-wrap: nowrap; }
+  #growthPrintRoot .gp-head-mid { text-align: right; }
+  #growthPrintRoot .gp-doc-title { font-size: 18px; }
+  #growthPrintRoot .gp-who { padding: 6px 9px; gap: 9px; flex-wrap: nowrap; }
+  #growthPrintRoot .gp-medal-box { flex: 0 1 34%; min-width: 150px; border-left: 1px dashed #CBD5E1; border-top: none; padding-left: 10px; padding-top: 0; }
+  #growthPrintRoot .gp-avatar { width: 66px; height: 84px; }
+  #growthPrintRoot .gp-name { font-size: 18px; }
+  #growthPrintRoot .gp-page .growth-steps { margin: 3px 0 0; flex-wrap: nowrap; }
+  #growthPrintRoot .gp-page .growth-steps .gstep-line { display: block; }
+  #growthPrintRoot .gp-page .gstep { min-width: 40px; padding: 2px 5px; font-size: 10px; }
+  #growthPrintRoot .gp-stats { gap: 4px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #growthPrintRoot .gp-stat { padding: 3px 4px; border-radius: 8px; }
+  #growthPrintRoot .gp-stat b { font-size: 15px; }
+  #growthPrintRoot .gp-stat span { font-size: 9px; }
+  #growthPrintRoot .gp-sec h3 { font-size: 12px; margin: 0 0 3px; padding-bottom: 2px; }
+  #growthPrintRoot .gp-goal { padding: 4px 7px; border-radius: 8px; }
+  #growthPrintRoot .gp-goal + .gp-goal { margin-top: 3px; }
+  #growthPrintRoot .gp-goal-head { font-size: 10.5px; gap: 4px; }
+  #growthPrintRoot .gp-goal-text { font-size: 10.5px; margin-top: 1px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #growthPrintRoot .gp-goal-more { padding: 2px 6px; margin-top: 3px; font-size: 10px; }
+  #growthPrintRoot .gp-evs { gap: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #growthPrintRoot .gp-ev { padding: 4px 5px; gap: 6px; border-radius: 8px; }
+  #growthPrintRoot .gp-ev-img, #growthPrintRoot .gp-ev-noimg { width: 42px; height: 42px; border-radius: 6px; font-size: 18px; }
+  #growthPrintRoot .gp-ev-name { font-size: 10.5px; }
+  #growthPrintRoot .gp-ev-meta { font-size: 9.5px; }
+  #growthPrintRoot .gp-ev-content { font-size: 10px; line-height: 1.3; -webkit-line-clamp: 2; }
+  #growthPrintRoot .gp-refl { padding: 3px 7px; }
+  #growthPrintRoot .gp-refl + .gp-refl { margin-top: 3px; }
+  #growthPrintRoot .gp-refl-q { font-size: 10px; }
+  #growthPrintRoot .gp-refl-a { font-size: 10.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #growthPrintRoot .gp-empty { padding: 5px; font-size: 10.5px; }
+  #growthPrintRoot .gp-foot { padding-top: 4px; font-size: 10px; }
 }
 
 /* ── 반응형 ── */
@@ -2680,6 +2720,46 @@ html[data-theme] .acc-body > .attr-layout { margin-top: 18px; padding-top: 18px;
   .acc-body { padding: 14px 16px 16px; }
   .acc-title { flex: 1 1 60%; font-size: 16px; }
   .acc-meta { white-space: normal; margin-left: 26px; flex-basis: 100%; overflow: visible; }
+}
+
+/* ═══════════════ v8: 💾 데이터 백업 · 복원 ═══════════════ */
+.backup-panel { display: flex; flex-direction: column; gap: 12px; }
+.backup-intro { margin: 0; }
+.backup-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.backup-stat { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.4; box-shadow: inset 0 0 0 1px var(--border); white-space: nowrap; }
+.backup-stat b { color: var(--ink); font-weight: 800; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.backup-actions .btn { min-height: 44px; }
+.backup-file-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0; }
+.backup-note { margin: 0; }
+.backup-msg { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.55; box-shadow: inset 0 0 0 1px var(--border); overflow-wrap: anywhere; }
+.backup-msg[hidden] { display: none !important; }
+.backup-msg.err { box-shadow: inset 0 0 0 1.5px var(--danger-line, var(--border)); }
+.backup-fallback { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.backup-fallback-label { font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.backup-textarea { width: 100%; min-height: 140px; max-height: 260px; resize: vertical; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong, var(--border)); background: var(--input-bg, var(--surface)); color: var(--ink); font-family: var(--mono); font-size: 11.5px; line-height: 1.5; }
+.backup-textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.backup-pre-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.backup-pre-txt { flex: 1 1 200px; min-width: 0; font-size: 12.5px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.backup-pre-row .btn { min-height: 40px; }
+
+/* 복원 확인 모달 */
+.backup-restore-card { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); margin-bottom: 10px; }
+.backup-restore-row { display: flex; gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.5; }
+.backup-restore-row span { flex: 0 0 64px; color: var(--muted); font-weight: 600; }
+.backup-restore-row b { flex: 1 1 auto; min-width: 0; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.backup-restore-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.backup-warn { padding: 12px 14px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); margin-bottom: 4px; }
+.backup-warn p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.backup-warn p b { color: var(--ink); }
+.backup-warn ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.backup-warn li { font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.backup-warn li b { color: var(--ink); }
+
+@media (max-width: 899px) {
+  .backup-actions .btn { flex: 1 1 auto; }
+  .backup-restore-row { flex-direction: column; gap: 1px; }
+  .backup-restore-row span { flex: none; }
 }
 
 </style>
@@ -2922,7 +3002,8 @@ const POLL_MS = 12000;   // 3.5초 전체 폴링 → 12초 가벼운 인덱스 �
 let cloud = {
   url: '', timer: null, busy: false, pending: {}, status: 'local',
   metaEtag: '', token: '', sec: {}, needFull: true,
-  clockOffset: 0, clockSynced: false, lastClockSync: 0, seq: 0, metaDirty: false, lastPullAt: 0
+  clockOffset: 0, clockSynced: false, lastClockSync: 0, seq: 0, metaDirty: false, lastPullAt: 0,
+  evSeq: 0, evEtags: {}
 };
 
 /* ───────────── 유틸 ───────────── */
@@ -3521,6 +3602,41 @@ function sectionOfPath(path) {
   const seg = p.split('/')[0];
   return CLOUD_SECTIONS.indexOf(seg) >= 0 ? seg : '';
 }
+/* v9: 증거 1건 단위 부분 동기화 — meta.evIds(최근 바뀐 증거 ID, '|' 구분)로 단건만 내려받는다 */
+const EV_PARTIAL_MAX = 10;
+function parseEvIdList(v) {
+  if (Array.isArray(v)) return v.map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+  if (typeof v === 'string') return v.split('|').map(x => x.trim()).filter(Boolean);
+  if (v && typeof v === 'object') {
+    const out = [];
+    Object.keys(v).forEach(k => { const x = String(v[k] == null ? '' : v[k]).trim(); if (x) out.push(x); });
+    return out;
+  }
+  return [];
+}
+/* v9: 복도 TV 공개 명부(tvStudents) — 로그인 코드(username·password)가 없는 경량 명부 */
+function buildTvStudents() {
+  const out = {};
+  Object.keys(DB.students || {}).forEach(id => {
+    const s = DB.students[id];
+    if (!s || s.deleted || s.graduated) return;
+    out[id] = {
+      id: String(s.id || id), name: String(s.name || ''),
+      grade: String(s.grade == null ? '' : s.grade),
+      classNum: String(s.classNum == null ? '' : s.classNum),
+      number: String(s.num == null ? '' : s.num)
+    };
+  });
+  return out;
+}
+async function syncTvStudents() {
+  if (!IS_WEB || !cloud.url) return false;
+  const roster = buildTvStudents();
+  const ok = await putPath('tvStudents', roster);
+  if (ok) { delete cloud.pending['tvStudents']; cloud.tvStudentsAt = Date.now(); }
+  else cloud.pending['tvStudents'] = roster;
+  return ok;
+}
 async function putPath(path, val) {
   try {
     const res = await fetch(cloud.url + '/ibp_data/' + path + '.json', {
@@ -3531,12 +3647,30 @@ async function putPath(path, val) {
     return true;
   } catch (e) { return false; }
 }
-/* 가벼운 버전 토큰(meta)만 갱신 — 실제 데이터는 각 경로에 이미 들어갔다 */
-async function touchMeta(secs, token) {
+/* 가벼운 버전 토큰(meta)만 갱신 — 실제 데이터는 각 경로에 이미 들어갔다
+   evIds(v9): 이번에 바뀐 증거 ID 배열. evidence 섹션이 바뀌면 meta.evIds·meta.evSeq를 함께 기록한다.
+   - 배열이 비어 있으면 ''(전체 증거 폴백), 이전 목록에 이어 붙여 10건을 넘으면 ''(폴백) */
+async function touchMeta(secs, token, evIds) {
   if (!IS_WEB || !cloud.url) return false;
   const tok = token || newToken();
   const body = { 'meta/v': tok, 'meta/at': Date.now() };
   (secs || []).forEach(s => { if (s) body['meta/sec/' + s] = tok; });
+  if ((secs || []).indexOf('evidence') >= 0) {
+    let curSeq = 0, curIds = [];
+    try {
+      const r = await fetch(cloud.url + '/ibp_data/meta.json', { cache: 'no-store', headers: cloudHeaders() });
+      noteServerDate(r);
+      if (r.ok) { const cur = await r.json(); if (cur && typeof cur === 'object') { curSeq = Number(cur.evSeq) || 0; curIds = parseEvIdList(cur.evIds); } }
+    } catch (e) { curSeq = 0; curIds = []; }
+    let ids = Array.isArray(evIds) ? evIds.map(x => String(x || '').trim()).filter(Boolean) : [];
+    if (ids.length) {
+      const merged = curIds.concat(ids).filter((v, i, a) => a.indexOf(v) === i);
+      ids = merged.length <= EV_PARTIAL_MAX ? merged : [];
+    }
+    body['meta/evSeq'] = curSeq + 1;
+    body['meta/evIds'] = ids.join('|');
+    cloud.evSeq = curSeq + 1;
+  }
   try {
     const res = await fetch(cloud.url + '/ibp_data.json', {
       method: 'PATCH', headers: cloudHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(body)
@@ -3575,7 +3709,12 @@ async function cloudPush(path, val) {
   if (ok) {
     delete cloud.pending[path];
     const sec = sectionOfPath(path);
-    if (sec) await touchMeta([sec]);
+    /* v9: 학생 명부가 바뀌면 복도 TV 공개 명부(tvStudents)도 함께 동기화 */
+    if (/^students(\/|$)/.test(path)) await syncTvStudents();
+    let evIds;
+    if (path === 'evidence') evIds = [];                              // 전체 교체·초기화 → 폴백
+    else if (/^evidence\//.test(path)) evIds = [path.slice('evidence/'.length)];
+    if (sec) await touchMeta([sec], undefined, evIds);
     if (!Object.keys(cloud.pending).length) setSyncStatus('synced');
     return true;
   }
@@ -3587,12 +3726,24 @@ async function flushPending() {
   const keys = Object.keys(cloud.pending);
   if (!keys.length) return;
   const secs = {};
+  const evIds = []; let evBulk = false, stuTouched = false, rosterPending = false;
   for (const p of keys) {
     const val = cloud.pending[p];
-    if (await putPath(p, val)) { delete cloud.pending[p]; const s = sectionOfPath(p); if (s) secs[s] = true; }
+    if (p === 'tvStudents') { rosterPending = true; continue; }   // 학생 명부와 함께 다시 만든다
+    if (await putPath(p, val)) {
+      delete cloud.pending[p];
+      const s = sectionOfPath(p); if (s) secs[s] = true;
+      if (/^students(\/|$)/.test(p)) stuTouched = true;
+      if (p === 'evidence') evBulk = true;
+      else if (/^evidence\//.test(p)) evIds.push(p.slice('evidence/'.length));
+    }
   }
+  if (stuTouched || rosterPending) await syncTvStudents();
   const list = Object.keys(secs);
-  if (list.length) { const okMeta = await touchMeta(list); if (okMeta) cloud.metaDirty = false; }
+  if (list.length) {
+    const opt = (list.indexOf('evidence') >= 0) ? (evBulk ? [] : evIds) : undefined;
+    const okMeta = await touchMeta(list, undefined, opt); if (okMeta) cloud.metaDirty = false;
+  }
   if (!Object.keys(cloud.pending).length) setSyncStatus('synced');
 }
 function applyCollectionDiff(coll, rem, full) {
@@ -3792,6 +3943,39 @@ async function fetchSection(sec) {
   const data = await getJson('/ibp_data/' + sec + '.json');
   return applyCollectionDiff(sec, data || {}, true);
 }
+/* v9: 증거 1건 단위 부분 동기화 — /ibp_data/evidence/{id}.json 단건 ETag GET 후 로컬에 병합(upsert)한다.
+   전체 evidence.json(수백 KB)을 내려받지 않는다. 반환 { changed, ok } — ok=false면 섹션 토큰을 갱신하지 않고 다음 폴링에 다시 시도한다. */
+async function fetchEvidencePartial(ids) {
+  let changed = false, ok = true;
+  if (!cloud.evEtags || typeof cloud.evEtags !== 'object') cloud.evEtags = {};
+  for (const id of ids) {
+    if (!id || cloud.pending['evidence/' + id]) continue;
+    try {
+      const headers = cloudHeaders({ 'X-Firebase-ETag': 'true' });
+      const tag0 = cloud.evEtags[id];
+      if (tag0) headers['If-None-Match'] = tag0;
+      const res = await fetch(cloud.url + '/ibp_data/evidence/' + encodeURIComponent(id) + '.json', { headers: headers, cache: 'no-store' });
+      noteServerDate(res);
+      if (res.status === 304) continue;
+      if (!res.ok) { ok = false; continue; }
+      const tag = res.headers && res.headers.get ? (res.headers.get('ETag') || '') : '';
+      if (tag) cloud.evEtags[id] = tag;
+      const remote = await res.json();
+      if (cloud.pending['evidence/' + id]) continue;
+      const local = DB.evidence[id];
+      if (remote === null || remote === undefined) {
+        if (local) { delete DB.evidence[id]; changed = true; }
+        continue;
+      }
+      if (typeof remote !== 'object') continue;
+      if (!local) { DB.evidence[id] = remote; changed = true; continue; }
+      const ru = Number(remote.updatedAt) || 0, lu = Number(local.updatedAt) || 0;
+      if (ru > lu || (ru === lu && JSON.stringify(remote) !== JSON.stringify(local))) { DB.evidence[id] = remote; changed = true; }
+    } catch (e) { ok = false; }
+  }
+  if (changed) saveCollQuiet('evidence');
+  return { changed: changed, ok: ok };
+}
 async function cloudPullOnce(force) {
   if (!IS_WEB || !cloud.url || cloud.busy) return false;
   cloud.busy = true;
@@ -3807,7 +3991,7 @@ async function cloudPullOnce(force) {
       if (await applyRemoteFull(data)) changed = true;
       cloud.needFull = false;
       const meta = (data && data.meta && typeof data.meta === 'object') ? data.meta : null;
-      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; }
+      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; cloud.evSeq = Number(meta.evSeq) || 0; }
       else { await touchMeta(CLOUD_SECTIONS); }
       if (Object.keys(cloud.pending).length) await flushPending();
     } else {
@@ -3827,14 +4011,26 @@ async function cloudPullOnce(force) {
         }
         if (meta.v) cloud.token = meta.v;
         const secs = meta.sec || {};
+        const evIds = parseEvIdList(meta.evIds);
+        const metaEvSeq = Number(meta.evSeq) || 0;
+        let evFail = false;
         for (const s of CLOUD_SECTIONS) {
           const tok = secs[s];
-          if (!force && (tok || '') === (cloud.sec[s] || '')) continue;
+          const tokChanged = (tok || '') !== (cloud.sec[s] || '');
+          if (!force && !tokChanged) continue;
           let ch = false;
-          try { ch = await fetchSection(s); } catch (e) { ch = false; }
+          if (s === 'evidence' && tokChanged && evIds.length && evIds.length <= EV_PARTIAL_MAX && metaEvSeq === (Number(cloud.evSeq) || 0) + 1) {
+            /* v9: 부분 동기화 — 바뀐 증거 ID 단건만 ETag GET */
+            const pr = await fetchEvidencePartial(evIds);
+            ch = pr.changed;
+            if (!pr.ok) { evFail = true; if (ch) changed = true; continue; }   // 실패한 ID는 다음 폴링에 다시 시도(토큰 유지)
+          } else {
+            try { ch = await fetchSection(s); } catch (e) { ch = false; }
+          }
           if (ch) changed = true;
           cloud.sec[s] = tok || '';
         }
+        if (!evFail) cloud.evSeq = metaEvSeq;
       } else throw new Error('http ' + res.status);
     }
     if (Object.keys(cloud.pending).length) await flushPending();
@@ -3851,6 +4047,7 @@ function startCloud() {
   cloud.url = getCloudUrl();
   if (cloud.timer) { clearInterval(cloud.timer); cloud.timer = null; }
   cloud.sec = {}; cloud.token = ''; cloud.metaEtag = ''; cloud.needFull = true; cloud.clockOffset = 0; cloud.clockSynced = false; cloud.lastClockSync = 0;
+  cloud.evSeq = 0; cloud.evEtags = {};
   if (!cloud.url) { setSyncStatus('local'); return; }
   setSyncStatus('syncing');
   cloudPullOnce(true).then(() => { if (typeof maybeResend === 'function') maybeResend(); });
@@ -5931,7 +6128,7 @@ ACTIONS['ev-add'] = async function () {
       photoDriveUrls = inheritPhotos.slice(); photoDriveUrl = inheritPhotos[0] || '';
     }
     const ev = {
-      id: evId, studentId: stu.id, grade: String(stu.grade || ''),
+      id: evId, studentId: stu.id, grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), num: String(stu.num || ''),
       goalId: goal.id, goalType: goal.kind, attrId: goal.attrId, attrName: getAttr(goal.attrId).ko, goalTitle: goal.goalText || '',
       date: date, name: name, content: content,
       photo: useInline ? (localPhotos[0] || '') : '',
@@ -7459,7 +7656,7 @@ function classPwNumsFor(grade) {
   return Object.keys(nums).filter(n => /^\d+$/.test(n)).sort((a, b) => Number(a) - Number(b));
 }
 /* ───────────── v7: 설정 화면 접기/펼치기(아코디언) ───────────── */
-const SETTINGS_ACC_SCHOOL = ['students', 'attrs', 'entry', 'theme', 'drive', 'cloud', 'fbauth', 'adminPw', 'classPw', 'data'];
+const SETTINGS_ACC_SCHOOL = ['students', 'attrs', 'entry', 'theme', 'drive', 'cloud', 'fbauth', 'adminPw', 'classPw', 'backup', 'data'];
 const SETTINGS_ACC_CLASS = ['students', 'attrs', 'classPwSelf'];
 function settingsAccKeys() { return isSchoolAdmin() ? SETTINGS_ACC_SCHOOL : SETTINGS_ACC_CLASS; }
 function accIsOpen(key) { return !!(ui.acc && ui.acc[key]); }
@@ -7589,6 +7786,7 @@ function adminSettingsHtml() {
     adminEntryCodeCardHtml() + themePickerHtml() + adminDriveCardHtml() + cloudPart + fbAuthPart +
     accSectionHtml('adminPw', 'adminPwCard', ico('shield') + ' 학교 전체 관리자(jjbs) 비밀번호 변경', 'jjbs', adminPwBody) +
     accSectionHtml('classPw', 'classPwCard', ico('key') + ' 학급 관리자 비밀번호 (t11 · t12 …)', '학급별 비밀번호', classPwBody) +
+    accSectionHtml('backup', 'backupCard', '💾 데이터 백업 · 복원', backupAccMetaHtml(), backupAccBodyHtml()) +
     accSectionHtml('data', 'dataCard', '데이터 관리', '전체 초기화', dataBody);
 }
 ACTIONS['fb-auth-signin'] = async function () {
@@ -8273,7 +8471,7 @@ ACTIONS['te-save'] = async function () {
     const useInline = !driveSaved && localPhotos.length > 0;
     const now = Date.now();
     const ev = {
-      id: evId, studentId: stu.id, grade: String(stu.grade || ''),
+      id: evId, studentId: stu.id, grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), num: String(stu.num || ''),
       goalId: goalId, goalType: goalType, attrId: attrId, attrName: attrName, goalTitle: goalTitle,
       date: date, name: title, content: content,
       photo: useInline ? (localPhotos[0] || '') : '', photos: useInline ? localPhotos.slice() : [],
@@ -8922,7 +9120,7 @@ ACTIONS['bulk-ev-save'] = async function () {
       const useInline = !driveSaved && photos.length > 0;
       const now = Date.now() + i;
       const ev = {
-        id: evId, studentId: stu.id, grade: String(stu.grade || ''),
+        id: evId, studentId: stu.id, grade: String(stu.grade || ''), classNum: String(stu.classNum || ''), num: String(stu.num || ''),
         goalId: '', goalType: 'teacher', attrId: attrId, attrName: attrName, goalTitle: '',
         date: date, name: title, content: content,
         photo: useInline ? (photos[0] || '') : '', photos: useInline ? photos.slice() : [],
@@ -9202,6 +9400,7 @@ ACTIONS['growth-print-call'] = function () { try { window.print(); } catch (e) {
 function showGrowthPrint(students, mode) {
   let root = document.getElementById('growthPrintRoot');
   if (!root) { root = document.createElement('div'); root.id = 'growthPrintRoot'; document.body.appendChild(root); }
+  document.body.classList.add('gp-print-open');
   root.innerHTML = growthPortfolioHtml(students, mode);
   window.__v5LastPrint = { count: students.length, mode: mode, ids: students.map(s => s.id) };
   try { paintAvatars(); } catch (e) {}
@@ -9210,6 +9409,7 @@ function showGrowthPrint(students, mode) {
 ACTIONS['growth-print-close'] = function () {
   const root = document.getElementById('growthPrintRoot');
   if (root && root.parentNode) root.parentNode.removeChild(root);
+  document.body.classList.remove('gp-print-open');
   window.__v5LastPrint = null;
 };
 function growthPageHtml(stu, mid) {
@@ -9219,9 +9419,16 @@ function growthPageHtml(stu, mid) {
   const pend = evs.filter(e => e.status === 'pending');
   const doneGoals = goals.filter(g => g.completed);
   const activeGoals = goals.filter(g => !g.completed);
-  const shownGoals = mid ? goals : doneGoals;
-  /* 중간 결과 포함 모드: 수락 증거와 함께 확인 대기 중인 증거도 대표 증거에 넣는다 */
-  const shownEvs = mid ? acc.slice(0, 3).concat(pend.slice(0, 2)).slice(0, 4) : acc.slice(0, 3);
+  const poolGoals = mid ? goals : doneGoals;
+  /* v9: 1인 A4 1쪽 — 완료 목표 우선 최대 4개, 나머지는 건수로 요약 */
+  const orderedGoals = poolGoals.slice().sort((a, b) => ((b.completed ? 1 : 0) - (a.completed ? 1 : 0)) || String(b.start || '').localeCompare(String(a.start || '')) || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+  const shownGoals = orderedGoals.slice(0, 4);
+  const restGoals = orderedGoals.slice(4);
+  const restDone = restGoals.filter(g => g.completed).length;
+  const restActive = restGoals.length - restDone;
+  const goalMoreHtml = restGoals.length ? '<div class="gp-goal-more">＋ 나머지 목표 ' + restGoals.length + '개 — 완료 ' + restDone + '개' + (mid && restActive ? ' · 진행 중 ' + restActive + '개' : '') + '</div>' : '';
+  /* 중간 결과 포함 모드: 수락 증거와 함께 확인 대기 중인 증거도 대표 증거에 넣는다(최대 4건) */
+  const shownEvs = mid ? acc.slice(0, 3).concat(pend.slice(0, 2)).slice(0, 4) : acc.slice(0, 4);
   const stg = growthStageOf(acc.length);
   const medals = studentMedalAttrIds(stu.id).map(id => getAttr(id));
   const badges = studentBadges(stu.id).filter(b => b.on);
@@ -9257,8 +9464,8 @@ function growthPageHtml(stu, mid) {
         '<div class="gp-medal-title" style="margin-top:6px;">🎖️ 성장 배지</div><div class="gp-badges">' + badgeHtml + '</div></div>' +
     '</div>' +
     '<div class="gp-stats"><div class="gp-stat"><b>' + goals.length + '</b><span>세운 목표</span></div><div class="gp-stat"><b>' + doneGoals.length + '</b><span>완료한 목표</span></div><div class="gp-stat"><b>' + acc.length + '</b><span>수락 증거</span></div><div class="gp-stat"><b>' + (mid ? activeGoals.length : 0) + '</b><span>진행 중 목표</span></div><div class="gp-stat"><b>' + (mid ? pend.length : 0) + '</b><span>대기 증거</span></div></div>' +
-    '<div class="gp-sec"><h3>🌱 목표와 실천</h3>' + goalRows + '</div>' +
-    '<div class="gp-sec"><h3>📸 대표 실천 증거</h3><div class="gp-evs">' + evRows + '</div></div>' +
+    '<div class="gp-sec"><h3>🌱 목표와 실천<span class="gp-h-more">' + poolGoals.length + '개' + (restGoals.length ? ' 중 ' + shownGoals.length + '개' : '') + '</span></h3>' + goalRows + goalMoreHtml + '</div>' +
+    '<div class="gp-sec"><h3>📸 대표 실천 증거<span class="gp-h-more">수락 ' + acc.length + '건' + (mid && pend.length ? ' · 확인 대기 ' + pend.length + '건' : '') + ' · ' + shownEvs.length + '건 표시</span></h3><div class="gp-evs">' + evRows + '</div></div>' +
     '<div class="gp-sec"><h3>💭 성찰</h3>' + (reflRows || '<div class="gp-empty">아직 성찰을 적지 않았어요.</div>') + '</div>' +
     '<footer class="gp-foot"><span>전주교육대학교전주부설초등학교</span><span>담임 선생님 ________</span></footer>' +
   '</section>';
@@ -9557,11 +9764,13 @@ ACTIONS['promote-review'] = function () {
   window.__v6PromotePlan = plan;
   confirmModal('🎓 학년 진급을 실행할까요?', msg, '진급하기', () => { applyPromotePlan(window.__v6PromotePlan || []); }, false);
 };
-/* 진급 전에 과거 기록에 학년(grade) 정보를 확실히 새겨 둔다(예전 기록은 진급 전 학년 소유로) */
+/* 진급 전에 과거 기록에 학년(grade)·반(classNum)·번호(num) 정보를 확실히 새겨 둔다(예전 기록은 진급 전 학년·반 소유로) */
 function backfillGradeForStudent(stu, oldGrade) {
   const og = String(oldGrade || '');
-  getGoalsOf(stu.id).forEach(g => { if (!g.grade) commitEntity('goals', g.id, Object.assign({}, g, { grade: og })); });
-  getEvidenceOf(stu.id).forEach(e => { if (!e.grade) commitEntity('evidence', e.id, Object.assign({}, e, { grade: og })); });
+  const oc = String(stu.classNum || ''), onum = String(stu.num || '');
+  const stamp = (rec) => Object.assign({}, rec, { grade: og, classNum: (rec.classNum == null || rec.classNum === '') ? oc : rec.classNum, num: (rec.num == null || rec.num === '') ? onum : rec.num });
+  getGoalsOf(stu.id).forEach(g => { if (!g.grade || g.classNum == null || g.classNum === '') commitEntity('goals', g.id, stamp(g)); });
+  getEvidenceOf(stu.id).forEach(e => { if (!e.grade || e.classNum == null || e.classNum === '') commitEntity('evidence', e.id, stamp(e)); });
   const r = DB.reflections[stu.id];
   if (r && typeof r === 'object' && !(r.byGrade && typeof r.byGrade === 'object')) {
     const legacy = {};
@@ -9626,16 +9835,480 @@ function applyPromotePlan(plan) {
 /* 진급 후에도 학년 정보가 비어 있는 기록이 남지 않도록(예: 방금 승격된 학생의 새 기록 전 과거분) — 학생의 gradeHistory 첫 학년으로 보정 */
 function backfillOrphanRecordsGrade() {
   Object.values(DB.goals || {}).forEach(g => {
-    if (!g || g.deleted || g.grade) return;
+    if (!g || g.deleted || (g.grade && g.classNum != null && g.classNum !== '')) return;
     const s = DB.students[g.studentId];
-    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) { const og = s.gradeHistory[0].grade; if (og && String(og) !== String(s.grade)) commitEntity('goals', g.id, Object.assign({}, g, { grade: String(og) })); }
+    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) {
+      const h0 = s.gradeHistory[0]; const og = h0.grade;
+      if (og && String(og) !== String(s.grade)) commitEntity('goals', g.id, Object.assign({}, g, { grade: String(og), classNum: (g.classNum == null || g.classNum === '') ? String(h0.classNum || '') : g.classNum, num: (g.num == null || g.num === '') ? String(h0.num || '') : g.num }));
+    }
   });
   Object.values(DB.evidence || {}).forEach(e => {
-    if (!e || e.deleted || e.grade) return;
+    if (!e || e.deleted || (e.grade && e.classNum != null && e.classNum !== '')) return;
     const s = DB.students[e.studentId];
-    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) { const og = s.gradeHistory[0].grade; if (og && String(og) !== String(s.grade)) commitEntity('evidence', e.id, Object.assign({}, e, { grade: String(og) })); }
+    if (s && Array.isArray(s.gradeHistory) && s.gradeHistory.length) {
+      const h0 = s.gradeHistory[0]; const og = h0.grade;
+      if (og && String(og) !== String(s.grade)) commitEntity('evidence', e.id, Object.assign({}, e, { grade: String(og), classNum: (e.classNum == null || e.classNum === '') ? String(h0.classNum || '') : e.classNum, num: (e.num == null || e.num === '') ? String(h0.num || '') : e.num }));
+    }
   });
 }
+
+/* ═══════════════ v8: 💾 전체 데이터 JSON 백업 · 복원 (학교 전체 관리자 전용) ═══════════════
+   - 설정 → 💾 데이터 백업 · 복원 아코디언
+   - 📥 내보내기: students·goals·evidence·reflections·praises·notes + settings(허용 키)를
+     meta(app·schemaVersion·exportedAt·counts)와 함께 JSON 파일로 저장한다.
+   - 📤 복원: 스키마 검증 → 확인 모달 → 현재 상태 자동 백업(메모리) → 로컬 저장 + (웹·Firebase 연결 시)
+     각 컬렉션·허용 설정 경로를 putPath로 올리고 touchMeta(CLOUD_SECTIONS)로 다른 기기에 알린다.
+   - 선생님 비밀번호(해시)·로그인 세션·기기 전용 사진 대기열은 백업에 담지 않는다. */
+'use strict';
+
+const BACKUP_APP_ID = 'ib-learner-portfolio';
+const BACKUP_KIND = 'full-backup';
+const BACKUP_SCHEMA_VERSION = 1;
+const BACKUP_APP_VERSION = 'v8';
+const BACKUP_SETTINGS_KEYS = ['attrs', 'attrByGrade', 'attrTemplates', 'driveUrl', 'entryCode', 'theme', 'schoolTarget', 'updatedAt'];
+const BACKUP_CLOUD_SETTINGS_PATHS = ['attrByGrade', 'attrs', 'attrTemplates', 'driveUrl', 'entryCode', 'theme'];
+const BACKUP_MAX_TEXT = 80 * 1024 * 1024;   // 80MB 안전 상한
+
+function backupIsObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function backupBadKey(k) { return k === '__proto__' || k === 'prototype' || k === 'constructor'; }
+function backupClone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (e) { return null; } }
+function backupForms() { if (!forms.backup || typeof forms.backup !== 'object') forms.backup = {}; return forms.backup; }
+function backupPad2(n) { return n < 10 ? '0' + n : '' + n; }
+function backupDateParts(ms) {
+  const d = new Date(typeof ms === 'number' ? ms : Date.now());
+  return {
+    ymd: '' + d.getFullYear() + backupPad2(d.getMonth() + 1) + backupPad2(d.getDate()),
+    hm: backupPad2(d.getHours()) + backupPad2(d.getMinutes()),
+    label: d.getFullYear() + '.' + backupPad2(d.getMonth() + 1) + '.' + backupPad2(d.getDate()) + ' ' + backupPad2(d.getHours()) + ':' + backupPad2(d.getMinutes())
+  };
+}
+function backupFileName(ms) { return 'IB-학습자상-백업-' + backupDateParts(ms).ymd + '.json'; }
+function backupPreFileName(ms) { const d = backupDateParts(ms); return 'IB-학습자상-복원전-자동백업-' + d.ymd + '-' + d.hm + '.json'; }
+
+/* 설정에서 백업에 담을 키만 추린다 — 평문 비밀번호·비밀번호 해시·세션·토큰은 절대 넣지 않는다 */
+function backupSettingsOf(s) {
+  const out = {};
+  if (!backupIsObj(s)) return out;
+  BACKUP_SETTINGS_KEYS.forEach(k => {
+    if (!Object.prototype.hasOwnProperty.call(s, k) || s[k] === undefined) return;
+    if (/pw|pass|hash|secret|token|session/i.test(k)) return;
+    if (backupBadKey(k)) return;
+    const v = backupClone(s[k]);
+    if (v !== null && v !== undefined) out[k] = v;
+  });
+  return out;
+}
+function backupCollOf(src) {
+  const out = {};
+  if (!backupIsObj(src)) return out;
+  Object.keys(src).forEach(id => {
+    if (backupBadKey(id)) return;
+    if (!backupIsObj(src[id])) return;
+    const v = backupClone(src[id]);
+    if (backupIsObj(v)) out[id] = v;
+  });
+  return out;
+}
+function backupLiveCountsOf(db) {
+  db = db || DB;
+  const aliveN = o => Object.values(backupIsObj(o) ? o : {}).filter(x => x && typeof x === 'object' && !x.deleted).length;
+  return {
+    students: aliveN(db.students), goals: aliveN(db.goals), evidence: aliveN(db.evidence),
+    reflections: aliveN(db.reflections), praises: aliveN(db.praises), notes: aliveN(db.notes)
+  };
+}
+function buildFullBackup() {
+  const data = {};
+  COLLS.forEach(c => { data[c] = backupCollOf(DB[c]); });
+  data.settings = backupSettingsOf(DB.settings);
+  const counts = {};
+  COLLS.forEach(c => { counts[c] = Object.keys(data[c]).length; });
+  counts.settingsKeys = Object.keys(data.settings).length;
+  const ms = Date.now();
+  return {
+    app: BACKUP_APP_ID,
+    kind: BACKUP_KIND,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    appVersion: BACKUP_APP_VERSION,
+    exportedAt: new Date(ms).toISOString(),
+    exportedAtMs: ms,
+    counts: counts,
+    excluded: ['teacherPasswordHashes', 'loginSessions', 'deviceLocalPhotoQueue'],
+    data: data
+  };
+}
+function backupMetaOf(parsed) {
+  return {
+    app: String(parsed.app || BACKUP_APP_ID),
+    kind: String(parsed.kind || BACKUP_KIND),
+    schemaVersion: Number(parsed.schemaVersion) || 1,
+    appVersion: String(parsed.appVersion || ''),
+    exportedAt: parsed.exportedAt ? String(parsed.exportedAt) : '',
+    exportedAtMs: Number(parsed.exportedAtMs) || (parsed.exportedAt ? Date.parse(parsed.exportedAt) : 0) || 0
+  };
+}
+/* 백업 텍스트/객체 검증 — 실패하면 { ok:false, error } */
+function validateBackupText(text) {
+  if (typeof text !== 'string' || !text.trim()) return { ok: false, error: '파일 내용이 비어 있어요.' };
+  if (text.length > BACKUP_MAX_TEXT) return { ok: false, error: '백업 파일이 너무 커요(80MB 이하만 복원할 수 있어요).' };
+  let parsed = null;
+  try { parsed = JSON.parse(text.replace(/^\uFEFF/, '')); }
+  catch (e) { return { ok: false, error: 'JSON 파일로 읽을 수 없어요. 올바른 백업 파일인지 확인해 주세요.' }; }
+  return validateBackupObject(parsed);
+}
+function validateBackupObject(parsed) {
+  if (!backupIsObj(parsed)) return { ok: false, error: 'JSON 내용이 백업 객체 형식이 아니에요.' };
+  if (parsed.app && parsed.app !== BACKUP_APP_ID) return { ok: false, error: '이 앱(IB 학습자상 포트폴리오)의 백업 파일이 아니에요.' };
+  if (parsed.schemaVersion && Number(parsed.schemaVersion) > BACKUP_SCHEMA_VERSION) {
+    return { ok: false, error: '더 새로운 버전의 백업 파일이에요(schemaVersion ' + parsed.schemaVersion + '). 이 앱(v8)에서는 복원할 수 없어요.' };
+  }
+  const src = backupIsObj(parsed.data) ? parsed.data : (backupIsObj(parsed.students) || backupIsObj(parsed.goals) || backupIsObj(parsed.evidence) ? parsed : null);
+  if (!src) return { ok: false, error: '백업 데이터(data)를 찾을 수 없어요.' };
+  const required = ['students', 'goals', 'evidence'];
+  for (let i = 0; i < required.length; i++) {
+    if (!backupIsObj(src[required[i]])) return { ok: false, error: '필수 항목(' + required[i] + ')이 없거나 형식이 달라요.' };
+  }
+  for (let i = 0; i < COLLS.length; i++) {
+    const k = COLLS[i];
+    if (src[k] !== undefined && !backupIsObj(src[k])) return { ok: false, error: k + ' 항목의 형식이 달라요.' };
+    const coll = src[k];
+    if (backupIsObj(coll)) {
+      const ids = Object.keys(coll);
+      for (let j = 0; j < ids.length; j++) {
+        if (!backupIsObj(coll[ids[j]])) return { ok: false, error: k + ' 항목 안의 기록 형식이 올바르지 않아요(' + ids[j] + ').' };
+      }
+    }
+  }
+  if (src.settings !== undefined && !backupIsObj(src.settings)) return { ok: false, error: 'settings 항목의 형식이 달라요.' };
+  const data = {};
+  COLLS.forEach(c => { data[c] = backupCollOf(src[c]); });
+  data.settings = backupSettingsOf(src.settings);
+  const meta = backupMetaOf(parsed);
+  return { ok: true, data: data, meta: meta, counts: backupLiveCountsOf(data) };
+}
+
+/* 표준 Blob + <a download> 저장. 막히면 { ok:false } → 카드에서 텍스트 폴백 안내 */
+function tryDownloadTextFile(name, text, mime) {
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function' || typeof document === 'undefined') {
+      return { ok: false, mode: 'unsupported' };
+    }
+    const blob = new Blob([text], { type: (mime || 'application/json') + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    if (!url) return { ok: false, mode: 'unsupported' };
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) { try { a.remove(); } catch (e2) {} try { URL.revokeObjectURL(url); } catch (e3) {} return { ok: false, mode: 'click-error' }; }
+    setTimeout(() => { try { a.remove(); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e2) {} }, 1500);
+    return { ok: true, mode: 'download', bytes: blob.size };
+  } catch (e) { return { ok: false, mode: 'error', error: String((e && e.message) || e) }; }
+}
+
+/* ───────────── 설정 아코디언 본문 ───────────── */
+function backupAccMetaHtml() {
+  const b = backupForms();
+  if (b.lastAt) return '마지막 백업 ' + fmtDT(b.lastAt);
+  return 'JSON 파일 저장 · 복원';
+}
+function backupCountsChipsHtml(c) {
+  const items = [['학생', c.students, '명'], ['목표', c.goals, '개'], ['증거', c.evidence, '건'], ['성찰', c.reflections, '건'], ['칭찬', c.praises, '건'], ['쪽지', c.notes, '건']];
+  return items.map(it => '<span class="backup-stat">' + it[0] + ' <b>' + Number(it[1] || 0) + '</b>' + it[2] + '</span>').join('');
+}
+function backupAccBodyHtml() {
+  const b = backupForms();
+  const c = backupLiveCountsOf(DB);
+  const msg = (b.msg && b.msg.text) ? '<div class="backup-msg' + (b.msg.kind === 'err' ? ' err' : '') + '" id="backupMsg" role="status">' + esc(b.msg.text) + '</div>' : '<div class="backup-msg" id="backupMsg" role="status" hidden></div>';
+  const fb = (b.fallbackText !== undefined && b.fallbackText !== null && b.fallbackText !== '') ?
+    '<div class="backup-fallback" id="backupFallback"><span class="backup-fallback-label" id="backupFallbackLabel">📋 백업 JSON 텍스트 — 길게 눌러 전체 선택한 뒤 복사해 보관하세요</span>' +
+    '<textarea class="backup-textarea" id="backupFallbackText" readonly spellcheck="false" aria-labelledby="backupFallbackLabel" onfocus="this.select()">' + esc(b.fallbackText) + '</textarea></div>' : '';
+  const pre = (b.pre && b.pre.text) ?
+    '<div class="backup-pre-row" id="backupPreRow"><span class="backup-pre-txt">🛟 복원 직전 상태를 자동으로 백업해 두었어요 (' + esc(b.pre.name || '') + ')</span>' +
+    '<button type="button" class="btn btn-soft btn-sm" id="btnBackupPreDownload" data-act="backup-prestore-download">복원 전 상태 파일 저장</button></div>' : '';
+  return '<div class="backup-panel" id="backupPanel">' +
+    '<p class="card-sub backup-intro">학생·목표·실천 증거·성찰·칭찬·쪽지 기록과 학습자상 설정·디자인 테마·구글 드라이브 주소 같은 학교 설정을 <b>JSON 파일 하나</b>로 저장하고 되돌릴 수 있어요. 선생님 비밀번호(해시)와 로그인 세션은 기기에만 있어 백업 파일에 담기지 않아요.</p>' +
+    '<div class="backup-stats" id="backupStats" aria-label="지금 저장된 기록">' + backupCountsChipsHtml(c) + '</div>' +
+    '<div class="backup-actions">' +
+      '<button type="button" class="btn btn-primary backup-btn" id="btnBackupExport" data-act="backup-export">📥 전체 백업 파일 저장 (.json)</button>' +
+      '<label class="btn btn-soft backup-btn" for="backupRestoreFile" id="lblBackupRestore">📤 백업 파일 복원 (.json)</label>' +
+      '<input type="file" class="backup-file-input" id="backupRestoreFile" accept=".json,application/json" aria-label="복원할 백업 JSON 파일 선택">' +
+      '<button type="button" class="btn btn-soft btn-sm" id="btnBackupTextMode" data-act="backup-text-fallback">다운로드가 안 될 때 텍스트로 보기</button>' +
+    '</div>' +
+    '<p class="tiny muted backup-note">파일 이름은 <b>IB-학습자상-백업-YYYYMMDD.json</b>이에요. 미니앱에서 저장을 누르면 공유 시트가 열려 파일로 저장하거나 카카오톡·드라이브로 보낼 수 있고, 다운로드가 막히면 텍스트로도 받을 수 있어요.</p>' +
+    msg + fb + pre +
+  '</div>';
+}
+
+/* ───────────── 📥 전체 백업 저장 ───────────── */
+function backupShowFallback(text, msgText) {
+  const b = backupForms();
+  b.fallbackText = text;
+  if (msgText) b.msg = { kind: 'info', text: msgText };
+  render();
+}
+ACTIONS['backup-export'] = function () {
+  if (!isSchoolAdmin()) return;
+  const payload = buildFullBackup();
+  const text = JSON.stringify(payload, null, 1);
+  const name = backupFileName(payload.exportedAtMs);
+  const res = tryDownloadTextFile(name, text, 'application/json');
+  const b = backupForms();
+  b.lastAt = payload.exportedAtMs; b.lastName = name; b.lastCounts = payload.counts; b.lastTextLength = text.length;
+  window.__lastBackup = { name: name, bytes: text.length, counts: payload.counts, exportedAt: payload.exportedAt, mode: res.mode, ok: res.ok };
+  if (!res.ok) {
+    b.fallbackText = text;
+    b.msg = { kind: 'err', text: '⚠️ 파일 다운로드가 막혀 있어요. 아래 텍스트 상자의 백업 내용을 길게 눌러 전체 선택 → 복사해 보관해 주세요.' };
+    render();
+    toast('다운로드가 막혀 아래 텍스트로 백업 내용을 보여 드려요', 'err');
+    return;
+  }
+  b.fallbackText = '';
+  b.msg = { kind: 'ok', text: '✅ 전체 백업 파일을 만들었어요 · ' + name + ' (학생 ' + payload.counts.students + '명 · 목표 ' + payload.counts.goals + '개 · 증거 ' + payload.counts.evidence + '건)' };
+  render();
+  toast('💾 전체 백업 파일을 만들었어요 (' + name + ')', 'ok');
+};
+ACTIONS['backup-text-fallback'] = function () {
+  if (!isSchoolAdmin()) return;
+  const payload = buildFullBackup();
+  const text = JSON.stringify(payload, null, 1);
+  backupShowFallback(text, '📋 백업 JSON 텍스트를 아래에 보여 드렸어요. 길게 눌러 전체 선택 → 복사해 보관하세요.');
+};
+ACTIONS['backup-fallback-copy'] = function () {
+  const ta = document.getElementById('backupFallbackText');
+  if (!ta) return;
+  try { ta.focus(); ta.select(); } catch (e) {}
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  if (ok) toast('백업 텍스트를 복사했어요 ✓', 'ok');
+  else toast('텍스트를 선택했어요. 길게 눌러 복사해 주세요', 'ok');
+};
+ACTIONS['backup-prestore-download'] = function () {
+  if (!isSchoolAdmin()) return;
+  const b = backupForms();
+  if (!b.pre || !b.pre.text) { toast('저장할 복원 전 백업이 없어요', 'err'); return; }
+  const res = tryDownloadTextFile(b.pre.name, b.pre.text, 'application/json');
+  window.__lastPreBackup = { name: b.pre.name, bytes: b.pre.text.length, ok: res.ok, mode: res.mode };
+  if (!res.ok) {
+    b.fallbackText = b.pre.text;
+    b.msg = { kind: 'err', text: '⚠️ 다운로드가 막혀 있어요. 아래 텍스트 상자에서 복원 전 상태 JSON을 복사해 보관해 주세요.' };
+    render();
+    toast('다운로드가 막혀 텍스트로 보여 드려요', 'err');
+    return;
+  }
+  toast('🛟 복원 전 상태 파일을 저장했어요 (' + b.pre.name + ')', 'ok');
+};
+
+/* ───────────── 📤 백업 파일 복원 ───────────── */
+function openBackupRestoreModal(p) {
+  if (!p) return;
+  const m = p.meta || {}; const c = p.counts || {};
+  const when = m.exportedAtMs ? fmtDT(Number(m.exportedAtMs)) : (m.exportedAt ? m.exportedAt : '알 수 없음');
+  const sizeKb = Math.max(1, Math.round(Number(p.fileSize || 0) / 1024));
+  const cloudNote = (IS_WEB && cloud.url) ? '<li>복원한 내용은 연결된 <b>다른 기기(Firebase)</b>에도 함께 반영돼요.</li>' : '';
+  openModal('<h3 class="modal-title">📤 백업 파일로 복원할까요?</h3>' +
+    '<p class="modal-sub">선택한 백업 파일을 확인했어요. 아래 내용으로 지금 자료를 바꿉니다.</p>' +
+    '<div class="backup-restore-card" id="backupRestoreCard">' +
+      '<div class="backup-restore-row"><span>파일</span><b>' + esc(p.fileName || 'backup.json') + '</b></div>' +
+      '<div class="backup-restore-row"><span>백업 시각</span><b>' + esc(when) + '</b></div>' +
+      '<div class="backup-restore-row"><span>크기</span><b>' + sizeKb + ' KB</b></div>' +
+    '</div>' +
+    '<div class="backup-restore-counts" id="backupRestoreCounts">' + backupCountsChipsHtml(c) + '</div>' +
+    '<div class="backup-warn" id="backupRestoreWarn" role="alert">' +
+      '<p><b>현재 자료가 백업 파일 내용으로 바뀝니다.</b> 지금 기록은 이 백업 파일 안의 기록으로 대체돼요.</p>' +
+      '<ul>' +
+        '<li>복원하기 전에 <b>지금 상태를 자동으로 백업</b>해 두며, 복원 후 카드의 「복원 전 상태 파일 저장」으로 내려받을 수 있어요.</li>' +
+        '<li>선생님 비밀번호(해시)와 로그인 세션은 백업에 담기지 않아 지금 그대로 유지돼요.</li>' +
+        cloudNote +
+      '</ul>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn" data-act="backup-restore-cancel" id="btnBackupRestoreCancel">취소</button>' +
+      '<button type="button" class="btn btn-primary" data-act="backup-restore-confirm" id="btnBackupRestoreConfirm">백업으로 복원하기</button>' +
+    '</div>');
+}
+ACTIONS['backup-restore-cancel'] = function () {
+  const b = backupForms();
+  b.pending = null;
+  b.msg = { kind: 'info', text: '복원을 취소했어요. 지금 자료는 그대로예요.' };
+  closeModal();
+  render();
+};
+ACTIONS['__change__backupRestoreFile'] = function (el) {
+  if (!isSchoolAdmin()) return;
+  const file = el && el.files && el.files[0];
+  if (!file) return;
+  try { el.value = ''; } catch (e) {}   // 같은 파일을 다시 골라도 change가 오도록 비운다
+  const b = backupForms();
+  if (file.size && file.size > BACKUP_MAX_TEXT) {
+    b.pending = null;
+    b.msg = { kind: 'err', text: '❌ 「' + (file.name || '파일') + '」은(는) 너무 커요(80MB 이하만 복원할 수 있어요).' };
+    render();
+    toast('백업 파일이 너무 커요(80MB 이하)', 'err');
+    return;
+  }
+  const fr = new FileReader();
+  fr.onload = () => { backupHandleFileText(file, String(fr.result || '')); };
+  fr.onerror = () => {
+    b.pending = null;
+    b.msg = { kind: 'err', text: '❌ 파일을 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.' };
+    render();
+    toast('백업 파일을 읽지 못했어요', 'err');
+  };
+  fr.readAsText(file, 'utf-8');
+};
+function backupHandleFileText(file, text) {
+  const b = backupForms();
+  const v = validateBackupText(text);
+  if (!v.ok) {
+    b.pending = null;
+    b.msg = { kind: 'err', text: '❌ 이 파일로는 복원할 수 없어요. ' + v.error };
+    render();
+    toast('백업 파일을 확인해 주세요: ' + v.error, 'err');
+    return false;
+  }
+  b.pending = { fileName: (file && file.name) || 'backup.json', fileSize: (file && file.size) || text.length, meta: v.meta, counts: v.counts, data: v.data };
+  b.msg = { kind: 'info', text: '📄 「' + b.pending.fileName + '」 파일을 확인했어요. 확인 창에서 복원 여부를 골라 주세요.' };
+  render();
+  openBackupRestoreModal(b.pending);
+  return true;
+}
+
+function backupBumpSettingsTimes(s, now) {
+  ['attrs', 'attrByGrade'].forEach(key => {
+    const m = s[key];
+    if (!backupIsObj(m)) return;
+    if (key === 'attrs') {
+      Object.keys(m).forEach(aid => { if (backupIsObj(m[aid])) m[aid].updatedAt = now; });
+    } else {
+      Object.keys(m).forEach(g => Object.keys(m[g] || {}).forEach(aid => { if (backupIsObj(m[g][aid])) m[g][aid].updatedAt = now; }));
+    }
+  });
+  ['theme', 'driveUrl', 'entryCode'].forEach(k => { if (backupIsObj(s[k])) s[k].updatedAt = now; });
+  s.updatedAt = now;
+  return s;
+}
+
+/* Firebase에 복원 내용 올리기 — 컬렉션 6개는 각각 putPath, 설정은 허용 키 경로만 putPath(비밀번호 경로는 건드리지 않음) */
+async function backupPushRestoredToCloud() {
+  if (!IS_WEB || !cloud.url) return { skipped: true, ok: 0, fail: 0 };
+  let ok = 0, fail = 0, secsOk = {};
+  for (let i = 0; i < COLLS.length; i++) {
+    const c = COLLS[i];
+    const val = DB[c] || {};
+    const done = await putPath(c, val);
+    if (done) { ok++; delete cloud.pending[c]; secsOk[c] = true; }
+    else { fail++; cloud.pending[c] = val; }
+  }
+  /* v9: 복도 TV 공개 명부(tvStudents)도 복원 내용에 맞춰 다시 올린다(비밀번호 미포함) */
+  {
+    const roster = buildTvStudents();
+    if (await putPath('tvStudents', roster)) { ok++; delete cloud.pending['tvStudents']; }
+    else { fail++; cloud.pending['tvStudents'] = roster; }
+  }
+  const s = DB.settings || {};
+  const sVals = {
+    attrByGrade: s.attrByGrade || {},
+    attrs: s.attrs || {},
+    attrTemplates: s.attrTemplates || {},
+    driveUrl: s.driveUrl || { url: '', cleared: false, updatedAt: 0 },
+    entryCode: s.entryCode || { enabled: false, code: '', updatedAt: 0 },
+    theme: s.theme || { id: 'default', updatedAt: 0 }
+  };
+  for (let i = 0; i < BACKUP_CLOUD_SETTINGS_PATHS.length; i++) {
+    const k = BACKUP_CLOUD_SETTINGS_PATHS[i];
+    const path = 'settings/' + k;
+    const done = await putPath(path, sVals[k]);
+    if (done) { ok++; delete cloud.pending[path]; secsOk.settings = true; }
+    else { fail++; cloud.pending[path] = sVals[k]; }
+  }
+  let metaOk = false;
+  const secList = CLOUD_SECTIONS.filter(sec => secsOk[sec]);
+  if (secList.length) metaOk = await touchMeta(CLOUD_SECTIONS, newToken());
+  if (fail === 0) {
+    setSyncStatus('synced');
+    cloud.metaDirty = false;
+  } else if (metaOk) {
+    setSyncStatus('syncing');
+  } else {
+    setSyncStatus('offline');
+  }
+  return { skipped: false, ok: ok, fail: fail, metaOk: metaOk, sections: Object.keys(secsOk) };
+}
+
+async function backupRestoreFromData(p) {
+  const now = Date.now();
+  const prePayload = buildFullBackup();
+  const preText = JSON.stringify(prePayload, null, 1);
+  const preName = backupPreFileName(now);
+  const prev = { students: DB.students, goals: DB.goals, evidence: DB.evidence, reflections: DB.reflections, praises: DB.praises, notes: DB.notes, settings: DB.settings };
+  const d = (p && p.data) || {};
+  const next = {};
+  COLLS.forEach(c => {
+    const src = backupIsObj(d[c]) ? d[c] : {};
+    const out = {};
+    Object.keys(src).forEach(id => {
+      if (backupBadKey(id) || !backupIsObj(src[id])) return;
+      const rec = backupClone(src[id]);
+      if (!backupIsObj(rec)) return;
+      rec.updatedAt = now;   // 복원 시각으로 갱신 → 다른 기기에 더 최신 updatedAt 기록이 있어도 복원 내용으로 덮이게
+      out[id] = rec;
+    });
+    next[c] = out;
+  });
+  COLLS.forEach(c => { DB[c] = next[c]; });
+  DB.settings = backupSettingsOf(d.settings);
+  normalizeSettings();
+  backupBumpSettingsTimes(DB.settings, now);
+  let saved = true;
+  for (let i = 0; i < COLLS.length; i++) { if (!saveCollQuiet(COLLS[i])) saved = false; }
+  DB.settings.updatedAt = now;
+  if (!saveSettingsQuiet()) saved = false;
+  if (!saved) {
+    COLLS.forEach(c => { DB[c] = prev[c]; });
+    DB.settings = prev.settings;
+    COLLS.forEach(c => saveCollQuiet(c));
+    saveSettingsQuiet();
+    applyTheme(getThemeId());
+    return { ok: false, error: '기기 저장 공간이 부족해 복원하지 못했어요. 원래 상태를 그대로 두었어요.' };
+  }
+  applyTheme(getThemeId());
+  ui.pfStu = null; ui.pfClass = 'all'; ui.pfEvPage = 1; ui.reviewPage = 1; ui.evPage = 1; ui.stuFilter = 'all';
+  const cloudRes = await backupPushRestoredToCloud();
+  return {
+    ok: true, cloud: cloudRes, counts: backupLiveCountsOf(DB),
+    pre: { name: preName, text: preText, at: now, counts: prePayload.counts }
+  };
+}
+
+ACTIONS['backup-restore-confirm'] = async function () {
+  if (!isSchoolAdmin()) return;
+  const b = backupForms();
+  const pending = b.pending;
+  if (!pending) { toast('복원할 백업 파일이 없어요', 'err'); return; }
+  const btn = document.getElementById('btnBackupRestoreConfirm');
+  if (btn) btn.disabled = true;
+  closeModal();
+  b.msg = { kind: 'info', text: '⏳ 백업 파일에서 복원하는 중…' };
+  render();
+  const res = await backupRestoreFromData(pending);
+  if (!res.ok) {
+    b.msg = { kind: 'err', text: '❌ 복원하지 못했어요. ' + res.error };
+    render();
+    toast('복원하지 못했어요', 'err');
+    return;
+  }
+  b.pending = null;
+  b.pre = res.pre;
+  const c = res.counts;
+  b.lastRestoredAt = Date.now();
+  let cloudTxt = '';
+  if (res.cloud && !res.cloud.skipped) {
+    cloudTxt = res.cloud.fail ? (' · 여러 기기 반영 ' + res.cloud.ok + '건 성공, ' + res.cloud.fail + '건은 나중에 다시 시도') : ' · 여러 기기에도 반영됨';
+  }
+  b.msg = { kind: 'ok', text: '✅ 백업 파일에서 복원했어요 (학생 ' + c.students + '명 · 목표 ' + c.goals + '개 · 증거 ' + c.evidence + '건)' + cloudTxt + '. 복원 전 상태는 아래 「복원 전 상태 파일 저장」으로 받을 수 있어요.' };
+  render();
+  toast('✅ 백업 파일에서 복원을 마쳤어요', 'ok');
+};
 
 boot();
 
