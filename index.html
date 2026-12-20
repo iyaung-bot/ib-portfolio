@@ -2646,6 +2646,42 @@ html[data-theme="notion_editorial"] .hero-growth { background: rgba(0, 0, 0, 0.0
   .ga-grid { grid-template-columns: 1fr; }
 }
 
+/* ═══════════════ v7: 관리자 메뉴 개편 · 설정 화면 접기/펼치기(아코디언) ═══════════════ */
+.settings-acc-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.settings-acc-info { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--text); }
+.settings-acc-info .ico { flex: none; }
+.settings-acc-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.acc-card { padding: 0; overflow: hidden; }
+.acc-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 14px 20px; border: none; background: transparent; text-align: left; cursor: pointer; color: var(--ink); font-family: inherit; flex-wrap: wrap; -webkit-tap-highlight-color: transparent; transition: background-color 160ms var(--ease-out); }
+.acc-head:hover { background: var(--surface-2); }
+.acc-head:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.acc-caret { flex: none; width: 18px; text-align: center; font-size: 12px; line-height: 1; color: var(--primary); }
+.acc-title { margin-bottom: 0 !important; flex: 1 1 auto; min-width: 0; }
+.acc-meta { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.acc-card.is-open .acc-head { border-bottom: 1px solid var(--hairline); }
+.acc-body { padding: 18px 20px 20px; }
+.acc-body[hidden] { display: none !important; }
+/* 안쪽 카드는 바깥 아코디언 카드 안에 담기므로 이중 테두리·여백을 없앤다(11개 테마 규칙보다 우선) */
+.acc-body > .card,
+html[data-theme] .acc-body > .card { padding: 0; background: transparent; box-shadow: none; border: none; border-radius: 0; }
+html[data-theme] .acc-body > .card::before { display: none; }
+.acc-body > .card + .card,
+.acc-body > .card + .attr-layout,
+html[data-theme] .acc-body > .card + .card,
+html[data-theme] .acc-body > .card + .attr-layout { margin-top: 18px; padding-top: 18px; border: none; border-top: 1px solid var(--hairline); }
+.acc-body > .attr-layout,
+html[data-theme] .acc-body > .attr-layout { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.acc-body > .dash-filters { margin-bottom: 10px; }
+.acc-body > .role-scope-note { margin-bottom: 10px; }
+
+@media (max-width: 899px) {
+  .acc-head { padding: 13px 16px; min-height: 56px; gap: 8px; }
+  .acc-body { padding: 14px 16px 16px; }
+  .acc-title { flex: 1 1 60%; font-size: 16px; }
+  .acc-meta { white-space: normal; margin-left: 26px; flex-basis: 100%; overflow: visible; }
+}
+
 </style>
 </head>
 <body>
@@ -2750,6 +2786,7 @@ const ICO_PATHS = {
   arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   filter: '<path d="M22 3H2l8 9.5V19l4 2v-8.5Z"/>',
   layers: '<path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+  folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
   message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
   dot: '<circle cx="12" cy="12" r="4"/>'
 };
@@ -2861,6 +2898,7 @@ let ui = {
   attrTplName: '',           // v5: 템플릿 이름 입력값
   gradeTab: '',              // v6: 학생 홈 학년별 성취 이력에서 고른 학년
   promoteMode: 'plus',       // v6: 학년 진급 방식('plus' 각 학년 +1 | 'custom' 새 학년·반·번호)
+  acc: {},                   // v7: 설정 화면 접기/펼치기(아코디언) 열린 섹션 키
   evDraftRestored: false, refDraftRestored: false,
   _renderTop: false
 };
@@ -3950,6 +3988,7 @@ function loginStudentSuccess(stu) {
 function enterAdminApp() {
   ui.tab = 'dashboard';
   ui.dash = 'overview';
+  ui.acc = {};
   ui.reviewFilter = 'pending';
   ui.reviewPage = 1; ui.evPage = 1; ui.pfEvPage = 1;
   ui.gradeFilter = 'all'; ui.classFilter = 'all';
@@ -4039,6 +4078,7 @@ async function loginUnified() {
 }
 function logout() {
   session = null;
+  ui.acc = {};
   popupShowing = false;
   try { sessionStorage.removeItem('ibp_session'); } catch (e) {}
   clearPopupDefer();
@@ -4129,8 +4169,7 @@ const STUDENT_TABS = [
 ];
 const ADMIN_TABS = [
   { id: 'dashboard', icon: 'chart', label: '학생 현황' },
-  { id: 'students', icon: 'users', label: '학생 관리' },
-  { id: 'attrs', icon: 'target', label: '학습자상 설정' },
+  { id: 'portfolio', icon: 'folder', label: '학생 포트폴리오' },
   { id: 'settings', icon: 'settings', label: '설정' }
 ];
 
@@ -4318,13 +4357,20 @@ ACTIONS['confirm-ok'] = function () {
 };
 ACTIONS['logout'] = function () { logout(); };
 ACTIONS['nav'] = function (el) {
-  const tab = el.getAttribute('data-tab');
+  let tab = el.getAttribute('data-tab');
   if (session.role === 'student') {
     if (tab === 'character' && !forms.char) initCharFromStudent();
     if (tab === 'evidence') { if (!forms.ev.date) forms.ev.date = todayStr(); }
     if (tab === 'apply') { /* keep form */ }
   } else {
-    if (tab === 'attrs') loadAttrForm(ui.attrSel);
+    /* v7: 학생 관리·학습자상 설정은 설정 안 아코디언으로 이동 — 예전 tab 이름으로 들어와도 설정의 해당 섹션을 펼쳐 연다 */
+    if (tab === 'students' || tab === 'attrs') {
+      ui.acc = ui.acc || {};
+      ui.acc[tab] = true;
+      loadAttrForm(ui.attrSel);
+      tab = 'settings';
+    }
+    if (tab === 'settings') loadAttrForm(ui.attrSel);
   }
   ui.tab = tab;
   renderTop();
@@ -6313,13 +6359,17 @@ ACTIONS['praise-send'] = function () {
 
 function renderAdminApp() {
   const root = document.getElementById('root');
+  /* v7: 예전 탭 이름(students·attrs)으로 들어오면 설정의 해당 아코디언을 펼쳐 연다 */
+  if (ui.tab === 'students' || ui.tab === 'attrs') {
+    ui.acc = ui.acc || {};
+    ui.acc[ui.tab === 'students' ? 'students' : 'attrs'] = true;
+    ui.tab = 'settings';
+  }
   const pending = scopeEvidence().filter(e => e.status === 'pending').length;
   let body = '';
-  if (ui.tab === 'dashboard') body = adminDashboardHtml();
-  else if (ui.tab === 'students') body = adminStudentsHtml();
-  else if (ui.tab === 'attrs') body = adminAttrsHtml();
+  if (ui.tab === 'portfolio') body = adminPortfolioHtml();
   else if (ui.tab === 'settings') body = adminSettingsHtml();
-  else { ui.tab = 'dashboard'; body = adminDashboardHtml(); }
+  else { ui.tab = 'dashboard'; if (ui.dash === 'portfolio') ui.dash = 'overview'; body = adminDashboardHtml(); }
   const badgeFor = id => (id === 'dashboard' && pending ? '<span class="dot-badge">' + pending + '</span>' : '');
   const roleLabel = adminRoleLabel();
   root.innerHTML = appShellHtml({
@@ -6409,8 +6459,7 @@ function dashSegHtml() {
   const pend = scopeEvidence().filter(e => e.status === 'pending').length;
   const items = [
     ['overview', '전체 대시보드'],
-    ['review', '증거 신청 심사' + (pend ? ' (' + pend + ')' : '')],
-    ['portfolio', '포트폴리오 열람']
+    ['review', '증거 신청 심사' + (pend ? ' (' + pend + ')' : '')]
   ];
   return '<div class="seg seg-wrap" id="dashSeg">' + items.map(it =>
     '<button type="button" class="' + (ui.dash === it[0] ? 'sel' : '') + '" data-act="dash-seg" data-dash="' + it[0] + '">' + it[1] + '</button>').join('') + '</div>';
@@ -6418,9 +6467,12 @@ function dashSegHtml() {
 function adminDashboardHtml() {
   let body = '';
   if (ui.dash === 'review') body = dashReviewHtml();
-  else if (ui.dash === 'portfolio') body = dashPortfolioHtml();
-  else body = dashOverviewHtml();
+  else { ui.dash = 'overview'; body = dashOverviewHtml(); }
   return dashSegHtml() + body;
+}
+/* v7: 학생 포트폴리오 열람을 독립 메뉴로 분리 */
+function adminPortfolioHtml() {
+  return dashPortfolioHtml();
 }
 ACTIONS['dash-seg'] = function (el) {
   ui.dash = el.getAttribute('data-dash');
@@ -6472,7 +6524,7 @@ function dashOverviewHtml() {
       '</div></div>';
   });
   const gf = isSchoolAdmin() && gradeOf(ui.gradeFilter) ? gradeOf(ui.gradeFilter) : '';
-  if (!classes.length) blocks = '<div class="empty-box"><span class="big">👥</span>' + (gf ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요.<br><b>학생 관리</b> 탭에서 학생을 먼저 등록해 주세요.') + '</div>';
+  if (!classes.length) blocks = '<div class="empty-box"><span class="big">👥</span>' + (gf ? '이 학년에는 등록된 학생이 없어요.' : '아직 등록된 학생이 없어요.<br><b>설정 → 👥 학생 관리</b>에서 학생을 먼저 등록해 주세요.') + '</div>';
 
   const top = gradeCardsHtml() + '<div class="dash-filters" id="dashFilters">' + gradeFilterHtml('dashGradeFilter') + classFilterHtml('dashClassFilter') + '</div>' +
     '<div class="dash-toolbar" id="dashToolbar">' +
@@ -7357,8 +7409,7 @@ function adminDriveCardHtml() {
     ? '<div class="drive-notice" id="driveMiniNotice">지금은 미니앱 화면이에요. 미니앱에서는 외부 인터넷 연결(fetch)이 차단되어 <b>자동 업로드가 작동하지 않아요.</b> 아래 주소를 저장해 두어도 실제 구글 드라이브 자동 저장은 <b>웹용 호스팅 주소</b>(output/ib-learner-portfolio-web/index.html을 올린 곳)에서 열었을 때 동작합니다.</div>'
     : '<div class="drive-notice info" id="driveWebNotice">웹용 호스팅에서 동작하는 기능이에요. 기본 주소가 내장되어 있어 아무것도 넣지 않아도 선생님 드라이브에 자동 저장됩니다. 다른 주소로 바꿀 수도 있고, 비워 두면 사진은 이 기기에만 저장됩니다.</div>';
   const statusText = isDefault ? '✅ 기본 주소가 자동 적용되어 있어요' : (isSet ? '✅ 주소가 저장되어 있어요' : '아직 주소가 없어요 (사진은 이 기기에 저장)');
-  return '<section class="card" id="driveCard"><h3 class="card-title">구글 드라이브 사진·증거 저장 설정</h3>' +
-    '<p class="card-sub" style="margin-bottom:8px;">학생이 실천 증거를 올리면 사진과 내용을 선생님 구글 드라이브의 <b>IB 학습자상 포트폴리오 / {학년}학년 {반}반 / {번호}번 {이름} / {개인 또는 학년} / {학습자상 이름}</b> 폴더에 <b>증거사진1.jpg, 증거내용1.txt</b>처럼 번호를 붙여 자동 저장해요. (같은 폴더에 쌓일수록 번호가 1, 2, 3…으로 올라가요) 학생은 따로 구글 로그인을 하지 않아도 됩니다.</p>' +
+  const body = '<p class="card-sub" style="margin-bottom:8px;">학생이 실천 증거를 올리면 사진과 내용을 선생님 구글 드라이브의 <b>IB 학습자상 포트폴리오 / {학년}학년 {반}반 / {번호}번 {이름} / {개인 또는 학년} / {학습자상 이름}</b> 폴더에 <b>증거사진1.jpg, 증거내용1.txt</b>처럼 번호를 붙여 자동 저장해요. (같은 폴더에 쌓일수록 번호가 1, 2, 3…으로 올라가요) 학생은 따로 구글 로그인을 하지 않아도 됩니다.</p>' +
     '<div class="drive-notice private" id="drivePrivateNotice"><b>비공개 저장 원칙</b> — 사진과 기록은 선생님(스크립트 소유자)의 구글 드라이브에 <b>비공개로만</b> 저장돼요. &lsquo;링크가 있는 모든 사용자&rsquo; 공개 공유는 설정하지 않아요. 학생 화면의 사진은 그 학생 기기 안에서만 보이고, 선생님은 드라이브에서 직접 확인해요.</div>' +
     miniNote +
     '<div class="field"><label for="setDriveUrl">Google Apps Script 웹 앱 URL</label>' +
@@ -7379,8 +7430,8 @@ function adminDriveCardHtml() {
       '<pre class="gas-code" id="gasCode">' + esc(GAS_CODE) + '</pre>' +
       '<div class="row"><button type="button" class="btn btn-soft btn-sm" data-act="drive-code-copy" id="btnDriveCodeCopy">스크립트 코드 복사</button>' +
       '<span class="tiny muted" id="driveCopyMsg"></span></div>' +
-    '</details>' +
-  '</section>';
+    '</details>';
+  return accSectionHtml('drive', 'driveCard', '구글 드라이브 사진·증거 저장 설정', isDefault ? '기본 주소 적용 중' : (isSet ? '주소 저장됨' : '주소 없음'), body);
 }
 
 function adminEntryCodeCardHtml() {
@@ -7389,16 +7440,15 @@ function adminEntryCodeCardHtml() {
   const state = on
     ? '<span class="badge badge-accepted" id="entryCodeState">켜짐 · 입장 코드 &lsquo;' + esc(ec.code) + '&rsquo;</span>'
     : '<span class="badge badge-neutral" id="entryCodeState">꺼짐 · 로그인 화면이 바로 열려요</span>';
-  return '<section class="card" id="entryCodeCard"><h3 class="card-title">학교 입장 코드 잠금</h3>' +
-    '<p class="card-sub" style="margin-bottom:8px;">켜 두면 첫 화면에서 <b>입장 코드</b>를 먼저 확인한 뒤에만 학생·교사 로그인 화면이 열려요. 주소를 아는 외부인의 접근을 막아 주며, 학생·학부모에게는 입장 코드를 안내해 주세요. <b>기본값은 꺼짐</b>이고, 학교에 배포할 때 바로 켤 수 있어요.</p>' +
+  const body = '<p class="card-sub" style="margin-bottom:8px;">켜 두면 첫 화면에서 <b>입장 코드</b>를 먼저 확인한 뒤에만 학생·교사 로그인 화면이 열려요. 주소를 아는 외부인의 접근을 막아 주며, 학생·학부모에게는 입장 코드를 안내해 주세요. <b>기본값은 꺼짐</b>이고, 학교에 배포할 때 바로 켤 수 있어요.</p>' +
     '<div class="row" style="margin-bottom:8px;">' + state + '</div>' +
     '<label class="entry-toggle" for="entryCodeEnabled"><input type="checkbox" id="entryCodeEnabled"' + (ec.enabled ? ' checked' : '') + '> <span>입장 코드 잠금 켜기</span></label>' +
     '<div class="field" style="margin-top:8px;"><label for="entryCodeValue">입장 코드 (3자 이상)</label>' +
     '<input class="input" id="entryCodeValue" type="text" autocomplete="off" autocapitalize="characters" placeholder="예: JBEPS2026" value="' + esc(ec.code || '') + '"></div>' +
     '<div class="err-text" id="entryCodeErr" style="margin-top:6px;"></div>' +
     '<div class="row" style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" data-act="entry-code-save" id="btnEntryCodeSave">입장 코드 설정 저장</button>' +
-    '<span class="ok-text" id="entryCodeSaved"></span></div>' +
-  '</section>';
+    '<span class="ok-text" id="entryCodeSaved"></span></div>';
+  return accSectionHtml('entry', 'entryCodeCard', '학교 입장 코드 잠금', on ? '켜짐' : '꺼짐', body);
 }
 
 function classPwNumsFor(grade) {
@@ -7408,6 +7458,46 @@ function classPwNumsFor(grade) {
   for (let i = 1; i <= 6; i++) nums[String(i)] = true;
   return Object.keys(nums).filter(n => /^\d+$/.test(n)).sort((a, b) => Number(a) - Number(b));
 }
+/* ───────────── v7: 설정 화면 접기/펼치기(아코디언) ───────────── */
+const SETTINGS_ACC_SCHOOL = ['students', 'attrs', 'entry', 'theme', 'drive', 'cloud', 'fbauth', 'adminPw', 'classPw', 'data'];
+const SETTINGS_ACC_CLASS = ['students', 'attrs', 'classPwSelf'];
+function settingsAccKeys() { return isSchoolAdmin() ? SETTINGS_ACC_SCHOOL : SETTINGS_ACC_CLASS; }
+function accIsOpen(key) { return !!(ui.acc && ui.acc[key]); }
+/* 카드 하나를 제목 줄(누르면 열고 닫기) + 내용 영역으로 감싼다 */
+function accSectionHtml(key, id, titleHtml, metaHtml, bodyHtml) {
+  const open = accIsOpen(key);
+  return '<section class="card acc-card' + (open ? ' is-open' : '') + '" id="' + id + '" data-acc-card="' + key + '">' +
+    '<button type="button" class="acc-head" id="accHead-' + key + '" data-act="acc-toggle" data-acc="' + key + '" aria-expanded="' + open + '" aria-controls="accBody-' + key + '">' +
+      '<span class="acc-caret" aria-hidden="true">' + (open ? '▼' : '▶') + '</span>' +
+      '<span class="acc-title card-title">' + titleHtml + '</span>' +
+      (metaHtml ? '<span class="acc-meta">' + metaHtml + '</span>' : '') +
+    '</button>' +
+    '<div class="acc-body" id="accBody-' + key + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>' +
+  '</section>';
+}
+function settingsAccBarHtml() {
+  const anyOpen = settingsAccKeys().some(accIsOpen);
+  return '<div class="settings-acc-bar" id="settingsAccBar">' +
+    '<div class="settings-acc-info">' + ico('layers', 'ico-xs') + ' <span>설정 제목을 누르면 펼쳐지고 다시 누르면 접혀요.(' + (anyOpen ? '일부 펼침' : '모두 접힘') + ')</span></div>' +
+    '<div class="settings-acc-btns">' +
+      '<button type="button" class="btn btn-sm btn-soft" id="btnAccAllOpen" data-act="acc-all" data-open="1">▼ 모두 펼치기</button>' +
+      '<button type="button" class="btn btn-sm btn-soft" id="btnAccAllClose" data-act="acc-all" data-open="0">▶ 모두 접기</button>' +
+    '</div></div>';
+}
+ACTIONS['acc-toggle'] = function (el) {
+  const k = el.getAttribute('data-acc');
+  if (!k) return;
+  ui.acc = ui.acc || {};
+  ui.acc[k] = !ui.acc[k];
+  render();
+};
+ACTIONS['acc-all'] = function (el) {
+  const open = el.getAttribute('data-open') === '1';
+  ui.acc = {};
+  if (open) settingsAccKeys().forEach(k => { ui.acc[k] = true; });
+  render();
+};
+
 /* ───────────── 🎨 디자인 테마 선택 카드 (학교 전체 관리자 전용) ───────────── */
 function themeCardSwatchHtml(t) {
   return (t.swatch || []).map(c => '<i style="background:' + esc(c) + '"></i>').join('');
@@ -7416,8 +7506,7 @@ function themePickerHtml() {
   if (!isSchoolAdmin()) return '';
   const cur = getThemeId();
   const curInfo = themeInfoOf(cur);
-  return '<section class="card" id="themeCard"><h3 class="card-title">' + ico('palette') + ' 디자인 테마 <span class="badge badge-grade">학교 전체 적용</span></h3>' +
-    '<p class="card-sub" style="margin-bottom:10px;">테마를 고르면 <b>지금 화면 · 학생 화면 · 학급 관리자 · 교실 TV 이달의 실천왕 보드 · 로그인 화면</b>까지 학교 전체에 바로 적용되고, Firebase로 다른 기기에도 동기화돼요. 지금 적용 중: <b id="themeCurrentName">' + esc(curInfo.name) + '</b></p>' +
+  const body = '<p class="card-sub" style="margin-bottom:10px;">테마를 고르면 <b>지금 화면 · 학생 화면 · 학급 관리자 · 교실 TV 이달의 실천왕 보드 · 로그인 화면</b>까지 학교 전체에 바로 적용되고, Firebase로 다른 기기에도 동기화돼요. 지금 적용 중: <b id="themeCurrentName">' + esc(curInfo.name) + '</b></p>' +
     '<div class="theme-picker-grid" id="themePickerGrid" role="radiogroup" aria-label="디자인 테마 선택">' +
     THEMES.map(t => {
       const on = cur === t.id;
@@ -7427,23 +7516,27 @@ function themePickerHtml() {
         '<span class="theme-check" aria-hidden="true">✓</span></button>';
     }).join('') +
     '</div>' +
-    '<p class="theme-note" id="themeNote">' + ico('info', 'ico-xs') + ' 기본 테마는 지금 버전의 Apple EDU 스타일이에요. 테마를 바꿔도 학생 기록·사진·성적은 그대로 유지돼요.</p>' +
-    '</section>';
+    '<p class="theme-note" id="themeNote">' + ico('info', 'ico-xs') + ' 기본 테마는 지금 버전의 Apple EDU 스타일이에요. 테마를 바꿔도 학생 기록·사진·성적은 그대로 유지돼요.</p>';
+  return accSectionHtml('theme', 'themeCard', ico('palette') + ' 디자인 테마 <span class="badge badge-grade">학교 전체 적용</span>', '지금: <b>' + esc(curInfo.name) + '</b>', body);
 }
 function adminSettingsHtml() {
   const s = forms.set || {};
+  /* v7: 설정 첫머리에 학생 관리·학습자상 설정을 아코디언으로 배치 (학교 전체·학급 관리자 모두 자기 권한 범위 안에서) */
+  const gAcc = curAttrGrade();
+  const stuAcc = accSectionHtml('students', 'accStudentsCard', '👥 학생 관리', '학생 ' + scopeStudents().length + '명 · 진급·일괄 등록·명단', adminStudentsHtml());
+  const attrAcc = accSectionHtml('attrs', 'accAttrsCard', '🎯 학습자상 설정', gAcc + '학년 ' + attrConfCount(gAcc) + '/10 설정됨', adminAttrsHtml());
   if (!isSchoolAdmin()) {
     const g = adminGrade(), c = adminClassNum();
-    return '<section class="card" id="classPwCard"><h3 class="card-title">' + ico('key') + ' 학급 관리자 비밀번호 변경</h3>' +
-        '<p class="card-sub" style="margin-bottom:8px;">' + g + '학년 ' + c + '반 학급 관리자(<b>' + adminAccountId() + '</b>) 계정이에요. 처음 비밀번호는 <b>1234</b>예요. 우리 반만 아는 번호로 바꿔 주세요. 비밀번호는 해시(SHA-256)로만 저장돼요.</p>' +
+    const selfBody = '<p class="card-sub" style="margin-bottom:8px;">' + g + '학년 ' + c + '반 학급 관리자(<b>' + adminAccountId() + '</b>) 계정이에요. 처음 비밀번호는 <b>1234</b>예요. 우리 반만 아는 번호로 바꿔 주세요. 비밀번호는 해시(SHA-256)로만 저장돼요.</p>' +
         '<div class="row"><div class="field grow"><label for="newClassPw">새 비밀번호</label><input class="input" id="newClassPw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="새 비밀번호"></div>' +
         '<div class="field grow"><label for="newClassPw2">새 비밀번호 한 번 더</label><input class="input" id="newClassPw2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="다시 입력"></div></div>' +
         '<div class="err-text" id="classPwErr" style="margin-top:6px;"></div>' +
-        '<button type="button" class="btn btn-accent btn-sm" data-act="class-pw-change" id="btnClassPwSaveSelf">비밀번호 바꾸기</button></section>' +
-      '<section class="card" id="schoolOnlyNotice"><p class="card-sub" style="margin:0;">구글 드라이브·여러 기기 연결·입장 코드·전체 초기화 같은 학교 공통 설정은 <b>학교 전체 관리자(jjbs)</b>만 바꿀 수 있어요.</p></section>';
+        '<button type="button" class="btn btn-accent btn-sm" data-act="class-pw-change" id="btnClassPwSaveSelf">비밀번호 바꾸기</button>';
+    return settingsAccBarHtml() + stuAcc + attrAcc +
+      accSectionHtml('classPwSelf', 'classPwCard', ico('key') + ' 학급 관리자 비밀번호 변경', adminAccountId(), selfBody) +
+      '<section class="card" id="schoolOnlyNotice"><p class="card-sub" style="margin:0;">구글 드라이브·여러 기기 연결·입장 코드·전체 초기화 같은 학교 공통 설정은 <b>학교 전체 관리자(jjbs)</b>만 바꿀 수 있어요. 설정 안의 <b>👥 학생 관리</b>·<b>🎯 학습자상 설정</b>은 ' + g + '학년 ' + c + '반 범위에서만 보이고 바뀌어요.</p></section>';
   }
-  const cloudPart = IS_WEB ? (
-    '<section class="card" id="cloudCard"><h3 class="card-title">여러 기기 실시간 동기화 (Firebase)</h3>' +
+  const cloudPart = IS_WEB ? accSectionHtml('cloud', 'cloudCard', '여러 기기 실시간 동기화 (Firebase)', '기본 주소 내장',
       '<p class="card-sub" style="margin-bottom:8px;">기본 Firebase 주소가 내장되어 있어 아무것도 넣지 않아도 학생 패드와 교사 PC가 같은 기록을 주고받아요. 다른 주소로 바꿀 수도 있고, 비워서 이 기기의 브라우저에만 저장하게 할 수도 있어요.</p>' +
       '<div class="field"><label for="setCloudUrl">Firebase Realtime Database URL</label>' +
       '<input class="input" id="setCloudUrl" type="url" inputmode="url" placeholder="' + esc(DEFAULT_CLOUD_URL) + '" value="' + esc(getCloudUrl()) + '"></div>' +
@@ -7451,8 +7544,7 @@ function adminSettingsHtml() {
       '<button type="button" class="btn btn-sm btn-soft" data-act="sync-now" id="btnSyncNow">지금 동기화</button>' +
       '<button type="button" class="btn btn-sm btn-soft" data-act="set-cloud-default" id="btnSetCloudDefault">기본 주소</button>' +
       '<span class="tiny muted" id="syncStatusText"></span></div>' +
-      '<p class="tiny muted" id="cloudDefaultNote" style="margin-top:6px;">기본 주소: <code>' + esc(DEFAULT_CLOUD_URL) + '</code> · 지금은 가벼운 버전 확인(12초)으로 바뀐 항목만 받아와요.</p></section>'
-  ) : '';
+      '<p class="tiny muted" id="cloudDefaultNote" style="margin-top:6px;">기본 주소: <code>' + esc(DEFAULT_CLOUD_URL) + '</code> · 지금은 가벼운 버전 확인(12초)으로 바뀐 항목만 받아와요.</p>') : '';
   const pwGrade = gradeOf(ui.pwGrade) || '1';
   const classPwInputs = classPwNumsFor(pwGrade).map(c => {
     const key = pwGrade + '-' + c;
@@ -7463,8 +7555,7 @@ function adminSettingsHtml() {
       '<div class="cpw-inputs"><input class="input" id="classPw-' + key + '" type="password" inputmode="numeric" autocomplete="off" placeholder="바꿀 때만 입력">' +
       '<button type="button" class="btn btn-sm btn-soft" data-act="class-pw-reset" data-grade="' + pwGrade + '" data-class="' + c + '" id="btnClassPwReset-' + key + '">초기화</button></div></div>';
   }).join('');
-  const fbAuthPart = IS_WEB ? (
-    '<section class="card" id="fbAuthCard"><h3 class="card-title">Firebase 로그인 (선택 · 보안 규칙 강화용)</h3>' +
+  const fbAuthPart = IS_WEB ? accSectionHtml('fbauth', 'fbAuthCard', 'Firebase 로그인 (선택 · 보안 규칙 강화용)', fbAuthActive() ? '로그인됨' : '로그인 안 됨',
       '<p class="card-sub" style="margin-bottom:8px;">Firebase 콘솔에서 <b>Authentication(이메일/비밀번호)</b>을 켜고 Realtime Database 규칙을 <code>auth != null</code>로 바꿨다면, 선생님이 여기서 Firebase 계정으로 로그인해 주세요. 이 기기의 동기화 요청에 로그인 토큰이 붙어요. 규칙이 기본(공개)이면 비워 두어도 됩니다. 자세한 단계는 <b>학교_보안_및_로그인잠금_안내.md</b>를 보세요.</p>' +
       '<div class="fb-auth-grid">' +
         '<div class="field"><label for="fbApiKey">Firebase 웹 API 키</label><input class="input" id="fbApiKey" autocomplete="off" spellcheck="false" placeholder="AIza… (프로젝트 설정 → 내 앱 → 웹 앱)" value="' + esc(fbAuth.apiKey || '') + '"></div>' +
@@ -7474,20 +7565,13 @@ function adminSettingsHtml() {
       '<div class="row" style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" data-act="fb-auth-signin" id="btnFbAuthSignIn">Firebase 로그인</button>' +
       '<button type="button" class="btn btn-soft btn-sm" data-act="fb-auth-signout" id="btnFbAuthSignOut">로그아웃</button>' +
       '<span class="drive-status-text ' + (fbAuthActive() ? 'ok' : '') + '" id="fbAuthStatus">' + (fbAuthActive() ? ('✅ 로그인됨 · ' + esc(fbAuth.email || '')) : '로그인 안 됨 (규칙이 공개면 필요 없어요)') + '</span></div>' +
-      '<div class="err-text" id="fbAuthErr" style="margin-top:6px;"></div>' +
-    '</section>'
-  ) : '';
-  return themePickerHtml() +
-    adminDriveCardHtml() + cloudPart + fbAuthPart +
-    adminEntryCodeCardHtml() +
-    '<section class="card" id="adminPwCard"><h3 class="card-title">' + ico('shield') + ' 학교 전체 관리자(jjbs) 비밀번호 변경</h3>' +
-      '<p class="card-sub" style="margin-bottom:8px;">로그인 아이디는 <b>jjbs</b>이고, 처음 비밀번호는 <b>1234</b>예요. 학생들이 모르는 번호로 바꿔 주세요. 비밀번호는 <b>SHA-256 해시</b>로만 저장되고 학생 기기에는 내려가지 않아요.</p>' +
+      '<div class="err-text" id="fbAuthErr" style="margin-top:6px;"></div>') : '';
+  const adminPwBody = '<p class="card-sub" style="margin-bottom:8px;">로그인 아이디는 <b>jjbs</b>이고, 처음 비밀번호는 <b>1234</b>예요. 학생들이 모르는 번호로 바꿔 주세요. 비밀번호는 <b>SHA-256 해시</b>로만 저장되고 학생 기기에는 내려가지 않아요.</p>' +
       '<div class="row"><div class="field grow"><label for="newAdminPw">새 비밀번호</label><input class="input" id="newAdminPw" type="password" inputmode="numeric" autocomplete="new-password" placeholder="새 비밀번호" value="' + esc(s.newPw || '') + '"></div>' +
       '<div class="field grow"><label for="newAdminPw2">새 비밀번호 한 번 더</label><input class="input" id="newAdminPw2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="다시 입력" value="' + esc(s.newPw2 || '') + '"></div></div>' +
       '<div class="err-text" id="adminPwErr" style="margin-top:6px;"></div>' +
-      '<button type="button" class="btn btn-accent btn-sm" data-act="admin-pw-save" id="btnAdminPwSave">비밀번호 바꾸기</button></section>' +
-    '<section class="card" id="classPwCard"><h3 class="card-title">' + ico('key') + ' 학급 관리자 비밀번호 (t11 · t12 …)</h3>' +
-      '<p class="card-sub" style="margin-bottom:8px;">학급 관리자 아이디는 <b>t + 학년 + 반</b>이에요. 예: <b>t11</b> = 1학년 1반, <b>t12</b> = 1학년 2반, <b>t21</b> = 2학년 1반, <b>t610</b> = 6학년 10반. 처음 비밀번호는 모두 <b>1234</b>이고, 학급별로 따로 바꾸거나 초기화할 수 있어요.</p>' +
+      '<button type="button" class="btn btn-accent btn-sm" data-act="admin-pw-save" id="btnAdminPwSave">비밀번호 바꾸기</button>';
+  const classPwBody = '<p class="card-sub" style="margin-bottom:8px;">학급 관리자 아이디는 <b>t + 학년 + 반</b>이에요. 예: <b>t11</b> = 1학년 1반, <b>t12</b> = 1학년 2반, <b>t21</b> = 2학년 1반, <b>t610</b> = 6학년 10반. 처음 비밀번호는 모두 <b>1234</b>이고, 학급별로 따로 바꾸거나 초기화할 수 있어요.</p>' +
       '<div class="grade-bar" id="classPwGradeBar" role="tablist" aria-label="학년 선택">' +
         GRADES.map(n => '<button type="button" class="' + (pwGrade === n ? 'sel' : '') + '" id="classPwGradeBtn' + n + '" data-act="class-pw-grade" data-grade="' + n + '" role="tab" aria-selected="' + (pwGrade === n) + '">' + n + '학년</button>').join('') +
       '</div>' +
@@ -7498,10 +7582,14 @@ function adminSettingsHtml() {
       '<div class="class-pw-custom" id="classPwCustomRow"><span class="tiny muted">목록에 없는 반은 직접 입력:</span>' +
         '<input class="input input-sm" id="classPwCustomNum" inputmode="numeric" placeholder="반 번호" aria-label="반 번호">' +
         '<input class="input input-sm" id="classPwCustomPw" type="password" inputmode="numeric" placeholder="새 비밀번호" aria-label="새 비밀번호">' +
-        '<button type="button" class="btn btn-sm btn-soft" data-act="class-pw-custom-save" id="btnClassPwCustomSave">설정</button></div></section>' +
-    '<section class="card" id="dataCard"><h3 class="card-title">데이터 관리</h3>' +
-      '<p class="card-sub" style="margin-bottom:8px;">학생·목표·증거·성찰 기록을 모두 지우고 처음 상태로 되돌립니다. (되돌릴 수 없어요)</p>' +
-      '<button type="button" class="btn btn-danger btn-sm" data-act="reset-all" id="btnResetAll">전체 데이터 초기화</button></section>';
+        '<button type="button" class="btn btn-sm btn-soft" data-act="class-pw-custom-save" id="btnClassPwCustomSave">설정</button></div>';
+  const dataBody = '<p class="card-sub" style="margin-bottom:8px;">학생·목표·증거·성찰 기록을 모두 지우고 처음 상태로 되돌립니다. (되돌릴 수 없어요)</p>' +
+      '<button type="button" class="btn btn-danger btn-sm" data-act="reset-all" id="btnResetAll">전체 데이터 초기화</button>';
+  return settingsAccBarHtml() + stuAcc + attrAcc +
+    adminEntryCodeCardHtml() + themePickerHtml() + adminDriveCardHtml() + cloudPart + fbAuthPart +
+    accSectionHtml('adminPw', 'adminPwCard', ico('shield') + ' 학교 전체 관리자(jjbs) 비밀번호 변경', 'jjbs', adminPwBody) +
+    accSectionHtml('classPw', 'classPwCard', ico('key') + ' 학급 관리자 비밀번호 (t11 · t12 …)', '학급별 비밀번호', classPwBody) +
+    accSectionHtml('data', 'dataCard', '데이터 관리', '전체 초기화', dataBody);
 }
 ACTIONS['fb-auth-signin'] = async function () {
   if (!isSchoolAdmin()) return;
