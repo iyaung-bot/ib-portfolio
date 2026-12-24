@@ -2858,6 +2858,9 @@ canvas[data-avatar] { object-fit: cover; }
 .sec-list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; font-size: 14px; }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--primary); text-decoration: underline; cursor: pointer; }
 .entry-toggle { margin: 10px 0; }
+.tvp { display: grid; gap: 12px; }
+.tvp > * { margin: 0; }
+.tvp .textarea { min-height: 72px; }
 </style>
 </head>
 <body>
@@ -8241,7 +8244,7 @@ function classPwNumsFor(grade) {
   return Object.keys(nums).filter(n => /^\d+$/.test(n)).sort((a, b) => Number(a) - Number(b));
 }
 /* ───────────── v7: 설정 화면 접기/펼치기(아코디언) ───────────── */
-const SETTINGS_ACC_SCHOOL = ['sec', 'students', 'attrs', 'entry', 'theme', 'drive', 'cloud', 'adminPw', 'classPw', 'backup', 'data'];
+const SETTINGS_ACC_SCHOOL = ['sec', 'students', 'attrs', 'tvprof', 'entry', 'theme', 'drive', 'cloud', 'adminPw', 'classPw', 'backup', 'data'];
 const SETTINGS_ACC_CLASS = ['students', 'attrs', 'classPwSelf'];
 function settingsAccKeys() { return isSchoolAdmin() ? SETTINGS_ACC_SCHOOL : SETTINGS_ACC_CLASS; }
 function accIsOpen(key) { return !!(ui.acc && ui.acc[key]); }
@@ -8257,6 +8260,75 @@ function accSectionHtml(key, id, titleHtml, metaHtml, bodyHtml) {
     '<div class="acc-body" id="accBody-' + key + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>' +
   '</section>';
 }
+/* 'TV 이달의 학습자상'에 쓰는 어린이 말 풀이(초안) — 관리자 설정에서 고친 글이 있으면 그 글이 먼저 나온다. 웹앱·TV 공용 */
+const PROFILE_TEXT = {
+  inquirer: { mean: '궁금한 것을 그냥 지나치지 않고, 스스로 묻고 찾아보는 사람이에요.', tips: ['“왜 그럴까?” 질문을 하나 적어 보기', '책이나 자료에서 답을 직접 찾아보기', '새로 알게 된 것을 친구에게 들려주기'] },
+  knowledgeable: { mean: '여러 가지를 깊이 배우고, 배운 것을 생활에서 쓸 줄 아는 사람이에요.', tips: ['오늘 배운 것을 한 문장으로 적어 보기', '배운 것과 닮은 일을 집이나 동네에서 찾기', '모르는 친구에게 차근차근 알려 주기'] },
+  thinker: { mean: '서두르지 않고 이리저리 따져 보며, 더 좋은 방법을 찾는 사람이에요.', tips: ['정하기 전에 까닭을 두 가지 말해 보기', '다른 방법은 없는지 한 번 더 생각하기', '어려운 문제를 작게 나누어 풀어 보기'] },
+  communicator: { mean: '내 생각을 또렷하게 전하고, 친구의 이야기에도 귀 기울이는 사람이에요.', tips: ['친구 눈을 보며 끝까지 들어 주기', '말, 글, 그림 가운데 하나로 생각 전하기', '“네 생각은 어때?” 하고 먼저 물어보기'] },
+  principled: { mean: '보는 사람이 없어도 약속과 규칙을 지키고, 정직하게 행동하는 사람이에요.', tips: ['차례와 규칙을 스스로 지키기', '잘못했을 때 솔직하게 말하기', '모두에게 공평한지 살펴보기'] },
+  open: { mean: '나와 다른 생각과 문화를 존중하고, 새롭게 배우려는 사람이에요.', tips: ['나와 다른 의견에서 좋은 점 찾아보기', '잘 모르는 친구와 함께 놀아 보기', '다른 나라의 문화를 하나 알아보기'] },
+  caring: { mean: '다른 사람의 마음을 살피고, 도움이 되는 행동을 먼저 하는 사람이에요.', tips: ['혼자 있는 친구에게 먼저 말 걸기', '“도와줄까?” 하고 물어보기', '동물과 식물도 아끼고 돌보기'] },
+  risk: { mean: '낯설고 어려운 일도 용기 내어 해 보고, 실패해도 다시 일어서는 사람이에요.', tips: ['한 번도 안 해 본 일에 도전하기', '틀려도 괜찮으니 손들고 발표하기', '실패한 까닭을 찾아 다시 해 보기'] },
+  balanced: { mean: '몸과 마음을 고루 돌보며, 공부와 놀이와 쉼을 알맞게 나누는 사람이에요.', tips: ['쉬는 시간에 몸을 움직이기', '할 일과 놀 시간을 미리 나누어 보기', '골고루 먹고 일찍 잠자리에 들기'] },
+  reflective: { mean: '내가 한 일을 돌아보고, 잘한 점과 고칠 점을 스스로 찾는 사람이에요.', tips: ['오늘 잘한 일을 하나 떠올리기', '아쉬운 점과 다음에 할 일을 적어 보기', '친구의 도움말을 고맙게 듣기'] }
+};
+const PROFILE_ORDER = ['inquirer', 'knowledgeable', 'thinker', 'communicator', 'principled', 'open', 'caring', 'risk', 'balanced', 'reflective'];
+/* 3월 탐구하는 사람 → 12월 성찰하는 사람, 1·2월은 처음부터 다시 */
+function profileOfMonth(month) { return PROFILE_ORDER[(month + 9) % 12 % 10]; }
+function profileTextOf(id, saved) {
+  const base = PROFILE_TEXT[id] || { mean: '', tips: [] }, s = saved && saved.texts && saved.texts[id];
+  const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  const tips = (s && Array.isArray(s.tips) ? s.tips : []).map(t => str(t, 40)).filter(Boolean).slice(0, 3);
+  return { mean: (s && str(s.mean, 90)) || base.mean, tips: tips.length ? tips : base.tips };
+}
+/* ═══════════════ TV '이달의 학습자상' 설정 (학교 전체 관리자) ═══════════════
+   학생 정보가 없는 글이라 누구나 읽는 pub 아래에 둔다 → 데이터베이스를 잠근 뒤에도 규칙을 바꿀 필요가 없다 */
+const TVP = { state: '', data: {}, sel: '' };
+const TVP_PATH = '/ibp_data/pub/tvProfile.json';
+function tvpIdle() { return !TVP.state || TVP.state === 'err'; }
+async function tvpLoad() {
+  TVP.state = 'loading';
+  try { const j = await getJson(TVP_PATH); TVP.data = (j && typeof j === 'object') ? j : {}; TVP.state = 'ok'; } catch (e) { TVP.state = 'err'; }
+  if (ui.tab === 'settings' && accIsOpen('tvprof')) render();
+}
+async function tvpSave(body, msg) {
+  let ok = false;
+  try { const r = await cloudFetch(cloud.url + TVP_PATH, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); ok = r.ok; } catch (e) {}
+  if (!ok) { const el = document.getElementById('tvpErr'); if (el) el.textContent = '저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'; return; }
+  await tvpLoad(); await touchMeta(['settings']); toast(msg, 'ok');
+}
+function tvpMonthAttr() { return profileOfMonth(new Date().getMonth() + 1); }
+function tvpCardHtml() {
+  if (!IS_WEB || !cloud.url) return '';
+  if (accIsOpen('tvprof') && !TVP.state) setTimeout(tvpLoad, 0);
+  const now = ATTR_MAP[TVP.data.attr] ? TVP.data.attr : '';
+  let body = '<p class="muted">글을 불러오는 중이에요…</p>';
+  if (TVP.state === 'err') body = '<p class="err-text">글을 불러오지 못했어요.</p><button type="button" class="btn btn-sm btn-soft" data-act="tvp-retry">다시 불러오기</button>';
+  if (TVP.state === 'ok') {
+    const id = TVP.sel || now || tvpMonthAttr(), t = profileTextOf(id, TVP.data), edited = !!(TVP.data.texts && TVP.data.texts[id]);
+    const opt = (v, txt, sel) => '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + esc(txt) + '</option>';
+    body = '<p class="card-sub">복도 TV의 <b>이달의 학습자상</b> 화면이에요. 따로 고르지 않으면 3월 탐구하는 사람부터 12월 성찰하는 사람까지 달마다 저절로 바뀌어요.</p>' +
+      '<div class="field"><label for="tvpAttr">이달에 보여 줄 학습자상</label><select class="select" id="tvpAttr">' + opt('', '달마다 저절로 (지금: ' + getAttr(tvpMonthAttr()).ko + ')', now) + PROFILE_ORDER.map(a => opt(a, getAttr(a).ko, now)).join('') + '</select></div>' +
+      '<h4 class="subhead">글 고치기</h4><div class="field"><label for="tvpSel">학습자상 고르기</label><select class="select" id="tvpSel">' + PROFILE_ORDER.map(a => opt(a, getAttr(a).ko + (TVP.data.texts && TVP.data.texts[a] ? ' (고침)' : ''), id)).join('') + '</select></div>' +
+      '<div class="field"><label for="tvpMean">어떤 사람인가요?</label><textarea class="textarea" id="tvpMean" maxlength="90">' + esc(t.mean) + '</textarea></div>' +
+      [0, 1, 2].map(i => '<div class="field"><label for="tvpTip' + i + '">오늘 이렇게 해 봐요 ' + (i + 1) + '</label><input class="input" id="tvpTip' + i + '" maxlength="40" value="' + esc(t.tips[i] || '') + '"></div>').join('') +
+      '<div class="err-text" id="tvpErr" role="alert"></div><div class="row"><button type="button" class="btn btn-primary btn-sm" data-act="tvp-save" id="btnTvpSave">글 저장</button>' +
+      (edited ? '<button type="button" class="btn btn-soft btn-sm" data-act="tvp-reset" id="btnTvpReset">처음 글로 되돌리기</button>' : '') + '</div>';
+  }
+  return accSectionHtml('tvprof', 'tvpCard', '📺 TV 이달의 학습자상', TVP.state === 'ok' ? esc(getAttr(now || tvpMonthAttr()).ko) : '뜻 · 오늘 해 볼 일', '<div class="tvp">' + body + '</div>');
+}
+ACTIONS['tvp-retry'] = function () { tvpLoad(); render(); };
+ACTIONS['__change__tvpAttr'] = function (el) { if (!isSchoolAdmin()) return; TVP.sel = ''; tvpSave({ attr: el.value || null, updatedAt: Date.now() }, 'TV에 보여 줄 학습자상을 바꿨어요'); };
+ACTIONS['__change__tvpSel'] = function (el) { TVP.sel = el.value; render(); };
+ACTIONS['tvp-save'] = function () {
+  if (!isSchoolAdmin()) return;
+  const id = document.getElementById('tvpSel').value, v = x => document.getElementById(x).value.trim(), tips = [v('tvpTip0'), v('tvpTip1'), v('tvpTip2')].filter(Boolean), er = document.getElementById('tvpErr');
+  if (!v('tvpMean') || !tips.length) { er.textContent = '뜻과 해 볼 일을 한 가지 이상 적어 주세요.'; return; }
+  TVP.sel = id; tvpSave({ ['texts/' + id]: { mean: v('tvpMean'), tips: tips }, updatedAt: Date.now() }, '글을 저장했어요. TV에 곧 나와요');
+};
+ACTIONS['tvp-reset'] = function () { if (!isSchoolAdmin()) return; const id = document.getElementById('tvpSel').value; TVP.sel = id; tvpSave({ ['texts/' + id]: null, updatedAt: Date.now() }, '처음 글로 되돌렸어요'); };
+
 function settingsAccBarHtml() {
   const anyOpen = settingsAccKeys().some(accIsOpen);
   return '<div class="settings-acc-bar" id="settingsAccBar">' +
@@ -8356,7 +8428,7 @@ function adminSettingsHtml() {
         '<button type="button" class="btn btn-sm btn-soft" data-act="class-pw-custom-save" id="btnClassPwCustomSave">설정</button></div>';
   const dataBody = '<p class="card-sub" style="margin-bottom:8px;">학생·목표·증거·성찰 기록을 모두 지우고 처음 상태로 되돌립니다. (되돌릴 수 없어요)</p>' +
       '<button type="button" class="btn btn-danger btn-sm" data-act="reset-all" id="btnResetAll">전체 데이터 초기화</button>';
-  return settingsAccBarHtml() + secCardHtml() + stuAcc + attrAcc +
+  return settingsAccBarHtml() + secCardHtml() + stuAcc + attrAcc + (isSchoolAdmin() ? tvpCardHtml() : '') +
     (secOn() ? '' : adminEntryCodeCardHtml()) + themePickerHtml() + adminDriveCardHtml() + cloudPart +
     accSectionHtml('adminPw', 'adminPwCard', ico('shield') + ' 학교 전체 관리자(jjbs) 비밀번호 변경', 'jjbs', adminPwBody) +
     accSectionHtml('classPw', 'classPwCard', ico('key') + ' 학급 관리자 비밀번호 (t11 · t12 …)', '학급별 비밀번호', classPwBody) +
