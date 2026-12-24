@@ -3616,6 +3616,7 @@ function adminCanManageStudent(s) { return studentInAdminScope(s); }
    · 데이터베이스를 잠그면 역할별 코드(학생 s · 선생님 t · 복도 TV v)로 Firebase Authentication 에 로그인한
      기기만 읽고 쓸 수 있다. 무엇을 할 수 있는지는 화면이 아니라 Firebase 보안 규칙이 정한다. */
 const SEC_CFG_KEY = 'ibp_sec_cfg', SEC_PATH = '/ibp_data/pub/sec.json', SEC_DRAFT_KEY = 'ibp_sec_draft';
+const SEC_RULES_V = 2;   // 2: 복도 TV가 칭찬 도장(praises)을 읽을 수 있음
 const SEC_ROLE_NAME = { s: '학생 입장 코드', t: '선생님 코드', v: '복도 TV 코드' };
 const SEC_AUTH = 'https://identitytoolkit.googleapis.com/v1/accounts:', SEC_TOKEN = 'https://securetoken.googleapis.com/v1/token';
 const SEC = { cfg: null, s: null, t: null, probed: 0, busy: '', msg: '' };
@@ -3897,7 +3898,7 @@ function secRulesText(uid) {
     goals: { '.read': S, $id: { '.write': S + ' && newData.exists() && ((!data.exists() && ' + stu + " && newData.child('completed').val() !== true) || (data.exists() && " + same(['studentId', 'attrId', 'kind', 'completed', 'completedAt', 'deleted']) +
       " && (data.child('editAllowed').val() === true || (" + same(['goalText', 'editAllowed']) + '))))' } },
     reflections: { '.read': any, $id: { '.write': S + " && newData.exists() && root.child('ibp_data/students/' + $id).exists()" } },
-    praises: { '.read': S, $id: { '.write': S + ' && !data.exists() && newData.exists() && ' + stu + " && newData.child('fromStudentId').val() !== newData.child('studentId').val() && root.child('ibp_data/students/' + newData.child('fromStudentId').val()).exists()" } },
+    praises: { '.read': any, $id: { '.write': S + ' && !data.exists() && newData.exists() && ' + stu + " && newData.child('fromStudentId').val() !== newData.child('studentId').val() && root.child('ibp_data/students/' + newData.child('fromStudentId').val()).exists()" } },
     notes: { '.read': S, $id: { '.write': S + ' && data.exists() && newData.exists() && ' + same(['studentId', 'message', 'deleted', 'createdAt']) } },
     settings: Object.assign({}, ...['attrByGrade', 'attrs', 'driveUrl'].map(k => ({ [k]: { '.read': S } })), { theme: { '.read': any } }, ...['schoolTarget', 'tvNotice', 'currentSchoolYear'].map(k => ({ [k]: { '.read': any } })))
   } } };
@@ -3934,6 +3935,7 @@ async function secVerify(code) {
   await t('TV 코드로 학생 명부(아이디 포함)를 볼 수 없음', false, secStatus('/ibp_data/students', tk.v));
   await t('학생 코드로 앱을 쓸 수 있음', true, secStatus('/ibp_data/students', tk.s));
   await t('TV 코드로 TV 화면을 볼 수 있음', true, secStatus('/ibp_data/tvStudents', tk.v));
+  await t('TV 코드로 칭찬 도장을 볼 수 있음 (칭찬 나무)', true, secStatus('/ibp_data/praises', tk.v));
   await t('선생님 코드로 관리할 수 있음', true, secStatus('/ibp_data/secTest', tk.t, { method: 'DELETE' }));
   return out;
 }
@@ -3947,15 +3949,19 @@ ACTIONS['sec-verify'] = async function (el) {
     const res = await secVerify(code), good = res.every(x => x.ok);
     if (good && secDraft()) {
       const put = (p, v) => cloudFetch(cloud.url + p, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) });
-      const cfg = Object.assign({}, SEC.cfg, { on: true });
+      const cfg = Object.assign({}, SEC.cfg, { on: true, rv: SEC_RULES_V });
       if (!(await put('/ibp_data/secure/codes.json', code)).ok || !(await put(SEC_PATH, cfg)).ok) throw new Error('저장하지 못했어요');
       await put('/ibp_data/settings/entryCode.json', { enabled: false, code: '', updatedAt: Date.now() });
       SEC.cfg = cfg; localStorage.setItem(SEC_CFG_KEY, JSON.stringify(cfg)); SEC.codes = code; localStorage.removeItem(SEC_DRAFT_KEY);
       DB.settings.entryCode = { enabled: false, code: '', updatedAt: Date.now() }; saveSettingsQuiet(); render();
+    } else if (good && SEC.cfg.rv !== SEC_RULES_V) {   // 새 규칙을 붙여 넣은 것이 확인됨
+      const w = await cloudFetch(cloud.url + '/ibp_data/pub/sec/rv.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: String(SEC_RULES_V) });
+      if (!w.ok) throw new Error('저장하지 못했어요');
+      SEC.cfg.rv = SEC_RULES_V; localStorage.setItem(SEC_CFG_KEY, JSON.stringify(SEC.cfg)); await touchMeta(['praises']); render();
     }
     const b2 = document.getElementById('secVerifyOut');
     if (b2) b2.innerHTML = '<ul class="sec-list">' + res.map(x => '<li class="' + (x.ok ? 'ok' : 'bad') + '">' + (x.ok ? '✅ ' : '❌ ') + esc(x.label) + '</li>').join('') + '</ul>' +
-      (good ? '<p class="ok-text">잠금이 잘 되어 있어요.</p><p class="tiny">마지막으로 Firebase 콘솔 <b>Authentication → 설정 → 사용자 작업</b>에서 <b>만들기(가입)</b>와 <b>삭제</b> 허용을 꺼 주세요. 다른 사람이 계정을 만들거나 공용 계정을 지우지 못하게 해요.</p>' : '<p class="err-text">아직 완전히 잠기지 않았어요. 3단계의 규칙을 다시 붙여 넣고 [게시]를 눌렀는지 확인해 주세요.</p>');
+      (good ? '<p class="ok-text">잠금이 잘 되어 있어요.</p><p class="tiny">마지막으로 Firebase 콘솔 <b>Authentication → 설정 → 사용자 작업</b>에서 <b>만들기(가입)</b>와 <b>삭제</b> 허용을 꺼 주세요. 다른 사람이 계정을 만들거나 공용 계정을 지우지 못하게 해요.</p>' : '<p class="err-text">아직 완전히 잠기지 않았어요. 규칙을 다시 붙여 넣고 [게시]를 눌렀는지 확인해 주세요.</p>');
   } catch (e) { const b = document.getElementById('secVerifyOut'); if (b) b.innerHTML = '<p class="err-text">' + esc(secErrText(e)) + '</p>'; }
   const b3 = document.getElementById('btnSecVerify'); if (b3) b3.disabled = false;
 };
@@ -3986,9 +3992,10 @@ function secCodesHtml(c, rotate) {
   return '<div class="sec-codes">' + ['s', 't', 'v'].map(r => '<div class="sec-code"><span>' + SEC_ROLE_NAME[r] + '</span><b data-code="' + r + '">' + esc(c[r]) + '</b><small>' +
     { s: '학생 기기마다 처음 한 번', t: '선생님만 · 학생에게 알리지 마세요', v: '학교 TV에 처음 한 번' }[r] + '</small>' + (rotate ? '<button type="button" class="btn btn-sm btn-soft" data-act="sec-rotate" data-role="' + r + '">새 코드로</button>' : '') + '</div>').join('') + '</div>';
 }
+function secRulesOld() { return !!(SEC.cfg && SEC.cfg.on && SEC.cfg.rv !== SEC_RULES_V); }
 function secProblems() {
   const out = []; const n = plainPwStudents().length, w = weakClassKeys().length;
-  if (n) out.push('enc'); if (schoolPwHash() === DEFAULT_PW_HASH) out.push('jjbs'); if (w) out.push('cls'); if (IS_WEB && cloud.url && !(SEC.cfg && SEC.cfg.on)) out.push('lock');
+  if (n) out.push('enc'); if (schoolPwHash() === DEFAULT_PW_HASH) out.push('jjbs'); if (w) out.push('cls'); if (IS_WEB && cloud.url && !(SEC.cfg && SEC.cfg.on)) out.push('lock'); if (secRulesOld()) out.push('rules');
   return out;
 }
 function secBannerHtml() {
@@ -4011,12 +4018,13 @@ function secCardHtml() {
         '<li><b>규칙 붙여 넣기</b>' + (ready ? '<p>Firebase 콘솔 <b>Realtime Database → 규칙</b>에서 <b>지금 있는 내용을 먼저 메모장에 복사해 보관</b>한 뒤, 모두 지우고 아래 내용을 붙여 넣고 <b>[게시]</b>를 눌러요.</p><textarea class="textarea sec-rules" id="secRules" readonly spellcheck="false">' + esc(secRulesText(SEC.cfg.uid)) + '</textarea><button type="button" class="btn btn-sm btn-soft" data-act="sec-copy-rules">📋 규칙 복사</button>' : '<p class="muted">2단계를 마치면 붙여 넣을 내용이 나와요.</p>') + '</li>' +
         '<li><b>확인하고 마치기</b>' + (ready ? '' : '<p class="muted">3단계 다음에 할 수 있어요.</p>') + '</li></ol>';
     }
+    if (secRulesOld() && !ui.secRemake) lock += '<h4 class="subhead">규칙 새로 붙여 넣기</h4><p class="card-sub">복도 TV의 <b>칭찬 도장 나무</b>를 쓰려면 새 규칙이 필요해요. Firebase 콘솔 <b>Realtime Database → 규칙</b>의 내용을 모두 지우고 아래 내용을 붙여 넣은 뒤 <b>[게시]</b>를 누르고, 아래 [잠겼는지 확인하기]를 눌러 주세요. 코드는 그대로 쓰면 돼요.</p><textarea class="textarea sec-rules" id="secRules" readonly spellcheck="false">' + esc(secRulesText(SEC.cfg.uid)) + '</textarea><button type="button" class="btn btn-sm btn-soft" data-act="sec-copy-rules">📋 규칙 복사</button>';
     if (SEC.cfg && !ui.secRemake && (SEC.cfg.on || (d && d.code))) lock += '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-sm ' + (SEC.cfg.on ? 'btn-soft' : 'btn-primary') + '" data-act="sec-verify" id="btnSecVerify">🔎 잠겼는지 확인하기</button></div><div id="secVerifyOut" aria-live="polite"></div>';
   }
   const body = row('enc', '학생 비밀번호', '모두 암호화되어 있어요.', n + '개가 그대로 읽을 수 있게 저장돼 있어요.', '<button type="button" class="btn btn-sm btn-primary" data-act="sec-encrypt" id="btnSecEncrypt">암호화하기</button>') +
     row('jjbs', '학교 전체 관리자 비밀번호', '처음 비밀번호를 바꿨어요.', '처음 비밀번호 1234를 그대로 쓰고 있어요.', '<button type="button" class="btn btn-sm btn-primary" data-act="sec-weak">바꾸기</button>') +
     row('cls', '학급 관리자 비밀번호', '1234를 쓰는 학급이 없어요.', weakClassKeys().length + '개 학급이 1234를 그대로 쓰고 있어요.', '<button type="button" class="btn btn-sm btn-primary" data-act="sec-class-issue">새로 발급</button>') +
-    row('lock', '데이터베이스 잠금', '코드가 있는 기기만 열 수 있어요.', '아직 앱에서 잠그지 않았어요. 가장 중요한 단계예요.', '') + lock;
+    row('lock', '데이터베이스 잠금', '코드가 있는 기기만 열 수 있어요.', '아직 앱에서 잠그지 않았어요. 가장 중요한 단계예요.', '') + (secRulesOld() ? row('rules', '데이터베이스 규칙', '', '새 규칙이 나왔어요. 아래에서 다시 붙여 넣어 주세요.', '') : '') + lock;
   return accSectionHtml('sec', 'secCard', '🔒 보안', p.length ? '<span class="err-text">점검 필요 ' + p.length + '가지</span>' : '✅ 안전', body);
 }
 ACTIONS['sec-remake'] = function () { if (!isSchoolAdmin()) return; ui.secRemake = true; render(); toast('1단계부터 다시 해 주세요. 사용자 작업의 만들기(가입) 허용도 잠시 켜야 해요'); };
