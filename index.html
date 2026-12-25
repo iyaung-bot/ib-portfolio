@@ -3181,7 +3181,7 @@ let cloud = {
   url: '', timer: null, busy: false, pending: {}, status: 'local',
   metaEtag: '', token: '', sec: {}, needFull: true,
   clockOffset: 0, clockSynced: false, lastClockSync: 0, seq: 0, metaDirty: false, lastPullAt: 0,
-  evSeq: 0, evEtags: {}
+  seen: {}, all: {}, okAt: {}, log: {}, rosterOk: false
 };
 
 /* ───────────── 유틸 ───────────── */
@@ -4139,25 +4139,35 @@ function setSyncStatus(st) {
   const el2 = document.getElementById('syncStatusText');
   if (el2) el2.textContent = { local: '로컬 저장만 사용 중', synced: '동기화됨', offline: '연결이 끊겼어요 (다시 시도합니다)', syncing: '동기화 중…' }[st] || st;
 }
-function newToken() { cloud.seq = (cloud.seq || 0) + 1; return Date.now().toString(36) + '-' + cloud.seq.toString(36) + Math.random().toString(36).slice(2, 6); }
+function newToken() { cloud.seq = (cloud.seq || 0) + 1; return Math.round(nowMs()).toString(36) + '-' + cloud.seq.toString(36) + Math.random().toString(36).slice(2, 6); }
 function sectionOfPath(path) {
   const p = String(path || '');
   if (p.indexOf('settings/pw/') === 0) return '';     // 비밀번호 해시는 공용 설정 섹션에 알리지 않는다
   const seg = p.split('/')[0];
   return CLOUD_SECTIONS.indexOf(seg) >= 0 ? seg : '';
 }
-/* v9: 증거 1건 단위 부분 동기화 — meta.evIds(최근 바뀐 증거 ID, '|' 구분)로 단건만 내려받는다 */
-const EV_PARTIAL_MAX = 10;
-function parseEvIdList(v) {
-  if (Array.isArray(v)) return v.map(x => String(x == null ? '' : x).trim()).filter(Boolean);
-  if (typeof v === 'string') return v.split('|').map(x => x.trim()).filter(Boolean);
-  if (v && typeof v === 'object') {
-    const out = [];
-    Object.keys(v).forEach(k => { const x = String(v[k] == null ? '' : v[k]).trim(); if (x) out.push(x); });
-    return out;
-  }
-  return [];
+/* 바뀐 기록 목록 — meta/chg/{항목}/{토큰} = 바뀐 기록 번호. 각 기기는 전체가 아니라 바뀐 기록만 하나씩 받는다.
+   토큰마다 칸이 따로라서 여럿이 한꺼번에 저장해도 서로 지우지 않는다. 6분 지난 칸은 다음에 저장하는 기기가 치운다.
+   meta/all/{항목} 은 통째로 바꿨다는 표시(복원·초기화 등) → 그 항목 전체를 다시 받는다. */
+const CHG_KEEP_MS = 6 * 60000, CHG_GAP_MS = 4.5 * 60000, CHG_MAX = 120;
+function chgTime(tok) { return parseInt(String(tok || '').split('-')[0], 36) || 0; }
+function chgInit(st) { st.seen = {}; st.all = {}; st.okAt = {}; st.log = {}; }
+/* 이 항목에서 새로 받을 것: [] 없음 · [번호…] 그것만 · null 전체 */
+function chgPlan(st, toks, meta, s) {
+  const log = (meta.chg && meta.chg[s]) || {}, mark = String((meta.all && meta.all[s]) || ''), tok = String((meta.sec && meta.sec[s]) || '');
+  const seen = st.seen[s] || {}, fresh = Object.keys(log).filter(t => !seen[t]), moved = tok !== String(toks[s] || ''), marked = mark !== String(st.all[s] || '');
+  if (!fresh.length && !moved && !marked) return [];
+  if (!st.okAt[s] || Date.now() - st.okAt[s] > CHG_GAP_MS || marked || (moved && !log[tok])) return null;
+  const ids = [];
+  fresh.forEach(t => String(log[t]).split('|').forEach(id => { if (id && ids.indexOf(id) < 0) ids.push(id); }));
+  return ids.length > CHG_MAX ? null : ids;
 }
+function chgMark(st, meta, s) {
+  st.seen[s] = {}; Object.keys((meta && meta.chg && meta.chg[s]) || {}).forEach(t => { st.seen[s][t] = 1; });
+  st.all[s] = String((meta && meta.all && meta.all[s]) || ''); st.okAt[s] = Date.now();
+}
+/* 여러 개를 6개씩 나란히 */
+async function chgEach(ids, fn) { const q = ids.slice(); await Promise.all(Array.from({ length: Math.min(6, q.length) }, async () => { while (q.length) await fn(q.shift()); })); }
 /* v9: 복도 TV 공개 명부(tvStudents) — 로그인 코드(username·password)가 없는 경량 명부 */
 function buildTvStudents() {
   const out = {};
@@ -4174,15 +4184,28 @@ function buildTvStudents() {
   });
   return out;
 }
-async function syncTvStudents() {
+/* ids 가 있으면 그 학생 칸만 고친다 — 명부를 통째로 덮어쓰면 방금 친구가 바꾼 캐릭터가 옛것으로 돌아간다 */
+async function syncTvStudents(ids) {
   if (!IS_WEB || !cloud.url) return false;
   if (secOn() && !(session && session.role === 'admin')) {   // 학생 기기는 자기 캐릭터 칸만 바꿀 수 있다
     const me = session && getStudent(session.studentId);
     return me && me.charCode ? putPath('tvStudents/' + me.id + '/charCode', String(me.charCode)) : true;
   }
   const roster = buildTvStudents();
+  if (ids && ids.length && !cloud.rosterOk) {   // 명부가 아직 없거나 모자란 예전 자료면 처음 한 번은 통째로 만든다
+    const have = await getJson('/ibp_data/tvStudents.json?shallow=true').catch(() => undefined);
+    if (have !== undefined) { if (have && Object.keys(roster).every(id => have[id] || ids.indexOf(id) >= 0)) cloud.rosterOk = true; else ids = null; }
+  }
+  if (ids && ids.length) {
+    let all = true;
+    for (const id of ids) {
+      const p = 'tvStudents/' + id, v = roster[id] || null;
+      if (await putPath(p, v)) delete cloud.pending[p]; else { cloud.pending[p] = v; all = false; }
+    }
+    return all;
+  }
   const ok = await putPath('tvStudents', roster);
-  if (ok) { delete cloud.pending['tvStudents']; cloud.tvStudentsAt = Date.now(); }
+  if (ok) { delete cloud.pending['tvStudents']; cloud.tvStudentsAt = Date.now(); cloud.rosterOk = true; }
   else cloud.pending['tvStudents'] = roster;
   return ok;
 }
@@ -4199,28 +4222,24 @@ async function putPath(path, val) {
   } catch (e) { return false; }
 }
 /* 가벼운 버전 토큰(meta)만 갱신 — 실제 데이터는 각 경로에 이미 들어갔다
-   evIds(v9): 이번에 바뀐 증거 ID 배열. evidence 섹션이 바뀌면 meta.evIds·meta.evSeq를 함께 기록한다.
-   - 배열이 비어 있으면 ''(전체 증거 폴백), 이전 목록에 이어 붙여 10건을 넘으면 ''(폴백) */
-async function touchMeta(secs, token, evIds) {
+   ids: { 항목: [바뀐 기록 번호] } — 없는 항목은 '통째로 바뀜'으로 알린다. 한 번의 PATCH라 여럿이 동시에 저장해도 서로 지우지 않는다. */
+async function touchMeta(secs, token, ids) {
   if (!IS_WEB || !cloud.url) return false;
-  const tok = token || newToken();
+  const tok = token || newToken(), P = 'meta/chg/';
   const body = { 'meta/v': tok, 'meta/at': Date.now() };
-  (secs || []).forEach(s => { if (s) body['meta/sec/' + s] = tok; });
-  if ((secs || []).indexOf('evidence') >= 0) {
-    let curSeq = 0, curIds = [];
-    try {
-      const r = await cloudFetch(cloud.url + '/ibp_data/meta.json', { cache: 'no-store', headers: cloudHeaders() });
-      noteServerDate(r);
-      if (r.ok) { const cur = await r.json(); if (cur && typeof cur === 'object') { curSeq = Number(cur.evSeq) || 0; curIds = parseEvIdList(cur.evIds); } }
-    } catch (e) { curSeq = 0; curIds = []; }
-    let ids = Array.isArray(evIds) ? evIds.map(x => String(x || '').trim()).filter(Boolean) : [];
-    if (ids.length) {
-      const merged = curIds.concat(ids).filter((v, i, a) => a.indexOf(v) === i);
-      ids = merged.length <= EV_PARTIAL_MAX ? merged : [];
-    }
-    body['meta/evSeq'] = curSeq + 1;
-    body['meta/evIds'] = ids.join('|');
-    cloud.evSeq = curSeq + 1;
+  const mine = [];
+  (secs || []).forEach(s => {
+    if (!s) return;
+    body['meta/sec/' + s] = tok;
+    if (s === 'settings') return;
+    const list = ids && Array.isArray(ids[s]) ? ids[s].map(x => String(x || '')).filter(Boolean) : [];
+    if (list.length && list.length <= CHG_MAX) { body[P + s + '/' + tok] = list.join('|'); mine.push(s); }
+    else body['meta/all/' + s] = tok;
+    if (s === 'evidence') { body['meta/evSeq'] = { '.sv': { increment: 1 } }; body['meta/evIds'] = ''; }   // 예전 화면이 열린 기기용
+  });
+  if (cloud.clockSynced) {   // 오래된 칸 치우기
+    let n = 0; const old = nowMs() - CHG_KEEP_MS;
+    Object.keys(cloud.log || {}).forEach(s => Object.keys(cloud.log[s] || {}).forEach(t => { if (n < 60 && chgTime(t) < old) { body[P + s + '/' + t] = null; delete cloud.log[s][t]; n++; } }));
   }
   try {
     const res = await cloudFetch(cloud.url + '/ibp_data.json', {
@@ -4229,9 +4248,17 @@ async function touchMeta(secs, token, evIds) {
     noteServerDate(res);
     if (!res.ok) throw new Error('http ' + res.status);
     cloud.token = tok;
-    (secs || []).forEach(s => { if (s) cloud.sec[s] = tok; });
+    mine.forEach(s => { (cloud.seen[s] = cloud.seen[s] || {})[tok] = 1; });
     return true;
   } catch (e) { cloud.metaDirty = true; return false; }
+}
+/* 'evidence/ev_1/…' → { evidence: ['ev_1'] } */
+function chgIdsOf(paths) {
+  const o = {}, bulk = {};
+  paths.forEach(p => { const a = String(p).split('/'), s = sectionOfPath(p); if (!s) return; if (!a[1]) bulk[s] = true; else (o[s] = o[s] || []).push(a[1]); });
+  Object.keys(bulk).forEach(s => { delete o[s]; });
+  Object.keys(o).forEach(s => { o[s] = o[s].filter((v, i, a) => a.indexOf(v) === i); });
+  return o;
 }
 async function cloudPush(path, val) {
   if (!IS_WEB || !cloud.url) return true;
@@ -4261,11 +4288,8 @@ async function cloudPush(path, val) {
     delete cloud.pending[path];
     const sec = sectionOfPath(path);
     /* v9: 학생 명부가 바뀌면 복도 TV 공개 명부(tvStudents)도 함께 동기화 */
-    if (/^students(\/|$)/.test(path)) await syncTvStudents();
-    let evIds;
-    if (path === 'evidence') evIds = [];                              // 전체 교체·초기화 → 폴백
-    else if (/^evidence\//.test(path)) evIds = [path.slice('evidence/'.length)];
-    if (sec) await touchMeta([sec], undefined, evIds);
+    if (/^students(\/|$)/.test(path)) await syncTvStudents(chgIdsOf([path]).students);
+    if (sec) await touchMeta([sec], undefined, chgIdsOf([path]));
     if (!Object.keys(cloud.pending).length) setSyncStatus('synced');
     return true;
   }
@@ -4278,23 +4302,21 @@ async function flushPending() {
   const keys = Object.keys(cloud.pending);
   if (!keys.length) return;
   const secs = {};
-  const evIds = []; let evBulk = false, stuTouched = false, rosterPending = false;
+  const done = []; let rosterPending = false;
   for (const p of keys) {
     const val = cloud.pending[p];
     if (p === 'tvStudents') { rosterPending = true; continue; }   // 학생 명부와 함께 다시 만든다
     if (await putPath(p, val)) {
       delete cloud.pending[p];
       const s = sectionOfPath(p); if (s) secs[s] = true;
-      if (/^students(\/|$)/.test(p)) stuTouched = true;
-      if (p === 'evidence') evBulk = true;
-      else if (/^evidence\//.test(p)) evIds.push(p.slice('evidence/'.length));
+      if (/^tvStudents\//.test(p)) { secs.students = true; done.push('students/' + p.split('/')[1]); } else done.push(p);
     } else if (cloud.denied === p) { cloud.denied = ''; secDropDenied(p); }
   }
-  if (stuTouched || rosterPending) await syncTvStudents();
+  const did = chgIdsOf(done), stuDone = done.some(p => /^students(\/|$)/.test(p));
+  if (rosterPending) { if (await syncTvStudents()) secs.students = true; } else if (stuDone) await syncTvStudents(did.students);
   const list = Object.keys(secs);
   if (list.length) {
-    const opt = (list.indexOf('evidence') >= 0) ? (evBulk ? [] : evIds) : undefined;
-    const okMeta = await touchMeta(list, undefined, opt); if (okMeta) cloud.metaDirty = false;
+    const okMeta = await touchMeta(list, undefined, did); if (okMeta) cloud.metaDirty = false;
   }
   if (!Object.keys(cloud.pending).length) setSyncStatus('synced');
 }
@@ -4495,37 +4517,23 @@ async function fetchSection(sec) {
   const data = await getJson('/ibp_data/' + sec + '.json');
   return applyCollectionDiff(sec, data || {}, true);
 }
-/* v9: 증거 1건 단위 부분 동기화 — /ibp_data/evidence/{id}.json 단건 ETag GET 후 로컬에 병합(upsert)한다.
-   전체 evidence.json(수백 KB)을 내려받지 않는다. 반환 { changed, ok } — ok=false면 섹션 토큰을 갱신하지 않고 다음 폴링에 다시 시도한다. */
-async function fetchEvidencePartial(ids) {
+/* 바뀐 기록만 하나씩 받아 합친다. 돌려주는 값 { changed, ok } — ok=false면 다음 확인에서 다시 시도한다. */
+async function fetchItems(sec, ids) {
   let changed = false, ok = true;
-  if (!cloud.evEtags || typeof cloud.evEtags !== 'object') cloud.evEtags = {};
-  for (const id of ids) {
-    if (!id || cloud.pending['evidence/' + id]) continue;
-    try {
-      const headers = cloudHeaders({ 'X-Firebase-ETag': 'true' });
-      const tag0 = cloud.evEtags[id];
-      if (tag0) headers['If-None-Match'] = tag0;
-      const res = await cloudFetch(cloud.url + '/ibp_data/evidence/' + encodeURIComponent(id) + '.json', { headers: headers, cache: 'no-store' });
-      noteServerDate(res);
-      if (res.status === 304) continue;
-      if (!res.ok) { ok = false; continue; }
-      const tag = res.headers && res.headers.get ? (res.headers.get('ETag') || '') : '';
-      if (tag) cloud.evEtags[id] = tag;
-      const remote = await res.json();
-      if (cloud.pending['evidence/' + id]) continue;
-      const local = DB.evidence[id];
-      if (remote === null || remote === undefined) {
-        if (local) { delete DB.evidence[id]; changed = true; }
-        continue;
-      }
-      if (typeof remote !== 'object') continue;
-      if (!local) { DB.evidence[id] = remote; changed = true; continue; }
-      const ru = Number(remote.updatedAt) || 0, lu = Number(local.updatedAt) || 0;
-      if (ru > lu || (ru === lu && JSON.stringify(remote) !== JSON.stringify(local))) { DB.evidence[id] = remote; changed = true; }
-    } catch (e) { ok = false; }
-  }
-  if (changed) saveCollQuiet('evidence');
+  const waiting = k => Object.keys(cloud.pending).some(p => p === sec || p === k || p.indexOf(k + '/') === 0);
+  await chgEach(ids, async id => {
+    const k = sec + '/' + id;
+    if (waiting(k)) return;
+    let r;
+    try { r = await getJson('/ibp_data/' + sec + '/' + encodeURIComponent(id) + '.json'); } catch (e) { if (!/40[13]/.test(e.message)) ok = false; return; }
+    if (waiting(k)) return;
+    const coll = DB[sec] || (DB[sec] = {}), l = coll[id];
+    if (r === null || r === undefined) { if (l) { delete coll[id]; changed = true; } return; }
+    if (typeof r !== 'object') return;
+    const ru = Number(r.updatedAt) || 0, lu = l ? (Number(l.updatedAt) || 0) : 0;
+    if (!l || ru > lu || (sec === 'evidence' && ru === lu && JSON.stringify(r) !== JSON.stringify(l))) { coll[id] = r; changed = true; }
+  });
+  if (changed) saveCollQuiet(sec);
   return { changed: changed, ok: ok };
 }
 async function cloudPullOnce(force) {
@@ -4540,7 +4548,7 @@ async function cloudPullOnce(force) {
       const got = await Promise.all(CLOUD_SECTIONS.map(s => fetchSection(s)));
       if (got.some(Boolean)) changed = true;
       cloud.needFull = false;
-      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; cloud.evSeq = Number(meta.evSeq) || 0; }
+      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; cloud.log = meta.chg || {}; CLOUD_SECTIONS.forEach(s => chgMark(cloud, meta, s)); }
       else await touchMeta(CLOUD_SECTIONS);
       if (Object.keys(cloud.pending).length) await flushPending();
     } else if (cloud.needFull) {
@@ -4551,7 +4559,7 @@ async function cloudPullOnce(force) {
       if (await applyRemoteFull(data)) changed = true;
       cloud.needFull = false;
       const meta = (data && data.meta && typeof data.meta === 'object') ? data.meta : null;
-      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; cloud.evSeq = Number(meta.evSeq) || 0; }
+      if (meta && meta.sec) { cloud.sec = Object.assign({}, meta.sec); cloud.token = meta.v || ''; cloud.metaEtag = ''; cloud.log = meta.chg || {}; CLOUD_SECTIONS.forEach(s => chgMark(cloud, meta, s)); }
       else { await touchMeta(CLOUD_SECTIONS); }
       if (Object.keys(cloud.pending).length) await flushPending();
     } else {
@@ -4559,7 +4567,7 @@ async function cloudPullOnce(force) {
       if (!force) { headers['X-Firebase-ETag'] = 'true'; if (cloud.metaEtag) headers['if-none-match'] = cloud.metaEtag; }
       const res = await cloudFetch(cloud.url + '/ibp_data/meta.json', { headers: headers, cache: 'no-store' });
       noteServerDate(res);
-      if (res.status === 304) { /* 바뀐 것 없음 — 내려받기 0 */ }
+      if (res.status === 304) { CLOUD_SECTIONS.forEach(s => { cloud.okAt[s] = Date.now(); }); /* 바뀐 것 없음 — 내려받기 0 */ }
       else if (res.ok) {
         const tag = res.headers && res.headers.get ? (res.headers.get('ETag') || '') : '';
         if (tag) cloud.metaEtag = tag;
@@ -4571,26 +4579,17 @@ async function cloudPullOnce(force) {
         }
         if (meta.v) cloud.token = meta.v;
         const secs = meta.sec || {};
-        const evIds = parseEvIdList(meta.evIds);
-        const metaEvSeq = Number(meta.evSeq) || 0;
-        let evFail = false;
+        cloud.log = meta.chg || {};
+        let missed = false;
         for (const s of CLOUD_SECTIONS) {
-          const tok = secs[s];
-          const tokChanged = (tok || '') !== (cloud.sec[s] || '');
-          if (!force && !tokChanged) continue;
-          let ch = false;
-          if (s === 'evidence' && tokChanged && evIds.length && evIds.length <= EV_PARTIAL_MAX && metaEvSeq === (Number(cloud.evSeq) || 0) + 1) {
-            /* v9: 부분 동기화 — 바뀐 증거 ID 단건만 ETag GET */
-            const pr = await fetchEvidencePartial(evIds);
-            ch = pr.changed;
-            if (!pr.ok) { evFail = true; if (ch) changed = true; continue; }   // 실패한 ID는 다음 폴링에 다시 시도(토큰 유지)
-          } else {
-            try { ch = await fetchSection(s); } catch (e) { ch = false; }
-          }
+          const plan = force || cloud.sec[s] === '-' ? null : s === 'settings' ? ((secs[s] || '') === (cloud.sec[s] || '') ? [] : null) : chgPlan(cloud, cloud.sec, meta, s);
+          let ch = false, ok = true;
+          if (plan === null) { try { ch = await fetchSection(s); } catch (e) { ok = /40[13]/.test(e.message); } }
+          else if (plan.length) { const r = await fetchItems(s, plan); ch = r.changed; ok = r.ok; }
           if (ch) changed = true;
-          cloud.sec[s] = tok || '';
+          if (ok) { cloud.sec[s] = secs[s] || ''; chgMark(cloud, meta, s); } else missed = true;   // 못 받은 항목은 다음 확인에서 다시
         }
-        if (!evFail) cloud.evSeq = metaEvSeq;
+        if (missed) cloud.metaEtag = '';
       } else throw new Error('http ' + res.status);
     }
     if (Object.keys(cloud.pending).length) await flushPending();
@@ -4607,7 +4606,7 @@ function startCloud() {
   cloud.url = getCloudUrl();
   if (cloud.timer) { clearInterval(cloud.timer); cloud.timer = null; }
   cloud.sec = {}; cloud.token = ''; cloud.metaEtag = ''; cloud.needFull = true; cloud.clockOffset = 0; cloud.clockSynced = false; cloud.lastClockSync = 0;
-  cloud.evSeq = 0; cloud.evEtags = {};
+  chgInit(cloud); cloud.rosterOk = false;
   if (!cloud.url) { setSyncStatus('local'); return; }
   setSyncStatus('syncing');
   loadSecCfg().then(() => cloudPullOnce(true)).then(() => { if (typeof maybeResend === 'function') maybeResend(); });
